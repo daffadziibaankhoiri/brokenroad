@@ -13,7 +13,7 @@
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
   const KELAS_CLS = { Tinggi: 'berat', Sedang: 'sedang', Rendah: 'ringan' };
   // Faktor penentu prioritas (k1..k5 di GeoJSON), diurutkan dari yang paling berpengaruh
-  const CRIT = [['k1', 'Tingkat kerusakan'], ['k3', 'Kemacetan'], ['k2', 'Panjang jalan yang rusak'],
+  const CRIT = [['k1', 'Tingkat kerusakan'], ['k3', 'Kemacetan'], ['k2', 'Jumlah titik kerusakan'],
     ['k4', 'Fasilitas umum di sekitar'], ['k5', 'Sulitnya jalan pengalihan']];
   const LEVEL = ['', 'Rendah', 'Sedang', 'Tinggi'];
 
@@ -22,6 +22,7 @@
   // GeoJSON can come from outside (a QGIS export), so escape it before writing into innerHTML
   const esc = (v) => String(v ?? '–').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (x, d = 2) => Number(x).toFixed(d).replace('.', ',');
+  const pct = (x) => `${Math.round(Number(x) * 100)}%`;
 
   const state = { arah: '', tingkat: '', wilayah: '', q: '' };
   let D, segById = {}, altBySeg = {}, titikBySeg = {}, current = null;
@@ -37,6 +38,8 @@
       }));
       D = Object.fromEntries(entries);
     } catch (err) {
+      $('#map-loading').hidden = true;
+      $('#tab-list').innerHTML = '<p class="empty" role="alert">Daftar prioritas tidak bisa ditampilkan karena data gagal dimuat.</p>';
       const box = $('#map-error');
       box.hidden = false;
       box.innerHTML = `<div><h3>Data GeoJSON gagal dimuat</h3><p>${esc(err.message)}</p>
@@ -47,6 +50,7 @@
     D.segmen.features.forEach((f) => { segById[f.properties.id_segmen] = f.properties; });
     D.jalur.features.forEach((f) => { altBySeg[f.properties.id_segmen] = f.properties; });
     D.titik.features.forEach((f) => { (titikBySeg[f.properties.id_segmen] ||= []).push(f.properties); });
+    $('#map-loading').hidden = true;
     BRMap.setData(D);
     renderHeroMap();
     bindUI();
@@ -80,7 +84,7 @@
         <circle cx="${sx}" cy="${sy}" r="6" fill="#0B1120" stroke="#F1F5F9" stroke-width="2"/>
         <text x="${+sx + 12}" y="${+sy + 4}">Banjarmasin · Km 0</text>
         <circle cx="${ex}" cy="${ey}" r="6" fill="#F59E0B" stroke="#F1F5F9" stroke-width="2"/>
-        <text x="${ex}" y="${+ey - 14}" text-anchor="end">Banjarbaru · Km 36</text>
+        <text x="${ex}" y="${+ey - 14}" text-anchor="end">Bundaran Landasan Ulin · Km 24</text>
         ${corner ? `<text x="${+cx + 6}" y="${+cy + 24}" fill="#94A3B8" font-size="10">Liang Anggang</text>` : ''}
       </g>
       <g transform="translate(${W + P - 6} ${P + 4})" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">
@@ -195,7 +199,7 @@
     const seg = segById[p.id_segmen];
     const [lon, lat] = D.titik.features.find((f) => f.properties.id_kerusakan === p.id_kerusakan).geometry.coordinates;
     return `
-      <img class="photo" src="${esc(p.foto || PLACEHOLDER)}" alt="Foto dokumentasi survei ${esc(p.id_kerusakan)}">
+      <img class="photo" src="${esc(p.foto || PLACEHOLDER)}" width="960" height="360" alt="Foto dokumentasi survei ${esc(p.id_kerusakan)}">
       <p class="photo-cap">${p.foto ? `Dokumentasi survei · ${esc(p.tanggal_survei)}` : 'Foto dokumentasi belum tersedia'}</p>
       ${badges(p.tingkat_kerusakan, p.kelas_prioritas)}
       <h3 class="detail-title">${esc(p.jenis_kerusakan)} · ${esc(p.ruas)}</h3>
@@ -204,8 +208,10 @@
         ['ID Segmen', `<button class="btn-link mono" data-goto-seg="${esc(p.id_segmen)}">${esc(p.id_segmen)}</button>`],
         ['Arah Lintasan', `${esc(p.arah)} (${p.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'})`],
         ['Wilayah', esc(p.kecamatan)],
-        ['Jenis Kerusakan', esc(p.jenis_kerusakan)],
-        ['Dimensi (p × l × d)', `<span class="mono">${num(p.panjang_m)} m × ${num(p.lebar_m)} m × ${esc(p.kedalaman_cm)} cm</span>`],
+        ['Jenis Kerusakan', `${esc(p.jenis_kerusakan)} <span class="mono">(label manual)</span>`],
+        ['Prediksi Model', p.prediksi_jenis
+          ? `${esc(p.prediksi_jenis)} <span class="mono">${pct(p.prediksi_jenis_conf)}</span> · ${esc(p.prediksi_tingkat)} <span class="mono">${pct(p.prediksi_tingkat_conf)}</span>${p.waspada_parah ? ' · <b>waspada parah</b>' : ''}`
+          : 'Belum ada'],
         ['Tingkat Kemacetan', esc(p.kemacetan)],
         ['Elemen Jaringan ≤ 100 m', esc(p.elemen_terdekat || 'Tidak ada')],
         ['Fasilitas Publik ≤ 200 m', esc(p.fasilitas_200m || 'Tidak ada')],
@@ -220,7 +226,12 @@
     const pts = (titikBySeg[s.id_segmen] || []);
     const bars = CRIT.map(([k, label]) =>
       `<span>${label}</span><span class="bar"><i style="width:${(s[k] / 3) * 100}%"></i></span><span>${LEVEL[s[k]]}</span>`).join('');
+    // Ruas tidak punya foto sendiri: tampilkan foto titik terparah di ruas ini (Berat > Sedang > Ringan)
+    const rank = { Berat: 0, Sedang: 1, Ringan: 2 };
+    const rep = pts.filter((t) => t.foto).sort((a, b) => rank[a.tingkat_kerusakan] - rank[b.tingkat_kerusakan])[0];
     return `
+      <img class="photo" src="${esc(rep ? rep.foto : PLACEHOLDER)}" width="960" height="360" alt="${rep ? `Foto titik ${esc(rep.id_kerusakan)}, kerusakan ${esc(rep.tingkat_kerusakan)} di ruas ${esc(s.ruas)}` : `Foto ruas ${esc(s.ruas)} belum tersedia`}">
+      <p class="photo-cap">${rep ? `Titik terparah di ruas ini · ${esc(rep.id_kerusakan)} · ${esc(rep.tingkat_kerusakan)}` : 'Foto dokumentasi belum tersedia'}</p>
       ${badges(s.tingkat_kerusakan, s.kelas_prioritas)}
       <h3 class="detail-title">${esc(s.ruas)}</h3>
       ${scoreBox(s)}
@@ -232,7 +243,7 @@
         ['Wilayah', esc(s.kecamatan)],
         ['Kilometer', `<span class="mono">${num(s.km_awal, 1)} – ${num(s.km_akhir, 1)} km</span>`],
         ['Tingkat Kemacetan', esc(s.kemacetan)],
-        ['Panjang Rusak', `<span class="mono">${esc(s.panjang_rusak_m)} m (${Math.round(s.proporsi_rusak * 100)}% dari 500 m)</span>`],
+        ['Jumlah Titik Kerusakan', `<span class="mono">${esc(s.jumlah_titik)} titik / 500 m</span>`],
         ['Fasilitas ≤ 200 m', `<span class="mono">${esc(s.jumlah_fasilitas_200m)}</span>`],
         ['Tambahan Jarak Alt.', s.tambahan_jarak_m == null ? 'Tidak ada alternatif' : `<span class="mono">+${esc(s.tambahan_jarak_m)} m</span>`],
       ])}
@@ -252,14 +263,16 @@
   }
 
   function switchTab(name) {
-    $$('.tab').forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    $$('.tab').forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     $('#tab-list').hidden = name !== 'list';
     $('#tab-detail').hidden = name !== 'detail';
   }
 
+  function setPill(b, on) { b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); }
+
   function resetFilters() {
     Object.assign(state, { arah: '', tingkat: '', wilayah: '', q: '' });
-    $$('.filter-group[data-filter] .pill').forEach((b) => b.classList.toggle('active', b.dataset.value === ''));
+    $$('.filter-group[data-filter] .pill').forEach((b) => setPill(b, b.dataset.value === ''));
     $('#f-wilayah').value = '';
     $('#f-search').value = '';
     apply();
@@ -270,7 +283,7 @@
     $$('.filter-group[data-filter]').forEach((g) => g.addEventListener('click', (e) => {
       const b = e.target.closest('.pill');
       if (!b) return;
-      g.querySelectorAll('.pill').forEach((x) => x.classList.toggle('active', x === b));
+      g.querySelectorAll('.pill').forEach((x) => setPill(x, x === b));
       state[g.dataset.filter] = b.dataset.value;
       apply();
     }));
@@ -294,7 +307,6 @@
     });
     $$('input[name="basemap"]').forEach((r) => r.addEventListener('change', () => BRMap.setBasemap(r.value)));
 
-    $$('.tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
     $('#tab-list').addEventListener('click', (e) => {
       const c = e.target.closest('.seg-card');
       if (c) select('segmen', c.dataset.seg);
@@ -320,5 +332,20 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', load);
+  // Tab tidak bergantung pada data, jadi dipasang sebelum fetch dan tetap berfungsi pada keadaan error
+  function bindTabs() {
+    $$('.tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+    // Pola tab WAI-ARIA: panah kiri/kanan, Home, End memindah tab sekaligus fokusnya
+    $('.tabs').addEventListener('keydown', (e) => {
+      const tabs = [...$$('.tab')], i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      switchTab(tabs[to].dataset.tab);
+      tabs[to].focus();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { bindTabs(); load(); });
 })();

@@ -20,8 +20,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.60965,
-     -3.327877
+     114.609931,
+     -3.328064
     ]
    }
   },
@@ -37,8 +37,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.612778,
-     -3.331959
+     114.613052,
+     -3.332288
     ]
    }
   },
@@ -54,8 +54,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.619482,
-     -3.339478
+     114.619866,
+     -3.340022
     ]
    }
   },
@@ -71,8 +71,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.626107,
-     -3.351303
+     114.626698,
+     -3.352076
     ]
    }
   },
@@ -88,8 +88,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.644491,
-     -3.372165
+     114.645452,
+     -3.373432
     ]
    }
   },
@@ -105,8 +105,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.65048,
-     -3.382393
+     114.651607,
+     -3.383864
     ]
    }
   },
@@ -122,8 +122,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.65564,
-     -3.385854
+     114.656844,
+     -3.387429
     ]
    }
   },
@@ -139,8 +139,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.672158,
-     -3.411308
+     114.673764,
+     -3.413429
     ]
    }
   },
@@ -156,8 +156,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.675718,
-     -3.412818
+     114.677383,
+     -3.414989
     ]
    }
   },
@@ -173,8 +173,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.680074,
-     -3.422175
+     114.68185,
+     -3.424531
     ]
    }
   },
@@ -190,8 +190,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.68467,
-     -3.425033
+     114.686492,
+     -3.427507
     ]
    }
   },
@@ -207,93 +207,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.721271,
-     -3.443706
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_fasilitas": "FP-13",
-    "nama": "Kantor Bandara Syamsudin Noor",
-    "jenis": "Perkantoran",
-    "km": 25.6,
-    "buffer_m": 200
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.751239,
-     -3.44195
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_fasilitas": "FP-14",
-    "nama": "Pasar Landasan Ulin",
-    "jenis": "Pasar",
-    "km": 29.5,
-    "buffer_m": 200
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.783248,
-     -3.449716
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_fasilitas": "FP-15",
-    "nama": "SMK Negeri Banjarbaru",
-    "jenis": "Sekolah",
-    "km": 32.4,
-    "buffer_m": 200
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.806782,
-     -3.446084
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_fasilitas": "FP-16",
-    "nama": "Kantor Pemerintahan Banjarbaru",
-    "jenis": "Perkantoran",
-    "km": 34.6,
-    "buffer_m": 200
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.824876,
-     -3.443926
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_fasilitas": "FP-17",
-    "nama": "Universitas Lambung Mangkurat Banjarbaru",
-    "jenis": "Sekolah",
-    "km": 35.6,
-    "buffer_m": 200
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.833326,
-     -3.44164
+     114.725369,
+     -3.443323
     ]
    }
   }

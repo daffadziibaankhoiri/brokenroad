@@ -13,7 +13,9 @@ const r2 = (x) => Math.round(x * 100) / 100;
 
 // Garis tengah Jl. A. Yani dari OpenStreetMap (way "Jalan Jenderal Achmad Yani", dirata-rata per 250 m) [lat, lon]
 const WAYPOINTS = require('./centerline-osm.json');
-const KM_TOTAL = 36; // patok km nominal; panjang geometri OSM ±33,6 km, diskalakan ke 0–36
+let KM_TOTAL = 1; // patok km nominal seluruh geometri OSM; dikalibrasi di bawah agar Bundaran Landasan Ulin = Km 24
+const KM_AKHIR = 24; // batas survei: KM 24–36 tidak sempat diambil
+const BUNDARAN_LANDASAN_ULIN = [-3.44122, 114.74243]; // titik geotag terakhir survei
 
 const CUM = [0];
 for (let i = 1; i < WAYPOINTS.length; i++) CUM.push(CUM[i - 1] + Math.hypot(WAYPOINTS[i][0] - WAYPOINTS[i - 1][0], WAYPOINTS[i][1] - WAYPOINTS[i - 1][1]));
@@ -33,6 +35,19 @@ function kmOf([lat, lon]) {
   WAYPOINTS.forEach((w, i) => { if (Math.hypot(w[0] - lat, w[1] - lon) < Math.hypot(WAYPOINTS[best][0] - lat, WAYPOINTS[best][1] - lon)) best = i; });
   return Math.round((CUM[best] / CUM[CUM.length - 1]) * KM_TOTAL * 10) / 10;
 }
+// Km nominal kontinu + jarak (derajat) dari proyeksi titik ke garis tengah terdekat
+function project([lat, lon]) {
+  let best = { d: Infinity, km: 0 };
+  for (let i = 0; i < WAYPOINTS.length - 1; i++) {
+    const [a, b] = [WAYPOINTS[i], WAYPOINTS[i + 1]], vy = b[0] - a[0], vx = b[1] - a[1], L = vy * vy + vx * vx || 1;
+    const t = Math.min(Math.max(((lat - a[0]) * vy + (lon - a[1]) * vx) / L, 0), 1);
+    const d = Math.hypot(lat - (a[0] + vy * t), lon - (a[1] + vx * t));
+    if (d < best.d) best = { d, km: ((CUM[i] + t * (CUM[i + 1] - CUM[i])) / CUM[CUM.length - 1]) * KM_TOTAL };
+  }
+  return best;
+}
+KM_TOTAL = KM_AKHIR / project(BUNDARAN_LANDASAN_ULIN).km;
+
 // Vektor normal (kiri arah BJM→BJB) satuan derajat
 function normalAt(km) {
   const p = atKm(Math.max(km - 0.2, 0)), q = atKm(Math.min(km + 0.2, KM_TOTAL));
@@ -55,14 +70,6 @@ function haversine([lat1, lon1], [lat2, lon2]) {
 }
 const lineLength = (pts) => pts.slice(1).reduce((s, p, i) => s + haversine(pts[i], p), 0);
 
-function kecamatanAt(km) {
-  if (km < 2) return 'Banjarmasin Tengah';
-  if (km < 6) return 'Banjarmasin Selatan';
-  if (km < 11) return 'Kertak Hanyar';
-  if (km < 19.5) return 'Gambut'; // Liang Anggang (Banjarbaru) dimulai di bundarannya
-  return 'Banjarbaru';
-}
-
 // ---------- Elemen jaringan (di garis tengah) ----------
 const ELEMEN = [
   ['Simpang Jl. Pangeran Antasari', 'Simpang', 0.3], ['APILL Simpang Km 2', 'Lampu Lalu Lintas', 2.1],
@@ -70,9 +77,7 @@ const ELEMEN = [
   ['Simpang Jl. Gubernur Syarkawi', 'Simpang', 6.8], ['U-Turn Km 8', 'U-Turn', 8.1],
   ['APILL Simpang Kertak Hanyar', 'Lampu Lalu Lintas', 9.7], ['U-Turn Km 12', 'U-Turn', 12.2],
   ['APILL Simpang Empat Gambut', 'Lampu Lalu Lintas', 14.0], ['Bundaran Kilometer 17', 'Bundaran', kmOf([-3.4260, 114.6845])],
-  ['Bundaran Liang Anggang', 'Bundaran', kmOf([-3.4445, 114.7000])], ['APILL Simpang Bandara', 'Lampu Lalu Lintas', 25.3],
-  ['U-Turn Km 27', 'U-Turn', 27.4], ['Simpang Landasan Ulin', 'Simpang', 29.8],
-  ['APILL Simpang Km 33', 'Lampu Lalu Lintas', 33.0], ['Bundaran Simpang Empat Banjarbaru', 'Bundaran', 36.0],
+  ['Bundaran Liang Anggang', 'Bundaran', kmOf([-3.4445, 114.7000])], ['Bundaran Landasan Ulin', 'Bundaran', KM_AKHIR],
 ];
 const elemen = ELEMEN.map(([nama, jenis, km], i) => ({
   id: `EJ-${String(i + 1).padStart(2, '0')}`, nama, jenis, km, ll: atKm(km),
@@ -86,9 +91,6 @@ const FASILITAS = [
   ['SMP Negeri 1 Kertak Hanyar', 'Sekolah', 10.6, 1], ['Pasar Gambut', 'Pasar', 14.2, -1],
   ['Puskesmas Gambut', 'Rumah Sakit', 14.6, 1], ['SMA Negeri 1 Gambut', 'Sekolah', 15.8, -1],
   ['Kantor Kecamatan Gambut', 'Perkantoran', 16.4, 1], ['SD Negeri Liang Anggang', 'Sekolah', 22.0, -1],
-  ['Kantor Bandara Syamsudin Noor', 'Perkantoran', 25.6, 1], ['Pasar Landasan Ulin', 'Pasar', 29.5, -1],
-  ['SMK Negeri Banjarbaru', 'Sekolah', 32.4, 1], ['Kantor Pemerintahan Banjarbaru', 'Perkantoran', 34.6, -1],
-  ['Universitas Lambung Mangkurat Banjarbaru', 'Sekolah', 35.6, 1],
 ];
 const fasilitas = FASILITAS.map(([nama, jenis, km, side], i) => ({
   id: `FP-${String(i + 1).padStart(2, '0')}`, nama, jenis, km, ll: offsetPt(km, side * between(60, 150)),
@@ -96,42 +98,61 @@ const fasilitas = FASILITAS.map(([nama, jenis, km, side], i) => ({
 
 // ---------- Segmen ±500 m & titik kerusakan ----------
 const TINGKAT = [['Ringan', 1], ['Sedang', 2], ['Berat', 3]];
-const JENIS = ['Lubang', 'Retak', 'Amblas', 'Bergelombang', 'Tambalan Rusak'];
 const MACET = [['Lancar', 1], ['Padat', 2], ['Macet', 3]];
+const K2_BATAS = [3, 8]; // ≤3 titik = 1, 4–8 = 2, >8 = 3
 const W = { K1: 0.35, K2: 0.15, K3: 0.20, K4: 0.15, K5: 0.15 };
 assert(Math.abs(Object.values(W).reduce((a, b) => a + b) - 1) < 1e-9, 'Bobot SAW harus berjumlah 1');
 
-function dimensi(tingkat) {
-  const s = { Ringan: [0.3, 1.2, 1, 3], Sedang: [0.8, 2.5, 3, 6], Berat: [1.5, 5, 6, 15] }[tingkat];
-  return { panjang_m: r2(between(s[0], s[1])), lebar_m: r2(between(s[0] * 0.6, s[1] * 0.8)), kedalaman_cm: Math.round(between(s[2], s[3])) };
-}
 const kelas = (S) => (S >= 2.3 ? 'Tinggi' : S >= 1.7 ? 'Sedang' : 'Rendah');
+
+// Titik kerusakan = hasil model ML (tools/ml-kerusakan.geojson, salinan ML/peta/kerusakan.geojson): nama foto, koordinat,
+// label manual dan prediksi. Kecamatan dan tanggal survei diambil dari geotag.json lewat kecocokan koordinat.
+// Nama foto di geotag.json bergeser satu urutan terhadap data ML (koordinat foto N di geotag = koordinat foto N-1 di ML),
+// sedangkan data ML cocok 1:1 dengan file di Dataset/**/Crop foto, jadi data ML yang dipakai sebagai acuan.
+const tingkatUI = (t) => (t === 'Parah' ? 'Berat' : t); // UI memakai istilah "Berat"
+const geotagByXY = new Map(require('./geotag.json').map((g) => [`${g.lat.toFixed(6)},${g.lon.toFixed(6)}`, g]));
+const GEOTAG = JSON.parse(fs.readFileSync(path.join(__dirname, 'ml-kerusakan.geojson'), 'utf8')).features.map((f) => {
+  const [lon, lat] = f.geometry.coordinates, m = f.properties;
+  const g = geotagByXY.get(`${lat.toFixed(6)},${lon.toFixed(6)}`);
+  assert(g, `Koordinat ${m.file} tidak ada di geotag.json`);
+  return { arah: m.arah, foto: `${m.file}.jpg`, lat, lon, kecamatan: g.kecamatan, tanggal: g.tanggal,
+    jenis: m.jenis_manual, tingkat: tingkatUI(m.tingkat_manual),
+    pred: { jenis: m.jenis_pred, jenis_conf: m.jenis_conf, tingkat: tingkatUI(m.tingkat_pred), tingkat_conf: m.tingkat_conf,
+      peluang_parah: m.p_parah_2kelas, waspada_parah: m.waspada_parah, dipakai_training: m.dipakai_training } };
+});
+const bySeg = new Map(); // `${arah}|${i}` → titik survei
+for (const g of GEOTAG) {
+  const pr = project([g.lat, g.lon]);
+  const i = Math.min(Math.floor(pr.km / 0.5), KM_AKHIR * 2 - 1);
+  const key = `${g.arah}|${i}`;
+  if (!bySeg.has(key)) bySeg.set(key, []);
+  bySeg.get(key).push({ ...g, km: pr.km, offM: pr.d * 111320 });
+}
+const jauh = GEOTAG.length - [...bySeg.values()].flat().filter((g) => g.offM <= 150).length;
+if (jauh) console.warn(`peringatan: ${jauh} titik geotag >150 m dari garis tengah`);
 
 const segmen = [], titik = [], jalur = [];
 let nTitik = 0, nAlt = 0;
 for (const arah of ['Pergi', 'Pulang']) {
-  for (let i = 0; i < KM_TOTAL * 2; i++) {
-    if (rnd() > 0.42) continue; // hanya segmen dengan temuan kerusakan yang diekspor
+  for (let i = 0; i < KM_AKHIR * 2; i++) {
+    const survei = bySeg.get(`${arah}|${i}`);
+    if (!survei) continue; // hanya segmen dengan temuan kerusakan yang diekspor
     const kmA = i * 0.5, kmB = kmA + 0.5, kmMid = kmA + 0.25;
-    const no = arah === 'Pergi' ? i + 1 : KM_TOTAL * 2 - i; // pulang dihitung dari Banjarbaru
+    const no = arah === 'Pergi' ? i + 1 : KM_AKHIR * 2 - i; // pulang dihitung dari Bundaran Landasan Ulin
     const id_segmen = `SEG-${arah === 'Pergi' ? 'PG' : 'PL'}-${String(no).padStart(3, '0')}`;
-    const kecamatan = kecamatanAt(kmMid);
-    const urban = kmMid < 11 || kmMid > 30;
+    const kc = {}; survei.forEach((g) => { kc[g.kecamatan] = (kc[g.kecamatan] || 0) + 1; });
+    const kecamatan = Object.keys(kc).reduce((a, b) => (kc[b] > kc[a] ? b : a)); // kecamatan terbanyak di segmen
+    const urban = kmMid < 11;
     const [kemacetan, k3] = urban ? pick([MACET[1], MACET[2], MACET[2], MACET[0]]) : pick([MACET[0], MACET[0], MACET[1], MACET[2]]);
 
-    // titik kerusakan dalam segmen
-    const n = 1 + Math.floor(rnd() * 4);
-    const pts = [];
-    for (let k = 0; k < n; k++) {
-      const km = between(kmA + 0.02, kmB - 0.02);
-      const [tingkat] = pick([TINGKAT[0], TINGKAT[0], TINGKAT[1], TINGKAT[1], TINGKAT[2]]);
-      const ll = offsetPt(km, LANE[arah] + between(-3, 3));
-      pts.push({ km, tingkat, ll, jenis: pick(JENIS), ...dimensi(tingkat) });
-    }
+    // titik kerusakan dalam segmen (posisi, arah, kecamatan, tanggal dari survei)
+    const pts = survei.sort((a, b) => a.km - b.km).map((g) => {
+      return { km: g.km, tingkat: g.tingkat, ll: [g.lat, g.lon], jenis: g.jenis, pred: g.pred,
+        kecamatan: g.kecamatan, tanggal: g.tanggal, foto_asli: g.foto };
+    });
+    const n = pts.length;
     const k1 = Math.max(...pts.map((p) => TINGKAT.find((t) => t[0] === p.tingkat)[1]));
-    const panjang_rusak_m = Math.round(between(15, 60) * n);
-    const proporsi = panjang_rusak_m / 500;
-    const k2 = proporsi < 0.1 ? 1 : proporsi < 0.25 ? 2 : 3;
+    const k2 = n <= K2_BATAS[0] ? 1 : n <= K2_BATAS[1] ? 2 : 3; // K2 = jumlah titik kerusakan per ruas 500 m
 
     const mid = offsetPt(kmMid, LANE[arah]);
     const fasDekat = fasilitas.filter((f) => haversine(mid, f.ll) <= 450); // dari tengah segmen (250 m) + 200 m
@@ -141,7 +162,7 @@ for (const arah of ['Pergi', 'Pulang']) {
     let tambahan_jarak_m = null, k5 = 3;
     if (k1 >= 2 && rnd() < 0.5) {
       const side = arah === 'Pergi' ? 1 : -1, off = between(250, 700);
-      const a = Math.max(kmA - 0.3, 0), b = Math.min(kmB + 0.3, KM_TOTAL);
+      const a = Math.max(kmA - 0.3, 0), b = Math.min(kmB + 0.3, KM_AKHIR);
       const detour = [offsetPt(a, LANE[arah]), offsetPt(a + 0.05, side * off), offsetPt((a + b) / 2, side * (off + 60)),
         offsetPt(b - 0.05, side * off), offsetPt(b, LANE[arah])];
       if (arah === 'Pulang') detour.reverse();
@@ -169,8 +190,8 @@ for (const arah of ['Pergi', 'Pulang']) {
     segmen.push({
       type: 'Feature',
       properties: { id_segmen, ruas, arah, kecamatan, km_awal: kmA, km_akhir: kmB, panjang_m: 500,
-        jumlah_titik: n, tingkat_kerusakan: tingkatSeg, kemacetan, panjang_rusak_m,
-        proporsi_rusak: r2(proporsi), jumlah_fasilitas_200m: fasDekat.length, tambahan_jarak_m,
+        jumlah_titik: n, tingkat_kerusakan: tingkatSeg, kemacetan,
+        jumlah_fasilitas_200m: fasDekat.length, tambahan_jarak_m,
         k1, k2, k3, k4, k5, skor_saw: S, kelas_prioritas: kelas(S) },
       geometry: { type: 'LineString', coordinates: line.map(toXY) },
     });
@@ -181,16 +202,26 @@ for (const arah of ['Pergi', 'Pulang']) {
       const fas = fasilitas.filter((f) => haversine(p.ll, f.ll) <= 200).map((f) => f.nama);
       titik.push({
         type: 'Feature',
-        properties: { id_kerusakan: `KR-${String(nTitik).padStart(3, '0')}`, id_segmen, ruas, arah, kecamatan,
+        properties: { id_kerusakan: `KR-${String(nTitik).padStart(3, '0')}`, id_segmen, ruas, arah, kecamatan: p.kecamatan,
           km: r2(p.km), jenis_kerusakan: p.jenis, tingkat_kerusakan: p.tingkat,
-          panjang_m: p.panjang_m, lebar_m: p.lebar_m, kedalaman_cm: p.kedalaman_cm, kemacetan,
+          prediksi_jenis: p.pred.jenis, prediksi_jenis_conf: p.pred.jenis_conf,
+          prediksi_tingkat: p.pred.tingkat, prediksi_tingkat_conf: p.pred.tingkat_conf,
+          peluang_parah: p.pred.peluang_parah, waspada_parah: p.pred.waspada_parah, dipakai_training: p.pred.dipakai_training,
+          kemacetan,
           elemen_terdekat: ej.d <= 100 ? `${ej.e.nama} (${Math.round(ej.d)} m)` : null,
           fasilitas_200m: fas.length ? fas.join('; ') : null,
-          skor_saw: S, kelas_prioritas: kelas(S), foto: null, tanggal_survei: '2026-05-0' + (1 + Math.floor(rnd() * 9)) },
+          skor_saw: S, kelas_prioritas: kelas(S), foto: fotoPath(p.foto_asli), foto_asli: p.foto_asli, tanggal_survei: p.tanggal },
         geometry: { type: 'Point', coordinates: toXY(p.ll) },
       });
     }
   }
+}
+
+// Foto hasil konversi WebP (tanpa overlay geotag) ada di assets/foto. Tautkan hanya bila filenya ada, agar tidak ada gambar rusak.
+function fotoPath(asli) {
+  if (!asli) return null;
+  const rel = `assets/foto/${asli.replace(/\.[^.]+$/, '')}.webp`;
+  return fs.existsSync(path.join(__dirname, '..', rel)) ? rel : null;
 }
 
 const fc = (name, features) => ({ type: 'FeatureCollection', name,

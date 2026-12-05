@@ -20,8 +20,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.598308,
-     -3.322401
+     114.598353,
+     -3.322434
     ]
    }
   },
@@ -37,8 +37,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.611331,
-     -3.329898
+     114.611654,
+     -3.330122
     ]
    }
   },
@@ -54,8 +54,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.618463,
-     -3.339165
+     114.61884,
+     -3.339701
     ]
    }
   },
@@ -71,8 +71,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.623488,
-     -3.345901
+     114.623998,
+     -3.346571
     ]
    }
   },
@@ -88,8 +88,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.635222,
-     -3.361262
+     114.635997,
+     -3.362272
     ]
    }
   },
@@ -105,8 +105,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.641824,
-     -3.369968
+     114.642733,
+     -3.371181
     ]
    }
   },
@@ -122,8 +122,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.649976,
-     -3.380662
+     114.65108,
+     -3.382104
     ]
    }
   },
@@ -139,8 +139,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.662749,
-     -3.397345
+     114.664138,
+     -3.399157
     ]
    }
   },
@@ -156,8 +156,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.671924,
-     -3.409374
+     114.673511,
+     -3.411458
     ]
    }
   },
@@ -167,14 +167,14 @@
     "id_elemen": "EJ-10",
     "nama": "Bundaran Kilometer 17",
     "jenis": "Bundaran",
-    "km": 16.4,
+    "km": 16.1,
     "buffer_m": 100
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.684105,
-     -3.425451
+     114.684398,
+     -3.425846
     ]
    }
   },
@@ -184,14 +184,14 @@
     "id_elemen": "EJ-11",
     "nama": "Bundaran Liang Anggang",
     "jenis": "Bundaran",
-    "km": 19.5,
+    "km": 19.1,
     "buffer_m": 100
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.700377,
-     -3.445567
+     114.700582,
+     -3.445508
     ]
    }
   },
@@ -199,84 +199,16 @@
    "type": "Feature",
    "properties": {
     "id_elemen": "EJ-12",
-    "nama": "APILL Simpang Bandara",
-    "jenis": "Lampu Lalu Lintas",
-    "km": 25.3,
-    "buffer_m": 100
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.748623,
-     -3.442769
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_elemen": "EJ-13",
-    "nama": "U-Turn Km 27",
-    "jenis": "U-Turn",
-    "km": 27.4,
-    "buffer_m": 100
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.766106,
-     -3.445028
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_elemen": "EJ-14",
-    "nama": "Simpang Landasan Ulin",
-    "jenis": "Simpang",
-    "km": 29.8,
-    "buffer_m": 100
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.785827,
-     -3.448723
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_elemen": "EJ-15",
-    "nama": "APILL Simpang Km 33",
-    "jenis": "Lampu Lalu Lintas",
-    "km": 33,
-    "buffer_m": 100
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.811887,
-     -3.445341
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id_elemen": "EJ-16",
-    "nama": "Bundaran Simpang Empat Banjarbaru",
+    "nama": "Bundaran Landasan Ulin",
     "jenis": "Bundaran",
-    "km": 36,
+    "km": 24,
     "buffer_m": 100
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     114.83666,
-     -3.44301
+     114.742429,
+     -3.441207
     ]
    }
   }

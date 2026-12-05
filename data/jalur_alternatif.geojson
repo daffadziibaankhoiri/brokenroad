@@ -12,34 +12,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-01",
-    "id_segmen": "SEG-PG-002",
+    "id_segmen": "SEG-PG-003",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 0,5",
-    "panjang_m": 1763,
-    "tambahan_jarak_m": 745
+    "nama": "Pengalihan via jalan lingkungan Km 1,0",
+    "panjang_m": 1942,
+    "tambahan_jarak_m": 896
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.597598,
-      -3.321964
+      114.601399,
+      -3.323908
      ],
      [
-      114.599444,
-      -3.318973
+      114.60312,
+      -3.320388
      ],
      [
-      114.603003,
-      -3.32026
+      114.608083,
+      -3.322303
      ],
      [
-      114.607332,
-      -3.322996
+      114.611368,
+      -3.325145
      ],
      [
-      114.605792,
-      -3.326086
+      114.609567,
+      -3.328607
      ]
     ]
    }
@@ -48,34 +48,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-02",
-    "id_segmen": "SEG-PG-015",
+    "id_segmen": "SEG-PG-005",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 7,0",
-    "panjang_m": 2310,
-    "tambahan_jarak_m": 1283
+    "nama": "Pengalihan via jalan lingkungan Km 2,0",
+    "panjang_m": 1596,
+    "tambahan_jarak_m": 557
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.634775,
-      -3.360546
+      114.608852,
+      -3.328131
      ],
      [
-      114.639899,
-      -3.357166
+      114.610491,
+      -3.326454
      ],
      [
-      114.642881,
-      -3.360192
+      114.614635,
+      -3.328874
      ],
      [
-      114.645008,
-      -3.363892
+      114.617203,
+      -3.33302
      ],
      [
-      114.640366,
-      -3.36791
+      114.615539,
+      -3.334673
      ]
     ]
    }
@@ -84,34 +84,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-03",
-    "id_segmen": "SEG-PG-017",
+    "id_segmen": "SEG-PG-008",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 8,0",
-    "panjang_m": 1534,
-    "tambahan_jarak_m": 506
+    "nama": "Pengalihan via jalan lingkungan Km 3,5",
+    "panjang_m": 1582,
+    "tambahan_jarak_m": 533
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.639862,
-      -3.367237
+      114.617462,
+      -3.337522
      ],
      [
-      114.642224,
-      -3.365986
+      114.62007,
+      -3.336286
      ],
      [
-      114.645184,
-      -3.369015
+      114.622885,
+      -3.339376
      ],
      [
-      114.647281,
-      -3.372679
+      114.625034,
+      -3.343082
      ],
      [
-      114.645434,
-      -3.374614
+      114.623022,
+      -3.345154
      ]
     ]
    }
@@ -120,34 +120,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-04",
-    "id_segmen": "SEG-PG-025",
+    "id_segmen": "SEG-PG-013",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 12,0",
-    "panjang_m": 1916,
-    "tambahan_jarak_m": 889
+    "nama": "Pengalihan via jalan lingkungan Km 6,0",
+    "panjang_m": 1456,
+    "tambahan_jarak_m": 406
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.660256,
-      -3.393962
+      114.630331,
+      -3.354707
      ],
      [
-      114.663971,
-      -3.391637
+      114.632325,
+      -3.353723
      ],
      [
-      114.666959,
-      -3.39465
+      114.635358,
+      -3.356815
      ],
      [
-      114.669092,
-      -3.398315
+      114.637532,
+      -3.360559
      ],
      [
-      114.665882,
-      -3.401298
+      114.636061,
+      -3.362223
      ]
     ]
    }
@@ -156,34 +156,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-05",
-    "id_segmen": "SEG-PG-029",
+    "id_segmen": "SEG-PG-016",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 14,0",
-    "panjang_m": 1649,
-    "tambahan_jarak_m": 622
+    "nama": "Pengalihan via jalan lingkungan Km 7,5",
+    "panjang_m": 1632,
+    "tambahan_jarak_m": 581
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.670469,
-      -3.407313
+      114.638139,
+      -3.36496
      ],
      [
-      114.673251,
-      -3.405739
+      114.640771,
+      -3.363498
      ],
      [
-      114.676216,
-      -3.408753
+      114.643796,
+      -3.36661
      ],
      [
-      114.67833,
-      -3.412404
+      114.64595,
+      -3.370362
      ],
      [
-      114.676072,
-      -3.414666
+      114.643835,
+      -3.372502
      ]
     ]
    }
@@ -192,34 +192,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-06",
-    "id_segmen": "SEG-PG-032",
+    "id_segmen": "SEG-PG-017",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 15,5",
-    "panjang_m": 1818,
-    "tambahan_jarak_m": 790
+    "nama": "Pengalihan via jalan lingkungan Km 8,0",
+    "panjang_m": 2010,
+    "tambahan_jarak_m": 960
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.678106,
-      -3.417343
+      114.640729,
+      -3.368388
      ],
      [
-      114.681459,
-      -3.415314
+      114.644757,
+      -3.365884
      ],
      [
-      114.684438,
-      -3.418359
+      114.64777,
+      -3.368985
      ],
      [
-      114.686549,
-      -3.422067
+      114.649915,
+      -3.372694
      ],
      [
-      114.683671,
-      -3.424727
+      114.64644,
+      -3.375917
      ]
     ]
    }
@@ -228,34 +228,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-07",
-    "id_segmen": "SEG-PG-045",
+    "id_segmen": "SEG-PG-018",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 22,0",
-    "panjang_m": 1434,
-    "tambahan_jarak_m": 407
+    "nama": "Pengalihan via jalan lingkungan Km 8,5",
+    "panjang_m": 2088,
+    "tambahan_jarak_m": 1037
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.718697,
-      -3.44327
+      114.643315,
+      -3.371818
      ],
      [
-      114.71891,
-      -3.441072
+      114.647609,
+      -3.369107
      ],
      [
-      114.723048,
-      -3.440138
+      114.650609,
+      -3.372159
      ],
      [
-      114.727292,
-      -3.440287
+      114.652818,
+      -3.375912
      ],
      [
-      114.727902,
-      -3.442411
+      114.649057,
+      -3.379324
      ]
     ]
    }
@@ -264,34 +264,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-08",
-    "id_segmen": "SEG-PG-051",
+    "id_segmen": "SEG-PG-019",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 25,0",
-    "panjang_m": 1697,
-    "tambahan_jarak_m": 678
+    "nama": "Pengalihan via jalan lingkungan Km 9,0",
+    "panjang_m": 2254,
+    "tambahan_jarak_m": 1203
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.743801,
-      -3.441368
+      114.645912,
+      -3.375239
      ],
      [
-      114.745191,
-      -3.437877
+      114.650757,
+      -3.372044
      ],
      [
-      114.748901,
-      -3.438421
+      114.653824,
+      -3.375144
      ],
      [
-      114.752798,
-      -3.43937
+      114.655998,
+      -3.378877
      ],
      [
-      114.752812,
-      -3.443127
+      114.651666,
+      -3.382736
      ]
     ]
    }
@@ -300,34 +300,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-09",
-    "id_segmen": "SEG-PG-061",
+    "id_segmen": "SEG-PG-026",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 30,0",
-    "panjang_m": 2199,
-    "tambahan_jarak_m": 1173
+    "nama": "Pengalihan via jalan lingkungan Km 12,5",
+    "panjang_m": 1820,
+    "tambahan_jarak_m": 769
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.784993,
-      -3.448594
+      114.664202,
+      -3.399108
      ],
      [
-      114.785727,
-      -3.442994
+      114.667496,
+      -3.397119
      ],
      [
-      114.789978,
-      -3.442707
+      114.67054,
+      -3.400212
      ],
      [
-      114.79414,
-      -3.443499
+      114.672728,
+      -3.403964
      ],
      [
-      114.794222,
-      -3.449147
+      114.669942,
+      -3.406617
      ]
     ]
    }
@@ -336,34 +336,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-10",
-    "id_segmen": "SEG-PG-068",
+    "id_segmen": "SEG-PG-028",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 33,5",
-    "panjang_m": 1804,
-    "tambahan_jarak_m": 789
+    "nama": "Pengalihan via jalan lingkungan Km 13,5",
+    "panjang_m": 1830,
+    "tambahan_jarak_m": 780
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.813512,
-      -3.444905
+      114.669423,
+      -3.405932
      ],
      [
-      114.813176,
-      -3.441378
+      114.672787,
+      -3.403919
      ],
      [
-      114.816284,
-      -3.439844
+      114.675805,
+      -3.407015
      ],
      [
-      114.821915,
-      -3.439143
+      114.677966,
+      -3.410746
      ],
      [
-      114.822374,
-      -3.442665
+      114.675138,
+      -3.413459
      ]
     ]
    }
@@ -372,34 +372,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-11",
-    "id_segmen": "SEG-PG-072",
+    "id_segmen": "SEG-PG-030",
     "arah": "Pergi",
-    "nama": "Pengalihan via jalan lingkungan Km 35,5",
-    "panjang_m": 2036,
-    "tambahan_jarak_m": 1290
+    "nama": "Pengalihan via jalan lingkungan Km 14,5",
+    "panjang_m": 2074,
+    "tambahan_jarak_m": 1024
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.829939,
-      -3.442794
+      114.674612,
+      -3.41278
      ],
      [
-      114.830456,
-      -3.43667
+      114.678813,
+      -3.410095
      ],
      [
-      114.833439,
-      -3.436183
+      114.681864,
+      -3.413196
      ],
      [
-      114.836384,
-      -3.43679
+      114.68405,
+      -3.416959
      ],
      [
-      114.836662,
-      -3.442929
+      114.680345,
+      -3.420294
      ]
     ]
    }
@@ -408,34 +408,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-12",
-    "id_segmen": "SEG-PL-068",
-    "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 2,0",
-    "panjang_m": 1690,
-    "tambahan_jarak_m": 680
+    "id_segmen": "SEG-PG-031",
+    "arah": "Pergi",
+    "nama": "Pengalihan via jalan lingkungan Km 15,0",
+    "panjang_m": 2325,
+    "tambahan_jarak_m": 1274
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.615112,
-      -3.33433
+      114.677225,
+      -3.41619
      ],
      [
-      114.611363,
-      -3.336387
+      114.68233,
+      -3.41284
      ],
      [
-      114.609087,
-      -3.334375
+      114.685378,
+      -3.415956
      ],
      [
-      114.606479,
-      -3.331861
+      114.68755,
+      -3.419732
      ],
      [
-      114.608497,
-      -3.328089
+      114.68293,
+      -3.423725
      ]
     ]
    }
@@ -444,34 +444,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-13",
-    "id_segmen": "SEG-PL-060",
-    "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 6,0",
-    "panjang_m": 1670,
-    "tambahan_jarak_m": 642
+    "id_segmen": "SEG-PG-039",
+    "arah": "Pergi",
+    "nama": "Pengalihan via jalan lingkungan Km 19,0",
+    "panjang_m": 1483,
+    "tambahan_jarak_m": 537
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.635158,
-      -3.361312
+      114.698024,
+      -3.443472
      ],
      [
-      114.632314,
-      -3.362952
+      114.701087,
+      -3.440763
      ],
      [
-      114.629341,
-      -3.359937
+      114.700826,
+      -3.44057
      ],
      [
-      114.627227,
-      -3.356275
+      114.705667,
+      -3.440408
      ],
      [
-      114.629552,
-      -3.35396
+      114.706487,
+      -3.444416
      ]
     ]
    }
@@ -480,34 +480,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-14",
-    "id_segmen": "SEG-PL-057",
-    "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 7,5",
-    "panjang_m": 1749,
-    "tambahan_jarak_m": 722
+    "id_segmen": "SEG-PG-046",
+    "arah": "Pergi",
+    "nama": "Pengalihan via jalan lingkungan Km 22,5",
+    "panjang_m": 1986,
+    "tambahan_jarak_m": 937
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.642768,
-      -3.371362
+      114.727017,
+      -3.442486
      ],
      [
-      114.639624,
-      -3.373203
+      114.72704,
+      -3.43787
      ],
      [
-      114.636661,
-      -3.370171
+      114.73127,
+      -3.436953
      ],
      [
-      114.634565,
-      -3.366512
+      114.735581,
+      -3.437115
      ],
      [
-      114.637194,
-      -3.363986
+      114.736431,
+      -3.441653
      ]
     ]
    }
@@ -516,34 +516,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-15",
-    "id_segmen": "SEG-PL-055",
+    "id_segmen": "SEG-PL-047",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 8,5",
-    "panjang_m": 2281,
-    "tambahan_jarak_m": 1254
+    "nama": "Pengalihan via jalan lingkungan Km 0,5",
+    "panjang_m": 1625,
+    "tambahan_jarak_m": 588
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.647872,
-      -3.378039
+      114.605905,
+      -3.326355
      ],
      [
-      114.64287,
-      -3.381351
+      114.603741,
+      -3.328835
      ],
      [
-      114.639861,
-      -3.378329
+      114.600469,
+      -3.327771
      ],
      [
-      114.637734,
-      -3.374627
+      114.596581,
+      -3.325208
      ],
      [
-      114.642263,
-      -3.370689
+      114.597574,
+      -3.322122
      ]
     ]
    }
@@ -552,34 +552,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-16",
-    "id_segmen": "SEG-PL-049",
+    "id_segmen": "SEG-PL-045",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 11,5",
-    "panjang_m": 2273,
-    "tambahan_jarak_m": 1246
+    "nama": "Pengalihan via jalan lingkungan Km 1,5",
+    "panjang_m": 1830,
+    "tambahan_jarak_m": 784
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.663195,
-      -3.398062
+      114.612872,
+      -3.331328
      ],
      [
-      114.658195,
-      -3.401363
+      114.609593,
+      -3.334131
      ],
      [
-      114.655218,
-      -3.398364
+      114.606438,
+      -3.332506
      ],
      [
-      114.653078,
-      -3.394691
+      114.603178,
+      -3.329681
      ],
      [
-      114.65757,
-      -3.390726
+      114.60519,
+      -3.325881
      ]
     ]
    }
@@ -588,34 +588,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-17",
-    "id_segmen": "SEG-PL-042",
+    "id_segmen": "SEG-PL-043",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 15,0",
-    "panjang_m": 2227,
-    "tambahan_jarak_m": 1199
+    "nama": "Pengalihan via jalan lingkungan Km 2,5",
+    "panjang_m": 1840,
+    "tambahan_jarak_m": 796
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.681021,
-      -3.421461
+      114.617805,
+      -3.338326
      ],
      [
-      114.67614,
-      -3.424614
+      114.613879,
+      -3.340448
      ],
      [
-      114.673195,
-      -3.421616
+      114.611047,
+      -3.337212
      ],
      [
-      114.671088,
-      -3.41796
+      114.60948,
+      -3.33425
      ],
      [
-      114.67543,
-      -3.414099
+      114.612239,
+      -3.330758
      ]
     ]
    }
@@ -624,34 +624,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-18",
-    "id_segmen": "SEG-PL-027",
+    "id_segmen": "SEG-PL-042",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 22,5",
-    "panjang_m": 1780,
-    "tambahan_jarak_m": 754
+    "nama": "Pengalihan via jalan lingkungan Km 3,0",
+    "panjang_m": 1878,
+    "tambahan_jarak_m": 827
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.732102,
-      -3.442199
+      114.620289,
+      -3.341835
      ],
      [
-      114.732016,
-      -3.445984
+      114.616807,
+      -3.343881
      ],
      [
-      114.727876,
-      -3.446893
+      114.613791,
+      -3.340507
      ],
      [
-      114.723662,
-      -3.446741
+      114.611851,
+      -3.336665
      ],
      [
-      114.722895,
-      -3.443033
+      114.614925,
+      -3.334052
      ]
     ]
    }
@@ -660,34 +660,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-19",
-    "id_segmen": "SEG-PL-020",
+    "id_segmen": "SEG-PL-039",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 26,0",
-    "panjang_m": 1802,
-    "tambahan_jarak_m": 778
+    "nama": "Pengalihan via jalan lingkungan Km 4,5",
+    "panjang_m": 2147,
+    "tambahan_jarak_m": 1097
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.761131,
-      -3.444221
+      114.628112,
+      -3.352077
      ],
      [
-      114.760194,
-      -3.448012
+      114.623628,
+      -3.35496
      ],
      [
-      114.756127,
-      -3.448244
+      114.6206,
+      -3.351884
      ],
      [
-      114.751953,
-      -3.447113
+      114.618406,
+      -3.348129
      ],
      [
-      114.751958,
-      -3.443195
+      114.622374,
+      -3.344568
      ]
     ]
    }
@@ -696,34 +696,34 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-20",
-    "id_segmen": "SEG-PL-012",
+    "id_segmen": "SEG-PL-034",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 30,0",
-    "panjang_m": 2146,
-    "tambahan_jarak_m": 1120
+    "nama": "Pengalihan via jalan lingkungan Km 7,0",
+    "panjang_m": 1832,
+    "tambahan_jarak_m": 782
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.794212,
-      -3.449308
+      114.641119,
+      -3.36917
      ],
      [
-      114.793467,
-      -3.45469
+      114.637745,
+      -3.37118
      ],
      [
-      114.789241,
-      -3.454974
+      114.634736,
+      -3.368088
      ],
      [
-      114.785101,
-      -3.454188
+      114.63257,
+      -3.364349
      ],
      [
-      114.784984,
-      -3.448755
+      114.635409,
+      -3.361639
      ]
     ]
    }
@@ -732,34 +732,286 @@
    "type": "Feature",
    "properties": {
     "id_jalur": "ALT-21",
-    "id_segmen": "SEG-PL-002",
+    "id_segmen": "SEG-PL-029",
     "arah": "Pulang",
-    "nama": "Pengalihan via jalan lingkungan Km 35,0",
-    "panjang_m": 1955,
-    "tambahan_jarak_m": 929
+    "nama": "Pengalihan via jalan lingkungan Km 9,5",
+    "panjang_m": 2320,
+    "tambahan_jarak_m": 1270
    },
    "geometry": {
     "type": "LineString",
     "coordinates": [
      [
-      114.834978,
-      -3.443052
+      114.654146,
+      -3.386249
      ],
      [
-      114.834454,
-      -3.447597
+      114.649034,
+      -3.389606
      ],
      [
-      114.830276,
-      -3.448056
+      114.646006,
+      -3.386531
      ],
      [
-      114.826076,
-      -3.447449
+      114.64382,
+      -3.382782
      ],
      [
-      114.825735,
-      -3.442886
+      114.648408,
+      -3.378739
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-22",
+    "id_segmen": "SEG-PL-025",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 11,5",
+    "panjang_m": 1779,
+    "tambahan_jarak_m": 729
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.664599,
+      -3.399887
+     ],
+     [
+      114.66144,
+      -3.401772
+     ],
+     [
+      114.658396,
+      -3.398687
+     ],
+     [
+      114.656209,
+      -3.394955
+     ],
+     [
+      114.658844,
+      -3.39239
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-23",
+    "id_segmen": "SEG-PL-021",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 13,5",
+    "panjang_m": 2085,
+    "tambahan_jarak_m": 1034
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.67501,
+      -3.413557
+     ],
+     [
+      114.670767,
+      -3.416274
+     ],
+     [
+      114.667723,
+      -3.413162
+     ],
+     [
+      114.665556,
+      -3.409406
+     ],
+     [
+      114.669294,
+      -3.40603
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-24",
+    "id_segmen": "SEG-PL-020",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 14,0",
+    "panjang_m": 1981,
+    "tambahan_jarak_m": 931
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.677618,
+      -3.41697
+     ],
+     [
+      114.673727,
+      -3.419394
+     ],
+     [
+      114.6707,
+      -3.416325
+     ],
+     [
+      114.668514,
+      -3.41256
+     ],
+     [
+      114.671885,
+      -3.409457
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-25",
+    "id_segmen": "SEG-PL-016",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 16,0",
+    "panjang_m": 1967,
+    "tambahan_jarak_m": 917
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.687882,
+      -3.430748
+     ],
+     [
+      114.683951,
+      -3.433063
+     ],
+     [
+      114.681007,
+      -3.429941
+     ],
+     [
+      114.678908,
+      -3.426198
+     ],
+     [
+      114.682285,
+      -3.423135
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-26",
+    "id_segmen": "SEG-PL-010",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 19,0",
+    "panjang_m": 1789,
+    "tambahan_jarak_m": 829
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.706502,
+      -3.444577
+     ],
+     [
+      114.706337,
+      -3.447325
+     ],
+     [
+      114.702528,
+      -3.448415
+     ],
+     [
+      114.696394,
+      -3.445889
+     ],
+     [
+      114.697915,
+      -3.443591
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-27",
+    "id_segmen": "SEG-PL-009",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 19,5",
+    "panjang_m": 2181,
+    "tambahan_jarak_m": 1134
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.710779,
+      -3.444179
+     ],
+     [
+      114.710881,
+      -3.450053
+     ],
+     [
+      114.706693,
+      -3.450987
+     ],
+     [
+      114.703079,
+      -3.450957
+     ],
+     [
+      114.701416,
+      -3.44535
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id_jalur": "ALT-28",
+    "id_segmen": "SEG-PL-008",
+    "arah": "Pulang",
+    "nama": "Pengalihan via jalan lingkungan Km 20,0",
+    "panjang_m": 2204,
+    "tambahan_jarak_m": 1155
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.715057,
+      -3.443779
+     ],
+     [
+      114.715158,
+      -3.449373
+     ],
+     [
+      114.710904,
+      -3.450309
+     ],
+     [
+      114.706613,
+      -3.45017
+     ],
+     [
+      114.705648,
+      -3.444658
      ]
     ]
    }
