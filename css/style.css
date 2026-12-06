@@ -1,6 +1,11 @@
-/* BrokenRoad v6: antarmuka gelap sipil. Kaca (blur) hanya dipakai di dua panel yang melayang di atas peta,
-   karena di situ peta memang harus tetap terlihat. Semua permukaan lain solid. */
+/* BrokenRoad v7: liquid glass di atas bola warna buram. Permukaan kaca = gradasi putih tipis + blur + saturasi,
+   dengan garis cahaya di tepi atas (inset). Sudut memakai squircle (corner-shape) bila browser mendukung,
+   dan tetap bulat biasa bila tidak. */
 :root {
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .09));
+  --glass-blur: blur(26px) saturate(190%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .06), inset 0 0 24px rgba(255, 255, 255, .04), 0 24px 60px rgba(0, 0, 0, .4);
+  --glass-line: rgba(255, 255, 255, .22);
   --bg: #070B14;
   --surface: #101828;      /* kartu dan bar */
   --surface-hi: #172033;   /* hover dan penekanan */
@@ -57,18 +62,24 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
 .skip-link { position: absolute; left: 12px; top: -64px; z-index: 2000; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--night); font-weight: 600; text-decoration: none; }
 .skip-link:focus { top: 12px; }
 
-/* Permukaan dasar: solid, tanpa bayangan */
+/* Permukaan dasar: kaca */
 .card, .chip {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-edge);
   border-radius: var(--radius);
 }
 
-/* ---------- Navbar ---------- */
-.navbar { position: sticky; top: 0; z-index: 1100; /* di atas panel di atas peta (1001) */ display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--gutter);
-  background: rgba(10, 15, 26, .96); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font: 700 1.25rem var(--f-head); }
-.dot { color: var(--amber); font-style: normal; }
+/* ---------- Navbar: pil kaca melayang ---------- */
+.navbar { position: sticky; top: 16px; z-index: 1100; /* di atas panel di atas peta (1001) */ display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 16px var(--gutter) 0; padding: 10px 12px 10px 20px; border-radius: 999px;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand svg { display: block; width: 160px; height: auto; }
+.brand text { font: 700 64px var(--f-head); letter-spacing: 4px; }
+.brand--light { margin-bottom: 12px; }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); background: var(--fill); }
@@ -91,24 +102,27 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
 
 /* KPI */
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0; max-width: 580px; }
-.metrics div { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.metrics div { padding: 14px 16px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); border-radius: 20px; }
 .metrics dt { font-size: 12px; color: var(--muted); }
 .metrics dd { margin: 4px 0 0; font-size: 1.8rem; font-weight: 600; line-height: 1.1; color: var(--ink); }
 .metrics dd small { font-size: .9rem; color: var(--muted); font-weight: 400; }
-.metrics .metrics__alert { box-shadow: inset 0 3px 0 var(--berat); }
+.metrics .metrics__alert { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 3px 0 var(--berat), 0 24px 60px rgba(0, 0, 0, .4); }
 .metrics__alert dd { color: var(--berat); }
 .btn-primary { display: inline-block; text-decoration: none; font: 600 15px var(--f-body); color: var(--night); background: var(--amber);
-  padding: 12px 22px; border-radius: 999px; transition: transform .15s, background .15s; }
-.btn-primary:hover { transform: translateY(-1px); background: var(--amber-ink); }
-.btn-primary:active { transform: translateY(0); background: #D98A06; }
+  padding: 12px 22px; border-radius: 999px; transition: translate .15s, background .15s; }
+/* angkat saat hover lewat properti `translate`, bukan `transform`: GSAP menulis `transform` inline di setiap frame,
+   dan transisi CSS pada `transform` membuat tombol macet di posisi awal animasi (y: 24) */
+.btn-primary:hover { translate: 0 -1px; background: var(--amber-ink); }
+.btn-primary:active { translate: 0 0; background: #D98A06; }
 .hero__quote { position: relative; margin-top: 36px; font-style: italic; color: var(--muted); font-size: 14px; }
 .hero__quote::before { content: ''; display: inline-block; width: 20px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--amber-ink); }
 
 /* Peta mini */
-.route-card { margin: 0; padding: 16px; border-radius: 20px;
+.route-card { margin: 0; padding: 20px; border-radius: 32px;
   background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 40px 40px,
-              linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px, var(--surface);
-  border: 1px solid var(--line); }
+              linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 40px 40px, var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); }
 .route-card__head { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 /* rasio dikunci sesuai viewBox data (488 x 423): ruang sudah ada sebelum JS menggambar, jadi tidak ada layout shift */
 .route-map { display: block; width: 100%; height: auto; aspect-ratio: 488 / 423; margin: 8px 0; }
@@ -126,12 +140,12 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
   filter: blur(40px); }
 .hero__stage .route-card { transform: perspective(1400px) rotateY(-6deg) rotateX(3deg); }
 .chip { position: absolute; z-index: 2; display: grid; gap: 4px; padding: 12px 16px; text-align: left; font: inherit; color: var(--ink);
-  background: var(--surface-hi); border-color: var(--line-strong); }
+  background: linear-gradient(rgba(7, 11, 20, .5), rgba(7, 11, 20, .5)), var(--glass); border-color: var(--glass-line); border-radius: 20px; }
 .chip[hidden] { display: none; }
 .chip__label { font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .chip--top { top: 22%; right: -12px; width: 240px; grid-template-columns: 1fr auto; border-left: 3px solid var(--berat);
   transition: transform .2s, background .2s; }
-.chip--top:hover { transform: translateY(-3px); background: #1E2A42; }
+.chip--top:hover { transform: translateY(-3px); }
 .chip--top:active { transform: translateY(0); }
 .chip--top .chip__label, .chip--top .chip__title, .chip--top .chip__meta { grid-column: 1; }
 .chip__title { font: 600 15px var(--f-head); }
@@ -156,7 +170,7 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
 .section-head__sub { color: #A8B3C4; margin: 0; }
 
 /* ---------- Filter bar ---------- */
-.filter-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px 16px; margin-bottom: 16px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 10px 20px; margin-bottom: 16px; border-radius: 32px; }
 .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .filter-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
 .pill { font: 500 13px var(--f-body); color: var(--ink); background: var(--fill); border: 1px solid var(--line);
@@ -196,7 +210,7 @@ select.input option { background: #0F172A; color: var(--ink); }
 .input--search { min-width: 260px; }
 
 /* ---------- Workspace: peta penuh + dua panel di atasnya ---------- */
-.workspace { position: relative; height: max(680px, calc(100vh - 110px)); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+.workspace { position: relative; height: max(680px, calc(100vh - 110px)); border-radius: 32px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); }
 .map-wrap { position: absolute; inset: 0; border-radius: 0; border: 0; background: none; }
 #map { position: absolute; inset: 0; background: #1F2937; }
 .map-error, .map-loading { position: absolute; inset: 0; z-index: 900; display: grid; place-content: center; text-align: center; padding: 24px; }
@@ -205,9 +219,9 @@ select.input option { background: #0F172A; color: var(--ink); }
 .map-error[hidden], .map-loading[hidden] { display: none; }
 .map-error code { font-family: var(--f-mono); background: var(--line); padding: 2px 6px; border-radius: 4px; }
 
-/* Satu-satunya tempat kaca: panel melayang di atas peta. Blur menjaga peta tetap terbaca di belakang panel. */
-.panel--layers, .panel--side { position: absolute; z-index: 1001; box-shadow: var(--lift);
-  background: rgba(15, 23, 42, .90); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+/* Panel melayang di atas peta: kaca digelapkan agar teks tetap terbaca di atas basemap terang. */
+.panel--layers, .panel--side { position: absolute; z-index: 1001; border-radius: 24px;
+  background: linear-gradient(rgba(7, 11, 20, .5), rgba(7, 11, 20, .5)), var(--glass); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .panel--layers, .panel--side { background: rgba(15, 23, 42, .97); }
 }
@@ -360,9 +374,10 @@ select.input option { background: #0F172A; color: var(--ink); }
 .people { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 16px; }
 .person { padding: 22px; display: flex; gap: 16px; align-items: center; }
 .person h3 { font-size: 1.1rem; margin-bottom: 4px; }
-.avatar { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; font-weight: 600;
-  background: var(--night); color: var(--amber); border: 2px solid rgba(245, 158, 11, .5); }
-.person__nim { margin: 0; font-size: 13px; color: var(--ink); }
+.avatar { flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; box-sizing: border-box; border: 2px solid rgba(245, 158, 11, .55); background: var(--night); }
+.avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* foto grup: gambar diperbesar lalu digeser agar wajah di tengah lingkaran */
+.avatar--zoom img { width: 150px; height: 150px; max-width: none; margin: -25px 0 0 -36px; object-fit: fill; }
 .person__meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 /* kartu penekanan bertint amber */
 .course, .cta-strip { background: color-mix(in srgb, var(--amber) 8%, var(--surface)); color: #CBD5E1; border: 1px solid rgba(245, 158, 11, .35); }
@@ -383,7 +398,7 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* Animasi .reveal dan lainnya ada di js/anim.js (GSAP + ScrollTrigger) */
 
 /* ---------- Footer ---------- */
-.footer { background: #060A12; border-top: 1px solid var(--line); color: #CBD5E1; margin-top: 48px; padding: 40px 0 20px; font-size: 14px; }
+.footer { background: rgba(6, 10, 18, .55); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-top: 1px solid var(--glass-line); color: #CBD5E1; margin-top: 48px; padding: 40px 0 20px; font-size: 14px; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 32px; }
 .footer h3 { color: #fff; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; font-family: var(--f-head); }
 .footer ul { margin: 0; padding-left: 18px; }
@@ -446,4 +461,10 @@ select.input option { background: #0F172A; color: var(--ink); }
   .nav-links a { padding: 0 12px; }
   .layer-row input { width: 20px; height: 20px; }
   .workspace .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+}
+
+/* Squircle (continuous curvature) di semua sudut membulat. Bentuk bulat sempurna dikecualikan,
+   karena squircle akan mengubah lingkaran menjadi kotak membulat. Browser tanpa dukungan tetap memakai border-radius biasa. */
+@supports (corner-shape: squircle) {
+  *:not(.avatar, .sw, .lg-dot, .lg-ring, .fp-icon, .legend .c, .leaflet-interactive) { corner-shape: squircle; }
 }

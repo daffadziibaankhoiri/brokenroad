@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 104" width="392" height="104" role="img" aria-label="BrokenRoad">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap');
+    text { font: 700 64px 'Space Grotesk', system-ui, sans-serif; letter-spacing: 4px; }
+  </style>
+  <text x="2" y="62" textLength="352" lengthAdjust="spacing" fill="#F8FAFC">BrokenRoad</text>
+  <circle cx="374" cy="56" r="7" fill="#F59E0B"/>
+  <path d="M4 86H156" stroke="#FBBF24" stroke-width="5" stroke-dasharray="20 12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="178" cy="86" rx="9" ry="5" fill="#0B1120" stroke="#F87171" stroke-width="3"/>
+  <path d="M200 86H352" stroke="#FBBF24" stroke-width="5" stroke-dasharray="20 12" stroke-linecap="round" fill="none"/>
+</svg>

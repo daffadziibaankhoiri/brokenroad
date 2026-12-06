@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="BrokenRoad">
+  <path d="M10.5 1H21.5C27 1 31 5 31 10.5V21.5C31 27 27 31 21.5 31H10.5C5 31 1 27 1 21.5V10.5C1 5 5 1 10.5 1Z" fill="#0B1120" stroke="rgba(255,255,255,.55)" stroke-width=".6"/>
+  <path d="M11.5 8V24M11.5 8H17a4 4 0 0 1 0 8M11.5 24H18a4 4 0 0 0 0-8" fill="none" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.5 16H18" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="2.4 2.4" fill="none"/>
+  <circle cx="24.5" cy="7.5" r="1.9" fill="#F59E0B"/>
+</svg>
