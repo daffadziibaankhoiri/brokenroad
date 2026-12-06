@@ -81,10 +81,10 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
 .brand text { font: 700 64px var(--f-head); letter-spacing: 4px; }
 .brand--light { margin-bottom: 12px; }
 .nav-links { display: flex; gap: 4px; }
-.nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-.nav-links a:hover { color: var(--ink); background: var(--fill); }
+.nav-links a { text-decoration: none; color: #FFFFFF; font-weight: 500; font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.nav-links a:hover { color: var(--amber-ink); background: var(--fill); }
 .nav-links a:active { background: var(--surface-hi); }
-.nav-links a[aria-current="page"] { color: var(--ink); background: var(--surface-hi); border: 1px solid var(--line); }
+.nav-links a[aria-current="page"] { color: var(--amber-ink); background: var(--surface-hi); border: 1px solid var(--line); }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; padding: 64px 0 80px; }
@@ -104,7 +104,7 @@ label:has(> input[type="checkbox"], > input[type="radio"]) { cursor: pointer; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0; max-width: 580px; }
 .metrics div { padding: 14px 16px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); border-radius: 20px; }
 .metrics dt { font-size: 12px; color: var(--muted); }
-.metrics dd { margin: 4px 0 0; font-size: 1.8rem; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.metrics dd { margin: 4px 0 0; font-size: 1.8rem; font-weight: 600; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .metrics dd small { font-size: .9rem; color: var(--muted); font-weight: 400; }
 .metrics .metrics__alert { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 3px 0 var(--berat), 0 24px 60px rgba(0, 0, 0, .4); }
 .metrics__alert dd { color: var(--berat); }

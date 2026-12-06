@@ -8,6 +8,7 @@
 
   const mm = gsap.matchMedia();
   let motion = false; // true selama media query no-preference cocok
+  let kpiReady = false, metricsShown = false, kpiStarted = false; // counter KPI menunggu data DAN kartunya mulai muncul
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     motion = true;
@@ -21,6 +22,7 @@
       .from('.hero h1', { y: 40, autoAlpha: 0, duration: 1 }, '<0.1')
       .from('.lead', { y: 24, autoAlpha: 0 }, '<0.25')
       .from('.metrics > div, .hero__actions > *', { y: 24, autoAlpha: 0, stagger: 0.08 }, '<0.2')
+      .call(() => { metricsShown = true; startKpi(); }, null, '<')
       .from('.hero__text > .btn-primary',{ y: 16, scale: 0.95, autoAlpha: 0 }, '<0.2')
       .from('.hero__stage', { y: 40, scale: 0.96, autoAlpha: 0, duration: 1 }, 0.3)
       .from('.chip', { y: 20, scale: 0.9, autoAlpha: 0, stagger: 0.15, ease: 'back.out(1.6)', clearProps: 'transform' }, 0.9) // clearProps: transform inline akan mematikan efek hover CSS
@@ -53,15 +55,24 @@
   });
 
   // Dipanggil app.js setelah GeoJSON dimuat
-  function dataReady() {
-    if (!motion) return;
-    // Angka KPI menghitung naik dari 0
-    document.querySelectorAll('#kpi-titik, #kpi-tinggi').forEach((el) => {
+  // Angka KPI menghitung naik dari 0. Mulai setelah data siap dan kartunya mulai terlihat;
+  // kalau tidak, angka kecil (24, 18) selesai menghitung saat kartu masih transparan.
+  function startKpi() {
+    if (kpiStarted || !kpiReady || !metricsShown) return;
+    kpiStarted = true;
+    document.querySelectorAll('#kpi-km, #kpi-titik, #kpi-tinggi').forEach((el, i) => {
       const end = parseInt(el.textContent, 10);
       if (!Number.isFinite(end)) return;
       const o = { v: 0 };
-      gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v); } });
+      el.textContent = 0;
+      gsap.to(o, { v: end, duration: 1.6, delay: 0.2 + i * 0.15, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v); } });
     });
+  }
+
+  function dataReady() {
+    if (!motion) return;
+    kpiReady = true;
+    startKpi();
     // Ruas di peta mini "tergambar" satu per satu (urutan DOM: prioritas rendah dulu, tinggi terakhir)
     const segs = document.querySelectorAll('#hero-map .seg');
     segs.forEach((p) => { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); });
