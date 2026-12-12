@@ -1,2 +1,12 @@
 .claude/
 anti-slop/
+
+# Data dan keluaran ML (besar, dibuat ulang oleh script di ml/)
+Dataset/
+ml/dataset_*/
+ml/_cache*/
+ml/_montase*/
+ml/hasil*/
+ml/peta/
+*.pt
+__pycache__/

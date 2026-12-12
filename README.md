@@ -63,10 +63,11 @@ brokenroad/
 ├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), anim.js
 ├── assets/foto/             502 foto survei (WebP) sebagai sample dataset
 ├── data/                    GeoJSON hasil ekspor QGIS, satu file per layer
+├── ml/                      Script pengolahan data foto (machine learning) dan label_kerusakan.csv
 └── screenshots/             Tangkapan layar untuk README
 ```
 
-Dataset lengkap (±750 MB, foto asli dan `Data_Geotag_*.xlsx`) tidak disimpan di repository: [isi link Google Drive].
+Dataset lengkap (±750 MB, foto asli dan `Data_Geotag_*.xlsx`) dan file model `.pt` tidak disimpan di repository: [isi link Google Drive].
 
 ## Data
 
@@ -86,7 +87,7 @@ Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru
 
 ## Machine learning
 
-Model dilatih terpisah. Hasil prediksinya sudah digabung ke `Titik_Kerusakan.geojson` (kolom `jenis_pred`, `tingkat_pred`, `p_parah`).
+Script ada di folder `ml/`: penyusunan dataset dari `label_kerusakan.csv`, training (`train.py`), dan prediksi semua foto (`buat_peta.py`). Hasil prediksinya sudah digabung ke `Titik_Kerusakan.geojson` (kolom `jenis_pred`, `tingkat_pred`, `p_parah`), jadi WebGIS tidak perlu menjalankan model.
 
 - **Model:** EfficientNet-B0 pretrained ImageNet, *incremental fine-tuning* 3 tahap, input 192×512 px.
 - **Evaluasi:** data dibagi 64/16/20 (train/val/test) tanpa kebocoran antar foto berurutan, diulang dengan 3 seed.
@@ -109,8 +110,8 @@ Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara
 
 - **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan.
 - **Database:** tidak dipakai. Semua data berupa file GeoJSON.
-- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`).
-- **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal.
+- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`). Hyperparameter ML berupa argumen `ml/train.py`.
+- **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal. Dependensi script ML ada di `ml/requirements.txt`, ditambah PyTorch.
 
 ## Referensi
 

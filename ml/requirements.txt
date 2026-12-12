@@ -1,0 +1,9 @@
+# torch dan torchvision dipasang terpisah sesuai GPU/CPU: https://pytorch.org/get-started/locally/
+pandas
+openpyxl
+pillow
+scikit-learn
+matplotlib
+tqdm
+jupyter
+ipykernel

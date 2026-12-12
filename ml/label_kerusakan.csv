@@ -1,0 +1,503 @@
+﻿file,label,yakin,catatan,label_cek,tingkat,yakin_tingkat,tingkat_cek,segmen,arah,Latitude,Longitude,path_asli,folder_baru
+Pergi_001,Ragu,rendah,bercak pucat (pengelupasan permukaan),Tambalan,Sedang,rendah,,KM 0 - 6,Pergi,-3.316275,114.592272,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_001.jpg,Tambalan
+Pergi_002,Retak,rendah,retak kecil di tengah,,Ringan,rendah,,KM 0 - 6,Pergi,-3.31636,114.592262,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_002.jpg,Retak
+Pergi_003,Ragu,rendah,pengelupasan + garis retak samar,Tambalan,Sedang,rendah,,KM 0 - 6,Pergi,-3.316443,114.592205,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_003.jpg,Tambalan
+Pergi_004,Ragu,rendah,kerusakan kecil tidak jelas,Lubang,Ringan,rendah,,KM 0 - 6,Pergi,-3.316448,114.592212,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_004.jpg,Lubang
+Pergi_005,Lubang,rendah,kerusakan tepi dekat kanstin,,Sedang,rendah,,KM 0 - 6,Pergi,-3.316573,114.592193,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_005.jpg,Lubang
+Pergi_006,Ragu,rendah,pengelupasan di area bayangan,Lubang,Sedang,rendah,,KM 0 - 6,Pergi,-3.31784,114.592335,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_006.jpg,Lubang
+Pergi_007,Lubang,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.319588,114.592673,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_007.jpg,Lubang
+Pergi_008,Retak,tinggi,retak memanjang,,Sedang,ok,,KM 0 - 6,Pergi,-3.320232,114.592805,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_008.jpg,Retak
+Pergi_009,Retak,tinggi,,,Parah,ok,Sedang,KM 0 - 6,Pergi,-3.320272,114.592822,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_009.jpg,Retak
+Pergi_010,Ragu,rendah,bercak pucat (pengelupasan),Lubang,Ringan,rendah,,KM 0 - 6,Pergi,-3.320287,114.592933,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_010.jpg,Lubang
+Pergi_011,Ragu,rendah,bercak pucat (pengelupasan),Lubang,Ringan,rendah,,KM 0 - 6,Pergi,-3.320287,114.592933,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_011.jpg,Lubang
+Pergi_012,Lubang,tinggi,,,Parah,ok,,KM 0 - 6,Pergi,-3.321755,114.595465,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_012.jpg,Lubang
+Pergi_013,Lubang,tinggi,,,Parah,ok,,KM 0 - 6,Pergi,-3.321677,114.597592,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_013.jpg,Lubang
+Pergi_014,Retak,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.321677,114.597592,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_014.jpg,Retak
+Pergi_015,Ragu,rendah,pelepasan butir (raveling) + retak,Lubang,Sedang,ok,,KM 0 - 6,Pergi,-3.32194,114.597875,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_015.jpg,Lubang
+Pergi_016,Retak,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.322028,114.597965,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_016.jpg,Retak
+Pergi_017,Retak,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.323422,114.600067,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_017.jpg,Retak
+Pergi_018,Ragu,rendah,bercak kecil tidak jelas,Lubang,Ringan,rendah,,KM 0 - 6,Pergi,-3.323422,114.600067,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_018.jpg,Lubang
+Pergi_019,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.3235,114.600173,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_019.jpg,Tambalan
+Pergi_020,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.323507,114.600223,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_020.jpg,Tambalan
+Pergi_021,Tambalan,sedang,sambungan tambalan persegi,,Ringan,ok,,KM 0 - 6,Pergi,-3.323617,114.600627,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_021.jpg,Tambalan
+Pergi_022,Lubang,tinggi,diisi paving block,,Parah,ok,,KM 0 - 6,Pergi,-3.323617,114.600627,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_022.jpg,Lubang
+Pergi_023,Lubang,sedang,lubang dangkal + retak,,Sedang,ok,,KM 0 - 6,Pergi,-3.323617,114.600627,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_023.jpg,Lubang
+Pergi_024,Lubang,rendah,lubang kecil dekat kanstin,,Ringan,ok,,KM 0 - 6,Pergi,-3.323695,114.600887,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_024.jpg,Lubang
+Pergi_025,Retak,sedang,retak + sedikit terkelupas,,Sedang,ok,,KM 0 - 6,Pergi,-3.323827,114.601313,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_025.jpg,Retak
+Pergi_026,Tambalan,rendah,bekas galian / tutup saluran persegi,,Parah,ok,,KM 0 - 6,Pergi,-3.324052,114.601998,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_026.jpg,Tambalan
+Pergi_027,Lubang,rendah,galian memanjang terbuka,,Sedang,rendah,,KM 0 - 6,Pergi,-3.324302,114.602782,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_027.jpg,Lubang
+Pergi_028,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 0 - 6,Pergi,-3.324303,114.602777,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_028.jpg,Lubang
+Pergi_029,Tambalan,rendah,,,Sedang,rendah,,KM 0 - 6,Pergi,-3.324342,114.60303,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_029.jpg,Tambalan
+Pergi_030,Tambalan,sedang,tambalan bulat tepinya rusak,,Sedang,ok,,KM 0 - 6,Pergi,-3.324505,114.603522,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_030.jpg,Tambalan
+Pergi_031,Tambalan,sedang,,,Sedang,ok,,KM 0 - 6,Pergi,-3.324505,114.603522,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_031.jpg,Tambalan
+Pergi_032,Tambalan,rendah,,,Sedang,rendah,,KM 0 - 6,Pergi,-3.32452,114.603678,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_032.jpg,Tambalan
+Pergi_033,Tambalan,tinggi,,,Sedang,ok,,KM 0 - 6,Pergi,-3.324655,114.603755,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_033.jpg,Tambalan
+Pergi_034,Retak,sedang,retak + bercak pucat,,Sedang,ok,,KM 0 - 6,Pergi,-3.32473,114.603902,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_034.jpg,Retak
+Pergi_035,Retak,rendah,retak/lubang kecil memanjang,,Sedang,ok,,KM 0 - 6,Pergi,-3.32481,114.604003,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_035.jpg,Retak
+Pergi_036,Tambalan,sedang,,,Sedang,ok,,KM 0 - 6,Pergi,-3.324978,114.604295,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_036.jpg,Tambalan
+Pergi_037,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 0 - 6,Pergi,-3.325033,114.604343,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_037.jpg,Lubang
+Pergi_038,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 0 - 6,Pergi,-3.325063,114.604352,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_038.jpg,Lubang
+Pergi_039,Lubang,tinggi,,,Sedang,ok,,KM 0 - 6,Pergi,-3.325213,114.604572,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_039.jpg,Lubang
+Pergi_040,Lubang,tinggi,,,Sedang,ok,,KM 0 - 6,Pergi,-3.325213,114.604572,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_040.jpg,Lubang
+Pergi_041,Lubang,tinggi,,,Sedang,ok,,KM 0 - 6,Pergi,-3.325213,114.604572,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_041.jpg,Lubang
+Pergi_042,Ragu,rendah,tutup saluran/drainase rusak,Tambalan,Parah,rendah,,KM 0 - 6,Pergi,-3.325213,114.604572,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_042.jpg,Tambalan
+Pergi_043,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 0 - 6,Pergi,-3.326287,114.606183,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_043.jpg,Lubang
+Pergi_044,Ragu,rendah,pelepasan butir (raveling),Tambalan,Sedang,rendah,,KM 0 - 6,Pergi,-3.327028,114.607283,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_044.jpg,Tambalan
+Pergi_045,Tambalan,sedang,,,Ringan,ok,Sedang,KM 0 - 6,Pergi,-3.327825,114.608472,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_045.jpg,Tambalan
+Pergi_046,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.327802,114.60848,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_046.jpg,Tambalan
+Pergi_047,Lubang,sedang,lubang/pengelupasan di zebra cross,,Sedang,ok,,KM 0 - 6,Pergi,-3.327815,114.60849,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_047.jpg,Lubang
+Pergi_048,Lubang,tinggi,,,Sedang,ok,,KM 0 - 6,Pergi,-3.327852,114.608518,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_048.jpg,Lubang
+Pergi_049,Tambalan,sedang,tambalan + retak tepi,,Sedang,ok,,KM 0 - 6,Pergi,-3.32786,114.608545,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_049.jpg,Tambalan
+Pergi_050,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.32853,114.609563,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_050.jpg,Tambalan
+Pergi_051,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 0 - 6,Pergi,-3.328823,114.609958,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_051.jpg,Lubang
+Pergi_052,Ragu,rendah,kerusakan samar,Lubang,Ringan,ok,,KM 0 - 6,Pergi,-3.328878,114.610112,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_052.jpg,Lubang
+Pergi_053,Retak,tinggi,retak kulit buaya (di area tambalan),,Parah,ok,,KM 0 - 6,Pergi,-3.332202,114.613902,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_053.jpg,Retak
+Pergi_054,Tambalan,sedang,tambalan aspal baru / basah,,Ringan,ok,,KM 0 - 6,Pergi,-3.332187,114.613896,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_054.jpg,Tambalan
+Pergi_055,Ragu,rendah,kerusakan tidak terlihat,Lubang,Ringan,rendah,,KM 0 - 6,Pergi,-3.332227,114.614029,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_055.jpg,Lubang
+Pergi_056,Ragu,rendah,pengelupasan di bayangan,Retak,Sedang,rendah,,KM 0 - 6,Pergi,-3.333192,114.614587,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_056.jpg,Retak
+Pergi_057,Retak,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.333231,114.614676,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_057.jpg,Retak
+Pergi_058,Tambalan,sedang,tambalan persegi retak tepi,Retak,Sedang,ok,,KM 0 - 6,Pergi,-3.334187,114.615305,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_058.jpg,Retak
+Pergi_059,Tambalan,rendah,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338243,114.61799,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_059.jpg,Tambalan
+Pergi_060,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338253,114.618007,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_060.jpg,Tambalan
+Pergi_061,Ragu,rendah,kerusakan tidak terlihat,Tambalan,Ringan,rendah,,KM 0 - 6,Pergi,-3.33854,114.618268,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_061.jpg,Tambalan
+Pergi_062,Tambalan,rendah,tambalan dekat kanstin,,Ringan,ok,,KM 0 - 6,Pergi,-3.33883,114.6184,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_062.jpg,Tambalan
+Pergi_063,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338797,114.618398,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_063.jpg,Tambalan
+Pergi_064,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338875,114.61844,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_064.jpg,Tambalan
+Pergi_065,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338927,114.618477,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_065.jpg,Tambalan
+Pergi_066,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338985,114.618525,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_066.jpg,Tambalan
+Pergi_067,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.338995,114.618517,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_067.jpg,Tambalan
+Pergi_068,Tambalan,rendah,foto lebar banyak kendaraan,,Ringan,rendah,,KM 0 - 6,Pergi,-3.339012,114.618528,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_068.jpg,Tambalan
+Pergi_069,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.339012,114.618528,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_069.jpg,Tambalan
+Pergi_070,Ragu,rendah,lubang sangat kecil / samar,Lubang,Ringan,ok,,KM 0 - 6,Pergi,-3.339053,114.618563,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_070.jpg,Lubang
+Pergi_071,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.33916,114.618647,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_071.jpg,Tambalan
+Pergi_072,Ragu,rendah,foto pemandangan jalan; kerusakan tidak jelas,Tambalan,Ringan,rendah,,KM 0 - 6,Pergi,-3.339839,114.618714,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_072.jpg,Tambalan
+Pergi_073,Lubang,sedang,lubang memanjang berpasir,,Sedang,ok,,KM 0 - 6,Pergi,-3.339686,114.618991,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_073.jpg,Lubang
+Pergi_074,Retak,rendah,retak pendek,,Ringan,rendah,,KM 0 - 6,Pergi,-3.339703,114.618992,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_074.jpg,Retak
+Pergi_075,Retak,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.33971,114.618999,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_075.jpg,Retak
+Pergi_076,Retak,sedang,,,Sedang,ok,Ringan,KM 0 - 6,Pergi,-3.339727,114.618994,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_076.jpg,Retak
+Pergi_077,Retak,sedang,retak panjang terisi pasir,,Sedang,ok,,KM 0 - 6,Pergi,-3.339758,114.619,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_077.jpg,Retak
+Pergi_078,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 0 - 6,Pergi,-3.341546,114.620311,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_078.jpg,Lubang
+Pergi_079,Ragu,rendah,noda gelap + retak sangat halus,Retak,Ringan,ok,,KM 0 - 6,Pergi,-3.341755,114.620495,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_079.jpg,Retak
+Pergi_080,Retak,rendah,retak terisi pasir + bekas ban,,Ringan,rendah,,KM 0 - 6,Pergi,-3.341973,114.620682,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_080.jpg,Retak
+Pergi_081,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.342977,114.6214,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_081.jpg,Tambalan
+Pergi_082,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.343023,114.621425,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_082.jpg,Tambalan
+Pergi_083,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.3457,114.623512,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_083.jpg,Tambalan
+Pergi_084,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.345809,114.623625,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_084.jpg,Tambalan
+Pergi_085,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.345838,114.62363,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_085.jpg,Tambalan
+Pergi_086,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.345832,114.623637,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_086.jpg,Tambalan
+Pergi_087,Tambalan,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.345842,114.623666,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_087.jpg,Tambalan
+Pergi_088,Tambalan,sedang,,,Ringan,rendah,,KM 0 - 6,Pergi,-3.345834,114.62367,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_088.jpg,Tambalan
+Pergi_089,Tambalan,sedang,,,Sedang,rendah,,KM 0 - 6,Pergi,-3.345837,114.623688,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_089.jpg,Tambalan
+Pergi_090,Tambalan,sedang,,,Sedang,rendah,,KM 0 - 6,Pergi,-3.345872,114.623703,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_090.jpg,Tambalan
+Pergi_091,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pergi,-3.347661,114.625022,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_091.jpg,Tambalan
+Pergi_092,Retak,sedang,,,Ringan,ok,,KM 0 - 6,Pergi,-3.348067,114.625488,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_092.jpg,Retak
+Pergi_093,Retak,tinggi,retak + lubang kecil,,Parah,ok,Sedang,KM 0 - 6,Pergi,-3.348115,114.625418,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_093.jpg,Retak
+Pergi_094,Retak,sedang,,,Sedang,ok,,KM 0 - 6,Pergi,-3.348115,114.625418,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_094.jpg,Retak
+Pergi_095,Tambalan,rendah,tambalan samar,,Ringan,rendah,,KM 0 - 6,Pergi,-3.348297,114.625492,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_095.jpg,Tambalan
+Pergi_096,Tambalan,rendah,tambalan bulat kecil,,Ringan,ok,,KM 0 - 6,Pergi,-3.348295,114.62549,Dataset/KM 0 - 6/Crop foto/Arah pergi/Pergi_096.jpg,Tambalan
+Pulang_001,Tambalan,rendah,di bayangan,,Ringan,rendah,,KM 0 - 6,Pulang,-3.350077,114.626553,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_001.jpg,Tambalan
+Pulang_002,Lubang,sedang,lubang besar tergenang dekat kanstin,,Parah,ok,,KM 0 - 6,Pulang,-3.349968,114.626562,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_002.jpg,Lubang
+Pulang_003,Ragu,rendah,tutup manhole (bukan kerusakan),Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.349855,114.626403,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_003.jpg,Lubang
+Pulang_004,Ragu,rendah,kerusakan tidak jelas (bayangan),Retak,Ringan,rendah,,KM 0 - 6,Pulang,-3.349512,114.626157,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_004.jpg,Retak
+Pulang_005,Ragu,rendah,tutup manhole (bukan kerusakan),Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.348542,114.625387,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_005.jpg,Lubang
+Pulang_006,Ragu,rendah,tutup manhole (bukan kerusakan),Tambalan,Ringan,rendah,Sedang,KM 0 - 6,Pulang,-3.347212,114.624358,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_006.jpg,Tambalan
+Pulang_007,Ragu,rendah,pelepasan butir (raveling),Tambalan,Sedang,rendah,Ringan,KM 0 - 6,Pulang,-3.347012,114.624205,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_007.jpg,Tambalan
+Pulang_008,Ragu,rendah,kerusakan tidak terlihat,Tambalan,Ringan,rendah,,KM 0 - 6,Pulang,-3.347012,114.62422,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_008.jpg,Tambalan
+Pulang_009,Ragu,rendah,tutup manhole (bukan kerusakan),Tambalan,Ringan,rendah,Sedang,KM 0 - 6,Pulang,-3.34586,114.62333,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_009.jpg,Tambalan
+Pulang_010,Tambalan,sedang,tambalan semen kecil,Lubang,Sedang,rendah,,KM 0 - 6,Pulang,-3.345782,114.623275,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_010.jpg,Lubang
+Pulang_011,Retak,sedang,,,Sedang,ok,,KM 0 - 6,Pulang,-3.344953,114.622627,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_011.jpg,Retak
+Pulang_012,Retak,sedang,,,Sedang,ok,,KM 0 - 6,Pulang,-3.344957,114.622627,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_012.jpg,Retak
+Pulang_013,Retak,sedang,retak memanjang,,Ringan,ok,,KM 0 - 6,Pulang,-3.344968,114.622638,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_013.jpg,Retak
+Pulang_014,Tambalan,rendah,,,Ringan,rendah,,KM 0 - 6,Pulang,-3.344148,114.622045,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_014.jpg,Tambalan
+Pulang_015,Lubang,sedang,kerusakan tepi jalan dekat trotoar,,Sedang,ok,Parah,KM 0 - 6,Pulang,-3.344083,114.621993,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_015.jpg,Lubang
+Pulang_016,Ragu,rendah,pelepasan butir di bayangan,Tambalan,Ringan,rendah,,KM 0 - 6,Pulang,-3.341453,114.619957,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_016.jpg,Tambalan
+Pulang_017,Tambalan,sedang,tambalan + pengelupasan,,Sedang,rendah,,KM 0 - 6,Pulang,-3.341453,114.619957,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_017.jpg,Tambalan
+Pulang_018,Tambalan,sedang,,,Sedang,rendah,Ringan,KM 0 - 6,Pulang,-3.341453,114.619957,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_018.jpg,Tambalan
+Pulang_019,Ragu,rendah,sambungan/rel saluran di jalan,Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.339083,114.618292,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_019.jpg,Lubang
+Pulang_020,Retak,sedang,retak + lubang kecil,,Sedang,ok,,KM 0 - 6,Pulang,-3.338308,114.617708,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_020.jpg,Retak
+Pulang_021,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.337588,114.617285,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_021.jpg,Tambalan
+Pulang_022,Tambalan,sedang,tambalan terkelupas,,Sedang,ok,,KM 0 - 6,Pulang,-3.337052,114.6169,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_022.jpg,Tambalan
+Pulang_023,Tambalan,sedang,tambalan + retak tepi,,Parah,ok,,KM 0 - 6,Pulang,-3.337048,114.616902,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_023.jpg,Tambalan
+Pulang_024,Tambalan,rendah,,,Sedang,rendah,,KM 0 - 6,Pulang,-3.336952,114.616877,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_024.jpg,Tambalan
+Pulang_025,Tambalan,sedang,tambalan + lubang kecil di tepi,,Sedang,ok,,KM 0 - 6,Pulang,-3.336112,114.616288,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_025.jpg,Tambalan
+Pulang_026,Lubang,sedang,lubang kecil memanjang,,Sedang,ok,,KM 0 - 6,Pulang,-3.333668,114.614608,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_026.jpg,Lubang
+Pulang_027,Lubang,sedang,lubang bulat,,Ringan,rendah,,KM 0 - 6,Pulang,-3.332218,114.613648,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_027.jpg,Lubang
+Pulang_028,Retak,sedang,retak di sekitar sambungan/tutup saluran,,Sedang,ok,,KM 0 - 6,Pulang,-3.330597,114.61213,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_028.jpg,Retak
+Pulang_029,Retak,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.330597,114.61213,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_029.jpg,Retak
+Pulang_030,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.330297,114.611637,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_030.jpg,Tambalan
+Pulang_031,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.330208,114.611615,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_031.jpg,Tambalan
+Pulang_032,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.330208,114.611615,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_032.jpg,Tambalan
+Pulang_033,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.330143,114.611548,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_033.jpg,Tambalan
+Pulang_034,Lubang,sedang,lubang kecil,,Sedang,ok,,KM 0 - 6,Pulang,-3.329972,114.61131,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_034.jpg,Lubang
+Pulang_035,Tambalan,sedang,tambalan memanjang (bekas galian),,Sedang,rendah,,KM 0 - 6,Pulang,-3.329782,114.610998,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_035.jpg,Tambalan
+Pulang_036,Tambalan,rendah,tambalan samar,,Ringan,rendah,,KM 0 - 6,Pulang,-3.329748,114.610988,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_036.jpg,Tambalan
+Pulang_037,Ragu,rendah,tutup manhole tepi rusak,Tambalan,Ringan,rendah,,KM 0 - 6,Pulang,-3.329717,114.610922,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_037.jpg,Tambalan
+Pulang_038,Ragu,rendah,tutup manhole (bukan kerusakan),Retak,Ringan,rendah,,KM 0 - 6,Pulang,-3.329717,114.610922,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_038.jpg,Retak
+Pulang_039,Ragu,rendah,tutup manhole tepi rusak,Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.329717,114.610922,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_039.jpg,Lubang
+Pulang_040,Lubang,sedang,,,Sedang,ok,,KM 0 - 6,Pulang,-3.329293,114.610285,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_040.jpg,Lubang
+Pulang_041,Ragu,rendah,tutup manhole rusak,Tambalan,Sedang,rendah,,KM 0 - 6,Pulang,-3.328227,114.608697,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_041.jpg,Tambalan
+Pulang_042,Ragu,rendah,tutup manhole rusak,Tambalan,Sedang,rendah,,KM 0 - 6,Pulang,-3.327415,114.607493,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_042.jpg,Tambalan
+Pulang_043,Ragu,rendah,tutup manhole rusak,Tambalan,Ringan,rendah,,KM 0 - 6,Pulang,-3.327412,114.607498,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_043.jpg,Tambalan
+Pulang_044,Tambalan,rendah,,,Sedang,rendah,,KM 0 - 6,Pulang,-3.327065,114.606992,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_044.jpg,Tambalan
+Pulang_045,Lubang,sedang,lubang kecil,,Sedang,ok,,KM 0 - 6,Pulang,-3.326638,114.606365,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_045.jpg,Lubang
+Pulang_046,Ragu,rendah,tutup manhole + retak di sekelilingnya,Tambalan,Sedang,rendah,,KM 0 - 6,Pulang,-3.326632,114.606323,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_046.jpg,Tambalan
+Pulang_047,Ragu,rendah,tutup manhole + retak di sekelilingnya,Tambalan,Sedang,rendah,Parah,KM 0 - 6,Pulang,-3.326632,114.606322,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_047.jpg,Tambalan
+Pulang_048,Lubang,rendah,lubang dangkal,,Sedang,ok,,KM 0 - 6,Pulang,-3.326532,114.606172,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_048.jpg,Lubang
+Pulang_049,Ragu,rendah,pelepasan butir (raveling),Retak,Ringan,rendah,,KM 0 - 6,Pulang,-3.326355,114.60591,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_049.jpg,Retak
+Pulang_050,Ragu,rendah,pelepasan butir (raveling),Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.326217,114.605702,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_050.jpg,Lubang
+Pulang_051,Tambalan,sedang,tambalan persegi retak/berlubang,Lubang,Sedang,ok,,KM 0 - 6,Pulang,-3.325697,114.604873,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_051.jpg,Lubang
+Pulang_052,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.325272,114.604302,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_052.jpg,Tambalan
+Pulang_053,Retak,sedang,retak + sambungan tambalan,,Ringan,ok,,KM 0 - 6,Pulang,-3.325198,114.604168,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_053.jpg,Retak
+Pulang_054,Lubang,tinggi,lubang tergenang dekat trotoar,,Parah,ok,,KM 0 - 6,Pulang,-3.325198,114.604168,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_054.jpg,Lubang
+Pulang_055,Ragu,rendah,pengelupasan di bayangan,Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.325137,114.604167,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_055.jpg,Lubang
+Pulang_056,Ragu,rendah,tutup manhole + retak di sekelilingnya,Tambalan,Sedang,rendah,Parah,KM 0 - 6,Pulang,-3.324787,114.603562,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_056.jpg,Tambalan
+Pulang_057,Ragu,rendah,tutup manhole + kerusakan sekelilingnya,Tambalan,Sedang,rendah,Parah,KM 0 - 6,Pulang,-3.324352,114.602347,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_057.jpg,Tambalan
+Pulang_058,Retak,tinggi,retak kulit buaya,,Sedang,ok,Ringan,KM 0 - 6,Pulang,-3.3243,114.602247,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_058.jpg,Retak
+Pulang_059,Lubang,tinggi,,,Sedang,ok,,KM 0 - 6,Pulang,-3.324273,114.602095,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_059.jpg,Lubang
+Pulang_060,Ragu,rendah,kerusakan tidak terlihat,Retak,Ringan,rendah,,KM 0 - 6,Pulang,-3.324188,114.60188,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_060.jpg,Retak
+Pulang_061,Ragu,rendah,tutup manhole + kerusakan sekelilingnya,Tambalan,Sedang,rendah,,KM 0 - 6,Pulang,-3.323977,114.601112,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_061.jpg,Tambalan
+Pulang_062,Lubang,tinggi,beberapa lubang kecil,,Sedang,ok,,KM 0 - 6,Pulang,-3.322743,114.598625,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_062.jpg,Lubang
+Pulang_063,Ragu,rendah,pelepasan butir (raveling),Lubang,Ringan,rendah,,KM 0 - 6,Pulang,-3.323742,114.595523,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_063.jpg,Lubang
+Pulang_064,Lubang,sedang,lubang dangkal,,Sedang,ok,,KM 0 - 6,Pulang,-3.325647,114.594737,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_064.jpg,Lubang
+Pulang_065,Lubang,sedang,lubang kecil + tambalan,,Sedang,ok,,KM 0 - 6,Pulang,-3.325637,114.594697,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_065.jpg,Lubang
+Pulang_066,Retak,sedang,retak lebar terbuka,Lubang,Sedang,ok,Parah,KM 0 - 6,Pulang,-3.325637,114.594697,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_066.jpg,Lubang
+Pulang_067,Retak,rendah,retak + pengelupasan,,Ringan,rendah,,KM 0 - 6,Pulang,-3.32563,114.59468,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_067.jpg,Retak
+Pulang_068,Tambalan,tinggi,,,Ringan,ok,Sedang,KM 0 - 6,Pulang,-3.325603,114.594693,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_068.jpg,Tambalan
+Pulang_069,Ragu,rendah,tutup saluran persegi + lubang kecil,Tambalan,Ringan,rendah,,KM 0 - 6,Pulang,-3.324782,114.592113,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_069.jpg,Tambalan
+Pulang_070,Tambalan,tinggi,,,Ringan,ok,,KM 0 - 6,Pulang,-3.32478,114.592107,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_070.jpg,Tambalan
+Pulang_071,Tambalan,rendah,tambalan + retak; ada bayangan,,Ringan,rendah,Sedang,KM 0 - 6,Pulang,-3.32148,114.592148,Dataset/KM 0 - 6/Crop foto/Arah pulang/Pulang_071.jpg,Tambalan
+Pergi_098,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pergi,-3.352348,114.628533,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_098.jpg,Lubang
+Pergi_099,Lubang,tinggi,lubang besar berbatu,,Parah,ok,,KM 06 - 17,Pergi,-3.35275,114.628922,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_099.jpg,Lubang
+Pergi_100,Ragu,rendah,bercak pucat samar,Tambalan,Ringan,rendah,,KM 06 - 17,Pergi,-3.358013,114.632918,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_100.jpg,Tambalan
+Pergi_101,Lubang,sedang,tepi jalan rusak bertanah,,Parah,ok,Sedang,KM 06 - 17,Pergi,-3.358755,114.63345,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_101.jpg,Lubang
+Pergi_102,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pergi,-3.358807,114.633482,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_102.jpg,Lubang
+Pergi_103,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pergi,-3.358841,114.633499,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_103.jpg,Lubang
+Pergi_104,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pergi,-3.358956,114.633585,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_104.jpg,Lubang
+Pergi_105,Lubang,sedang,tepi jalan rusak bertanah,,Parah,ok,,KM 06 - 17,Pergi,-3.358986,114.633594,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_105.jpg,Lubang
+Pergi_106,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pergi,-3.367302,114.639917,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_106.jpg,Lubang
+Pergi_107,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pergi,-3.367302,114.639917,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_107.jpg,Lubang
+Pergi_108,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pergi,-3.367302,114.639917,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_108.jpg,Lubang
+Pergi_109,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pergi,-3.372502,114.643873,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_109.jpg,Lubang
+Pergi_110,Tambalan,sedang,tambalan semen di tepi jalan,Lubang,Parah,ok,,KM 06 - 17,Pergi,-3.374535,114.645433,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_110.jpg,Lubang
+Pergi_111,Lubang,sedang,lubang dangkal tergenang,,Sedang,ok,,KM 06 - 17,Pergi,-3.380142,114.649717,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_111.jpg,Lubang
+Pergi_112,Lubang,sedang,lubang kecil,,Ringan,rendah,,KM 06 - 17,Pergi,-3.385215,114.653628,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_112.jpg,Lubang
+Pergi_113,Retak,rendah,retak melintang samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.402805,114.667032,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_113.jpg,Retak
+Pergi_114,Retak,rendah,retak melintang di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.402753,114.666992,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_114.jpg,Retak
+Pergi_115,Ragu,rendah,pelepasan butir (raveling),Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.402775,114.667018,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_115.jpg,Retak
+Pergi_116,Ragu,rendah,pelepasan butir + retak samar,Tambalan,Sedang,rendah,Ringan,KM 06 - 17,Pergi,-3.402832,114.667042,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_116.jpg,Tambalan
+Pergi_117,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.402835,114.66705,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_117.jpg,Retak
+Pergi_118,Ragu,rendah,pelepasan butir (raveling),Tambalan,Sedang,rendah,,KM 06 - 17,Pergi,-3.402835,114.66705,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_118.jpg,Tambalan
+Pergi_119,Retak,rendah,retak kecil samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.402835,114.66705,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_119.jpg,Retak
+Pergi_120,Ragu,rendah,kerusakan tidak terlihat,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.404715,114.66852,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_120.jpg,Retak
+Pergi_121,Retak,rendah,retak memanjang samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.404715,114.66852,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_121.jpg,Retak
+Pergi_122,Retak,rendah,retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.411043,114.67331,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_122.jpg,Retak
+Pergi_123,Retak,tinggi,retak lebar terisi tanah,,Sedang,ok,,KM 06 - 17,Pergi,-3.411043,114.67331,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_123.jpg,Retak
+Pergi_124,Retak,sedang,,,Sedang,ok,,KM 06 - 17,Pergi,-3.411032,114.673303,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_124.jpg,Retak
+Pergi_125,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.411088,114.673317,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_125.jpg,Retak
+Pergi_126,Retak,tinggi,,,Sedang,rendah,,KM 06 - 17,Pergi,-3.411088,114.673317,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_126.jpg,Retak
+Pergi_127,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.411367,114.673572,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_127.jpg,Retak
+Pergi_128,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.411371,114.673549,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_128.jpg,Retak
+Pergi_129,Retak,rendah,retak halus,,Ringan,rendah,,KM 06 - 17,Pergi,-3.411358,114.67355,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_129.jpg,Retak
+Pergi_130,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.411396,114.673574,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_130.jpg,Retak
+Pergi_131,Retak,rendah,retak halus di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.41201,114.673994,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_131.jpg,Retak
+Pergi_132,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412023,114.673997,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_132.jpg,Retak
+Pergi_133,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.41204,114.674032,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_133.jpg,Retak
+Pergi_134,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.412148,114.67404,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_134.jpg,Retak
+Pergi_135,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412304,114.674058,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_135.jpg,Retak
+Pergi_136,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412315,114.674065,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_136.jpg,Retak
+Pergi_137,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412482,114.673993,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_137.jpg,Retak
+Pergi_138,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412469,114.674028,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_138.jpg,Retak
+Pergi_139,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412462,114.674049,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_139.jpg,Retak
+Pergi_140,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.412461,114.674077,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_140.jpg,Retak
+Pergi_141,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412454,114.674095,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_141.jpg,Retak
+Pergi_142,Retak,rendah,retak sangat samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412446,114.674124,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_142.jpg,Retak
+Pergi_143,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412433,114.674151,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_143.jpg,Retak
+Pergi_144,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.412469,114.674158,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_144.jpg,Retak
+Pergi_145,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412468,114.674167,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_145.jpg,Retak
+Pergi_146,Ragu,rendah,bayangan pohon menutupi; kerusakan tidak jelas,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.412475,114.674177,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_146.jpg,Retak
+Pergi_147,Retak,rendah,retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412481,114.674203,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_147.jpg,Retak
+Pergi_148,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.412485,114.674205,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_148.jpg,Retak
+Pergi_149,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412486,114.67421,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_149.jpg,Retak
+Pergi_150,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.412709,114.67458,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_150.jpg,Retak
+Pergi_151,Retak,rendah,retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.41273,114.674585,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_151.jpg,Retak
+Pergi_152,Tambalan,sedang,tambalan kecil bulat (ada lubang di tengah),Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.417918,114.678418,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_152.jpg,Lubang
+Pergi_153,Ragu,rendah,pelepasan butir kecil,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.418003,114.67851,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_153.jpg,Lubang
+Pergi_154,Tambalan,rendah,tambalan kecil dekat tepi,,Ringan,rendah,,KM 06 - 17,Pergi,-3.418132,114.678514,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_154.jpg,Tambalan
+Pergi_155,Retak,rendah,retak/pengelupasan memanjang,,Sedang,rendah,,KM 06 - 17,Pergi,-3.418007,114.678579,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_155.jpg,Retak
+Pergi_156,Retak,rendah,retak lebar di bayangan,,Sedang,rendah,,KM 06 - 17,Pergi,-3.417988,114.678587,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_156.jpg,Retak
+Pergi_157,Ragu,rendah,genangan air di tepi jalan,Lubang,Sedang,rendah,,KM 06 - 17,Pergi,-3.419447,114.679733,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_157.jpg,Lubang
+Pergi_158,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.41947,114.679691,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_158.jpg,Retak
+Pergi_159,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.41947,114.679689,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_159.jpg,Retak
+Pergi_160,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.419476,114.679708,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_160.jpg,Retak
+Pergi_161,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.41962,114.679823,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_161.jpg,Retak
+Pergi_162,Ragu,rendah,bayangan pohon menutupi; kerusakan tidak jelas,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.419716,114.679903,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_162.jpg,Retak
+Pergi_163,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.420175,114.680252,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_163.jpg,Retak
+Pergi_164,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.420165,114.680248,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_164.jpg,Retak
+Pergi_165,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.420165,114.680248,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_165.jpg,Retak
+Pergi_166,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420165,114.680248,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_166.jpg,Retak
+Pergi_167,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420185,114.680265,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_167.jpg,Retak
+Pergi_168,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_168.jpg,Retak
+Pergi_169,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_169.jpg,Retak
+Pergi_170,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_170.jpg,Retak
+Pergi_171,Tambalan,rendah,tambalan samar + retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_171.jpg,Tambalan
+Pergi_172,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_172.jpg,Retak
+Pergi_173,Retak,rendah,retak samar di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.4202,114.680272,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_173.jpg,Retak
+Pergi_174,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.42029,114.6803,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_174.jpg,Retak
+Pergi_175,Retak,rendah,retak/sambungan samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.420293,114.680307,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_175.jpg,Retak
+Pergi_176,Retak,rendah,retak samar di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420337,114.680299,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_176.jpg,Retak
+Pergi_177,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.42048,114.680442,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_177.jpg,Retak
+Pergi_178,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.420582,114.680493,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_178.jpg,Retak
+Pergi_179,Retak,rendah,retak samar di zebra cross,,Ringan,rendah,,KM 06 - 17,Pergi,-3.420617,114.680532,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_179.jpg,Retak
+Pergi_180,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420697,114.680618,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_180.jpg,Retak
+Pergi_181,Ragu,rendah,bayangan pohon menutupi; kerusakan tidak jelas,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.420708,114.680632,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_181.jpg,Lubang
+Pergi_182,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_182.jpg,Retak
+Pergi_183,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_183.jpg,Retak
+Pergi_184,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_184.jpg,Retak
+Pergi_185,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_185.jpg,Retak
+Pergi_186,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_186.jpg,Retak
+Pergi_187,Retak,sedang,di bayangan,,Ringan,ok,Sedang,KM 06 - 17,Pergi,-3.420685,114.680642,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_187.jpg,Retak
+Pergi_188,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.420768,114.6807,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_188.jpg,Retak
+Pergi_189,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.420768,114.6807,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_189.jpg,Retak
+Pergi_190,Ragu,rendah,kerusakan tidak terlihat,Tambalan,Ringan,rendah,,KM 06 - 17,Pergi,-3.420768,114.6807,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_190.jpg,Tambalan
+Pergi_191,Retak,rendah,retak/sambungan memanjang samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.420768,114.6807,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_191.jpg,Retak
+Pergi_192,Retak,rendah,retak memanjang samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.420768,114.6807,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_192.jpg,Retak
+Pergi_193,Ragu,rendah,kerusakan tidak terlihat,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.42097,114.680955,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_193.jpg,Retak
+Pergi_194,Retak,rendah,retak/sambungan di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.421242,114.681053,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_194.jpg,Retak
+Pergi_195,Retak,sedang,di bayangan,,Ringan,ok,Sedang,KM 06 - 17,Pergi,-3.421257,114.681067,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_195.jpg,Retak
+Pergi_196,Retak,sedang,di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.421288,114.681105,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_196.jpg,Retak
+Pergi_197,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421302,114.681117,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_197.jpg,Retak
+Pergi_198,Retak,rendah,foto lebar; retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.421318,114.681122,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_198.jpg,Retak
+Pergi_199,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421343,114.681133,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_199.jpg,Retak
+Pergi_200,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421323,114.681131,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_200.jpg,Retak
+Pergi_201,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421356,114.681132,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_201.jpg,Retak
+Pergi_202,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.42137,114.681136,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_202.jpg,Retak
+Pergi_203,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421418,114.681172,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_203.jpg,Retak
+Pergi_204,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421475,114.68122,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_204.jpg,Retak
+Pergi_205,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.421481,114.681242,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_205.jpg,Retak
+Pergi_206,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421497,114.681254,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_206.jpg,Retak
+Pergi_207,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421518,114.681278,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_207.jpg,Retak
+Pergi_208,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421549,114.68131,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_208.jpg,Retak
+Pergi_211,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.421653,114.681379,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_211.jpg,Retak
+Pergi_212,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.421662,114.681387,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_212.jpg,Retak
+Pergi_213,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421682,114.681411,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_213.jpg,Retak
+Pergi_214,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.421692,114.68142,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_214.jpg,Retak
+Pergi_215,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.42173,114.681443,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_215.jpg,Retak
+Pergi_209,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421563,114.681322,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_209.jpg,Retak
+Pergi_210,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421621,114.681361,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_210.jpg,Retak
+Pergi_216,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421756,114.681452,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_216.jpg,Retak
+Pergi_217,Retak,sedang,,,Sedang,rendah,,KM 06 - 17,Pergi,-3.421798,114.681471,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_217.jpg,Retak
+Pergi_218,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421834,114.6815,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_218.jpg,Retak
+Pergi_219,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.421857,114.681526,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_219.jpg,Retak
+Pergi_220,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.421866,114.681535,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_220.jpg,Retak
+Pergi_221,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421907,114.681574,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_221.jpg,Retak
+Pergi_222,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.42192,114.681587,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_222.jpg,Retak
+Pergi_223,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421942,114.68161,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_223.jpg,Retak
+Pergi_224,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.421965,114.681632,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_224.jpg,Retak
+Pergi_229,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422175,114.68175,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_229.jpg,Retak
+Pergi_230,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422183,114.681756,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_230.jpg,Retak
+Pergi_225,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.42201,114.681662,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_225.jpg,Retak
+Pergi_226,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422021,114.681681,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_226.jpg,Retak
+Pergi_227,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422156,114.681752,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_227.jpg,Retak
+Pergi_228,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422166,114.681756,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_228.jpg,Retak
+Pergi_231,Retak,sedang,,,Ringan,ok,Sedang,KM 06 - 17,Pergi,-3.422196,114.681769,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_231.jpg,Retak
+Pergi_232,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422215,114.681787,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_232.jpg,Retak
+Pergi_233,Retak,rendah,retak/sambungan samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422222,114.681792,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_233.jpg,Retak
+Pergi_234,Retak,rendah,sambungan lapisan aspal,,Ringan,rendah,Sedang,KM 06 - 17,Pergi,-3.422251,114.681809,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_234.jpg,Retak
+Pergi_235,Ragu,rendah,sambungan lapisan aspal di bayangan,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.422268,114.681818,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_235.jpg,Lubang
+Pergi_236,Tambalan,rendah,tambalan samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422288,114.681836,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_236.jpg,Tambalan
+Pergi_237,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422316,114.681869,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_237.jpg,Retak
+Pergi_238,Retak,sedang,retak + tambalan samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422336,114.681886,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_238.jpg,Retak
+Pergi_239,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422346,114.681893,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_239.jpg,Retak
+Pergi_240,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422365,114.681904,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_240.jpg,Retak
+Pergi_241,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422368,114.68191,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_241.jpg,Retak
+Pergi_242,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422402,114.681929,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_242.jpg,Retak
+Pergi_243,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.42246,114.681972,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_243.jpg,Retak
+Pergi_244,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422472,114.681986,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_244.jpg,Retak
+Pergi_248,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422537,114.68202,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_248.jpg,Retak
+Pergi_250,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422575,114.682049,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_250.jpg,Retak
+Pergi_252,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422602,114.682075,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_252.jpg,Retak
+Pergi_253,Retak,sedang,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422618,114.682099,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_253.jpg,Retak
+Pergi_254,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422624,114.68211,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_254.jpg,Retak
+Pergi_245,Retak,tinggi,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422475,114.681988,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_245.jpg,Retak
+Pergi_246,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422498,114.682006,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_246.jpg,Retak
+Pergi_247,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422535,114.682021,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_247.jpg,Retak
+Pergi_249,Retak,tinggi,,,Parah,ok,,KM 06 - 17,Pergi,-3.422568,114.682041,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_249.jpg,Retak
+Pergi_251,Retak,tinggi,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422598,114.682074,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_251.jpg,Retak
+Pergi_255,Retak,sedang,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422632,114.68212,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_255.jpg,Retak
+Pergi_256,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422632,114.68212,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_256.jpg,Retak
+Pergi_257,Retak,rendah,retak di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.422649,114.682141,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_257.jpg,Retak
+Pergi_258,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422664,114.68215,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_258.jpg,Retak
+Pergi_259,Retak,rendah,retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422682,114.682174,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_259.jpg,Retak
+Pergi_260,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422682,114.682173,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_260.jpg,Retak
+Pergi_261,Retak,rendah,retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422688,114.682182,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_261.jpg,Retak
+Pergi_262,Retak,rendah,retak samar + bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422696,114.682187,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_262.jpg,Retak
+Pergi_263,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422717,114.682198,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_263.jpg,Retak
+Pergi_264,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422719,114.682201,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_264.jpg,Retak
+Pergi_265,Retak,rendah,retak samar,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422753,114.682214,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_265.jpg,Retak
+Pergi_266,Ragu,rendah,kerusakan tidak terlihat; ada mobil,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.422764,114.682222,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_266.jpg,Retak
+Pergi_267,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422793,114.682229,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_267.jpg,Retak
+Pergi_268,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422811,114.682242,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_268.jpg,Retak
+Pergi_269,Tambalan,rendah,tambalan + retak di bayangan,,Ringan,rendah,,KM 06 - 17,Pergi,-3.422822,114.682256,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_269.jpg,Tambalan
+Pergi_270,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.42283,114.682269,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_270.jpg,Retak
+Pergi_271,Retak,rendah,retak samar di bayangan,,Ringan,ok,,KM 06 - 17,Pergi,-3.422841,114.68228,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_271.jpg,Retak
+Pergi_272,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422855,114.68228,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_272.jpg,Retak
+Pergi_273,Ragu,rendah,tepi jalan berpasir di bayangan,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.422866,114.682284,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_273.jpg,Lubang
+Pergi_274,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422876,114.682289,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_274.jpg,Retak
+Pergi_275,Ragu,rendah,tepi jalan berpasir / sambungan,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.422885,114.682299,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_275.jpg,Lubang
+Pergi_276,Retak,sedang,,,Ringan,ok,,KM 06 - 17,Pergi,-3.422896,114.682303,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_276.jpg,Retak
+Pergi_277,Ragu,rendah,bayangan pohon menutupi; kerusakan tidak jelas,Lubang,Ringan,rendah,,KM 06 - 17,Pergi,-3.422864,114.68228,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_277.jpg,Lubang
+Pergi_278,Ragu,rendah,kerusakan tidak terlihat; ada mobil,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.422925,114.682291,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_278.jpg,Retak
+Pergi_279,Retak,rendah,retak samar,,Ringan,ok,,KM 06 - 17,Pergi,-3.422989,114.682348,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_279.jpg,Retak
+Pergi_280,Retak,sedang,,,Sedang,ok,,KM 06 - 17,Pergi,-3.422993,114.682351,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_280.jpg,Retak
+Pergi_281,Ragu,rendah,bahu jalan tanah (bukan perkerasan),Lubang,Sedang,rendah,Parah,KM 06 - 17,Pergi,-3.423009,114.682372,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_281.jpg,Lubang
+Pergi_282,Ragu,rendah,bayangan pohon menutupi; kerusakan tidak jelas,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.423052,114.682416,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_282.jpg,Retak
+Pergi_283,Ragu,rendah,tepi jalan di bayangan,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.425123,114.683968,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_283.jpg,Retak
+Pergi_284,Ragu,rendah,tepi jalan di bayangan,Retak,Ringan,rendah,,KM 06 - 17,Pergi,-3.425123,114.683968,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_284.jpg,Retak
+Pergi_285,Tambalan,rendah,tambalan memanjang di tepi,,Ringan,ok,,KM 06 - 17,Pergi,-3.425123,114.683968,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_285.jpg,Tambalan
+Pergi_286,Tambalan,rendah,tambalan memanjang di tepi,,Ringan,rendah,,KM 06 - 17,Pergi,-3.425123,114.683968,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_286.jpg,Tambalan
+Pergi_287,Ragu,rendah,tepi jalan di bayangan,Tambalan,Ringan,rendah,,KM 06 - 17,Pergi,-3.424978,114.683893,Dataset/KM 06 - 17/Crop foto/Arah pergi/Pergi_287.jpg,Tambalan
+Pulang_074,Lubang,tinggi,,,Sedang,ok,,KM 06 - 17,Pulang,-3.42185,114.681258,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_074.jpg,Lubang
+Pulang_075,Ragu,rendah,noda/bercak gelap di bayangan,Retak,Ringan,rendah,,KM 06 - 17,Pulang,-3.421833,114.681262,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_075.jpg,Retak
+Pulang_076,Ragu,rendah,kerusakan tidak terlihat,Retak,Ringan,rendah,,KM 06 - 17,Pulang,-3.421847,114.681273,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_076.jpg,Retak
+Pulang_077,Ragu,rendah,tepi jalan rusak di bayangan,Retak,Ringan,rendah,,KM 06 - 17,Pulang,-3.421834,114.681261,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_077.jpg,Retak
+Pulang_078,Ragu,rendah,pelepasan butir samar,Tambalan,Ringan,rendah,,KM 06 - 17,Pulang,-3.413607,114.67491,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_078.jpg,Tambalan
+Pulang_079,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pulang,-3.4136,114.674891,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_079.jpg,Lubang
+Pulang_080,Lubang,tinggi,lubang besar tergenang,,Parah,ok,,KM 06 - 17,Pulang,-3.413596,114.674893,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_080.jpg,Lubang
+Pulang_081,Ragu,rendah,tepi jalan bertanah di bayangan,Tambalan,Ringan,rendah,,KM 06 - 17,Pulang,-3.410195,114.672415,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_081.jpg,Tambalan
+Pulang_082,Retak,rendah,retak samar di bayangan,,Ringan,rendah,,KM 06 - 17,Pulang,-3.410135,114.672389,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_082.jpg,Retak
+Pulang_083,Lubang,sedang,lubang/pengelupasan memanjang,Tambalan,Sedang,ok,,KM 06 - 17,Pulang,-3.40842,114.671062,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_083.jpg,Tambalan
+Pulang_084,Ragu,rendah,pelepasan butir + goresan,Tambalan,Sedang,rendah,,KM 06 - 17,Pulang,-3.40842,114.671062,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_084.jpg,Tambalan
+Pulang_085,Lubang,sedang,beberapa lubang dangkal (foto lebar),,Sedang,rendah,,KM 06 - 17,Pulang,-3.397417,114.662655,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_085.jpg,Lubang
+Pulang_086,Lubang,tinggi,,,Sedang,ok,,KM 06 - 17,Pulang,-3.39732,114.662552,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_086.jpg,Lubang
+Pulang_087,Retak,sedang,retak + pengelupasan,Tambalan,Sedang,ok,,KM 06 - 17,Pulang,-3.396927,114.662283,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_087.jpg,Tambalan
+Pulang_088,Tambalan,rendah,tambalan + retak,,Sedang,ok,,KM 06 - 17,Pulang,-3.381162,114.650202,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_088.jpg,Tambalan
+Pulang_089,Tambalan,sedang,tambalan semen retak (bisa juga lubang),,Sedang,ok,,KM 06 - 17,Pulang,-3.374503,114.645098,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_089.jpg,Tambalan
+Pulang_090,Lubang,sedang,lubang kecil + tepi jalan rusak,,Parah,ok,Sedang,KM 06 - 17,Pulang,-3.374503,114.645098,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_090.jpg,Lubang
+Pulang_091,Ragu,rendah,bercak kecil samar,Lubang,Ringan,rendah,,KM 06 - 17,Pulang,-3.374503,114.645098,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_091.jpg,Lubang
+Pulang_092,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pulang,-3.36707,114.63953,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_092.jpg,Lubang
+Pulang_093,Lubang,tinggi,,,Parah,ok,,KM 06 - 17,Pulang,-3.367086,114.639549,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_093.jpg,Lubang
+Pulang_094,Tambalan,tinggi,,,Sedang,ok,,KM 06 - 17,Pulang,-3.363035,114.636463,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_094.jpg,Tambalan
+Pulang_095,Tambalan,sedang,tambalan + tepi rusak,,Sedang,ok,,KM 06 - 17,Pulang,-3.363035,114.636463,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_095.jpg,Tambalan
+Pulang_096,Ragu,rendah,pelepasan butir (raveling),Lubang,Ringan,rendah,,KM 06 - 17,Pulang,-3.357743,114.632393,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_096.jpg,Lubang
+Pulang_097,Lubang,sedang,tepi jalan rusak berbatu,,Parah,ok,,KM 06 - 17,Pulang,-3.352912,114.628713,Dataset/KM 06 - 17/Crop foto/Arah pulang/Pulang_097.jpg,Lubang
+Pergi_288,Lubang,sedang,lubang dangkal,,Sedang,ok,,KM 17-24,Pergi,-3.425992,114.684674,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_288.jpg,Lubang
+Pergi_289,Ragu,rendah,kerusakan samar (foto berkabut),Tambalan,Sedang,rendah,,KM 17-24,Pergi,-3.427475,114.685732,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_289.jpg,Tambalan
+Pergi_290,Ragu,rendah,kerusakan samar (foto berkabut),Tambalan,Ringan,rendah,,KM 17-24,Pergi,-3.427512,114.685795,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_290.jpg,Tambalan
+Pergi_291,Ragu,rendah,kerusakan samar (foto jauh),Tambalan,Ringan,rendah,Sedang,KM 17-24,Pergi,-3.428015,114.686125,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_291.jpg,Tambalan
+Pergi_292,Ragu,rendah,kerusakan samar (foto jauh),Tambalan,Ringan,rendah,,KM 17-24,Pergi,-3.42824,114.686302,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_292.jpg,Tambalan
+Pergi_293,Retak,sedang,,,Ringan,ok,,KM 17-24,Pergi,-3.432588,114.689437,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_293.jpg,Retak
+Pergi_294,Ragu,rendah,pelepasan butir (raveling),Tambalan,Sedang,rendah,,KM 17-24,Pergi,-3.437188,114.692795,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_294.jpg,Tambalan
+Pergi_295,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 17-24,Pergi,-3.437865,114.693313,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_295.jpg,Lubang
+Pergi_296,Ragu,rendah,amblas/alur roda dekat tepi,Lubang,Sedang,rendah,,KM 17-24,Pergi,-3.438052,114.693433,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_296.jpg,Lubang
+Pergi_297,Ragu,rendah,genangan air luas; kerusakan tertutup air,Lubang,Parah,rendah,,KM 17-24,Pergi,-3.442667,114.69718,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_297.jpg,Lubang
+Pergi_298,Ragu,rendah,genangan air; kerusakan tertutup air,Lubang,Parah,rendah,,KM 17-24,Pergi,-3.442878,114.697417,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_298.jpg,Lubang
+Pergi_299,Retak,sedang,jalan basah,,Sedang,rendah,,KM 17-24,Pergi,-3.442907,114.697425,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_299.jpg,Retak
+Pergi_300,Ragu,rendah,genangan air dangkal,Lubang,Ringan,rendah,,KM 17-24,Pergi,-3.443408,114.698017,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_300.jpg,Lubang
+Pergi_301,Retak,sedang,jalan basah,,Ringan,ok,,KM 17-24,Pergi,-3.443515,114.698113,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_301.jpg,Retak
+Pergi_302,Retak,sedang,jalan basah,,Ringan,ok,,KM 17-24,Pergi,-3.443613,114.698252,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_302.jpg,Retak
+Pergi_303,Lubang,sedang,lubang dalam genangan air,,Parah,rendah,,KM 17-24,Pergi,-3.443963,114.698677,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_303.jpg,Lubang
+Pergi_304,Ragu,rendah,pelepasan butir (foto jauh),Lubang,Ringan,rendah,Sedang,KM 17-24,Pergi,-3.444677,114.703608,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_304.jpg,Lubang
+Pergi_305,Ragu,rendah,pelepasan butir / alur (foto jauh),Lubang,Ringan,rendah,,KM 17-24,Pergi,-3.444675,114.703723,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_305.jpg,Lubang
+Pergi_306,Lubang,tinggi,,,Sedang,ok,,KM 17-24,Pergi,-3.444683,114.703715,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_306.jpg,Lubang
+Pergi_307,Lubang,rendah,lubang kecil (foto jauh),,Ringan,rendah,,KM 17-24,Pergi,-3.444683,114.703715,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_307.jpg,Lubang
+Pergi_308,Ragu,rendah,pelepasan butir (foto jauh),Lubang,Ringan,rendah,,KM 17-24,Pergi,-3.44468,114.703762,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_308.jpg,Lubang
+Pergi_309,Retak,sedang,retak + pengelupasan,,Sedang,rendah,,KM 17-24,Pergi,-3.44464,114.704022,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_309.jpg,Retak
+Pergi_310,Ragu,rendah,pelepasan butir (foto jauh),Lubang,Ringan,rendah,,KM 17-24,Pergi,-3.444645,114.704023,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_310.jpg,Lubang
+Pergi_311,Lubang,rendah,lubang kecil (foto jauh),,Ringan,rendah,,KM 17-24,Pergi,-3.443185,114.719803,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_311.jpg,Lubang
+Pergi_312,Lubang,rendah,lubang kecil,,Ringan,ok,,KM 17-24,Pergi,-3.443185,114.719803,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_312.jpg,Lubang
+Pergi_313,Retak,sedang,retak lebar/pengelupasan memanjang,,Sedang,ok,,KM 17-24,Pergi,-3.443245,114.719897,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_313.jpg,Retak
+Pergi_314,Retak,sedang,retak lebar/pengelupasan memanjang,,Parah,ok,Ringan,KM 17-24,Pergi,-3.443227,114.719923,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_314.jpg,Retak
+Pergi_315,Retak,sedang,retak + lubang kecil + tambalan,,Sedang,ok,,KM 17-24,Pergi,-3.443227,114.719923,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_315.jpg,Retak
+Pergi_316,Lubang,sedang,lubang kecil + tambalan,,Sedang,ok,Ringan,KM 17-24,Pergi,-3.443236,114.719952,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_316.jpg,Lubang
+Pergi_317,Retak,tinggi,retak + lubang kecil,,Parah,ok,Sedang,KM 17-24,Pergi,-3.443242,114.719989,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_317.jpg,Retak
+Pergi_318,Retak,tinggi,retak + lubang kecil,,Parah,ok,Sedang,KM 17-24,Pergi,-3.443257,114.720016,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_318.jpg,Retak
+Pergi_319,Retak,sedang,retak kulit buaya + lubang kecil,,Sedang,ok,,KM 17-24,Pergi,-3.443257,114.720086,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_319.jpg,Retak
+Pergi_320,Retak,tinggi,,,Sedang,ok,,KM 17-24,Pergi,-3.443213,114.720213,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_320.jpg,Retak
+Pergi_321,Lubang,sedang,lubang dangkal + retak,,Sedang,ok,,KM 17-24,Pergi,-3.443213,114.720222,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_321.jpg,Lubang
+Pergi_322,Tambalan,sedang,tambalan bulat (bisa juga lubang),Lubang,Sedang,ok,,KM 17-24,Pergi,-3.442338,114.728905,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_322.jpg,Lubang
+Pergi_323,Tambalan,sedang,tambalan persegi + lubang kecil,,Sedang,ok,,KM 17-24,Pergi,-3.442338,114.728905,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_323.jpg,Tambalan
+Pergi_324,Ragu,rendah,pengelupasan permukaan luas,Tambalan,Parah,rendah,,KM 17-24,Pergi,-3.442047,114.73218,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_324.jpg,Tambalan
+Pergi_325,Lubang,sedang,lubang dangkal / pengelupasan bulat,,Sedang,ok,,KM 17-24,Pergi,-3.441417,114.738765,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_325.jpg,Lubang
+Pergi_326,Tambalan,sedang,tambalan persegi + lubang di tepi,Lubang,Sedang,rendah,,KM 17-24,Pergi,-3.441213,114.740842,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_326.jpg,Lubang
+Pergi_327,Retak,tinggi,,,Ringan,ok,,KM 17-24,Pergi,-3.441073,114.742332,Dataset/KM 17-24/Crop foto/Arah Pergi/Pergi_327.jpg,Retak
+Pulang_098,Retak,sedang,retak + tutup saluran di samping,Tambalan,Ringan,rendah,Sedang,KM 17-24,Pulang,-3.44122,114.74243,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_098.jpg,Tambalan
+Pulang_099,Retak,tinggi,,,Ringan,ok,,KM 17-24,Pulang,-3.44122,114.74243,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_099.jpg,Retak
+Pulang_100,Retak,sedang,,,Ringan,ok,,KM 17-24,Pulang,-3.44122,114.74243,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_100.jpg,Retak
+Pulang_101,Retak,tinggi,,,Sedang,ok,Ringan,KM 17-24,Pulang,-3.441223,114.74235,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_101.jpg,Retak
+Pulang_102,Lubang,rendah,lubang kecil (foto jauh),,Ringan,rendah,,KM 17-24,Pulang,-3.442632,114.72756,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_102.jpg,Lubang
+Pulang_103,Ragu,rendah,genangan air luas (foto lebar),Lubang,Parah,rendah,,KM 17-24,Pulang,-3.442745,114.726273,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_103.jpg,Lubang
+Pulang_104,Ragu,rendah,genangan air di tepi jalan,Lubang,Parah,rendah,,KM 17-24,Pulang,-3.442744,114.726201,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_104.jpg,Lubang
+Pulang_105,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,Sedang,KM 17-24,Pulang,-3.443277,114.720378,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_105.jpg,Retak
+Pulang_106,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443318,114.720366,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_106.jpg,Retak
+Pulang_107,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443293,114.720376,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_107.jpg,Retak
+Pulang_108,Ragu,rendah,kerusakan samar,Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443302,114.720295,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_108.jpg,Retak
+Pulang_109,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443282,114.720253,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_109.jpg,Retak
+Pulang_110,Lubang,rendah,lubang kecil dangkal (foto jauh),,Ringan,rendah,,KM 17-24,Pulang,-3.443285,114.720248,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_110.jpg,Lubang
+Pulang_111,Lubang,sedang,lubang kecil,,Ringan,ok,,KM 17-24,Pulang,-3.443201,114.72031,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_111.jpg,Lubang
+Pulang_112,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443264,114.720232,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_112.jpg,Retak
+Pulang_113,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443298,114.720217,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_113.jpg,Retak
+Pulang_114,Ragu,rendah,pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.443306,114.720206,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_114.jpg,Retak
+Pulang_115,Lubang,rendah,lubang kecil dangkal (foto jauh),,Ringan,rendah,Sedang,KM 17-24,Pulang,-3.443289,114.720196,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_115.jpg,Lubang
+Pulang_116,Ragu,rendah,pengelupasan permukaan,Lubang,Sedang,rendah,,KM 17-24,Pulang,-3.443654,114.716216,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_116.jpg,Lubang
+Pulang_117,Ragu,rendah,pelepasan butir (raveling),Lubang,Sedang,rendah,,KM 17-24,Pulang,-3.443672,114.716277,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_117.jpg,Lubang
+Pulang_118,Lubang,sedang,lubang kecil + pelepasan butir,,Sedang,ok,,KM 17-24,Pulang,-3.443656,114.716246,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_118.jpg,Lubang
+Pulang_119,Ragu,rendah,tutup saluran di tepi jalan,Tambalan,Ringan,rendah,Sedang,KM 17-24,Pulang,-3.443712,114.715593,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_119.jpg,Tambalan
+Pulang_120,Lubang,sedang,lubang dangkal tergenang,,Sedang,ok,,KM 17-24,Pulang,-3.443747,114.715342,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_120.jpg,Lubang
+Pulang_121,Ragu,rendah,pelepasan butir / pengelupasan,Lubang,Sedang,rendah,,KM 17-24,Pulang,-3.443747,114.715315,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_121.jpg,Lubang
+Pulang_122,Lubang,sedang,lubang kecil + retak,,Sedang,rendah,,KM 17-24,Pulang,-3.443757,114.715135,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_122.jpg,Lubang
+Pulang_123,Ragu,rendah,pengelupasan permukaan,Lubang,Sedang,rendah,Ringan,KM 17-24,Pulang,-3.443757,114.715135,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_123.jpg,Lubang
+Pulang_124,Retak,rendah,retak samar,,Ringan,rendah,,KM 17-24,Pulang,-3.443953,114.71277,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_124.jpg,Retak
+Pulang_125,Tambalan,rendah,tambalan kecil / lubang dangkal,Lubang,Ringan,ok,,KM 17-24,Pulang,-3.443983,114.71276,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_125.jpg,Lubang
+Pulang_126,Lubang,tinggi,,,Sedang,ok,,KM 17-24,Pulang,-3.443923,114.712335,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_126.jpg,Lubang
+Pulang_127,Lubang,tinggi,,,Ringan,ok,,KM 17-24,Pulang,-3.444052,114.711678,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_127.jpg,Lubang
+Pulang_128,Retak,tinggi,,,Sedang,ok,Ringan,KM 17-24,Pulang,-3.444697,114.70525,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_128.jpg,Retak
+Pulang_129,Lubang,sedang,lubang kecil,,Sedang,ok,,KM 17-24,Pulang,-3.444678,114.705108,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_129.jpg,Lubang
+Pulang_130,Tambalan,rendah,tambalan kecil / lubang dangkal,Lubang,Ringan,ok,,KM 17-24,Pulang,-3.444678,114.705108,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_130.jpg,Lubang
+Pulang_131,Tambalan,rendah,tambalan kecil / lubang dangkal,Lubang,Sedang,ok,,KM 17-24,Pulang,-3.4449,114.703072,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_131.jpg,Lubang
+Pulang_132,Ragu,rendah,genangan air di tepi jalan,Lubang,Parah,rendah,,KM 17-24,Pulang,-3.44346,114.697792,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_132.jpg,Lubang
+Pulang_133,Lubang,tinggi,lubang luas tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443465,114.697793,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_133.jpg,Lubang
+Pulang_134,Lubang,tinggi,lubang luas tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443465,114.697793,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_134.jpg,Lubang
+Pulang_135,Lubang,sedang,permukaan hancur berkerikil tergenang,,Parah,ok,Sedang,KM 17-24,Pulang,-3.443465,114.697793,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_135.jpg,Lubang
+Pulang_136,Lubang,rendah,permukaan hancur berkerikil,,Sedang,rendah,Ringan,KM 17-24,Pulang,-3.443465,114.697793,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_136.jpg,Lubang
+Pulang_137,Lubang,tinggi,lubang luas tergenang,,Parah,ok,,KM 17-24,Pulang,-3.4434,114.697725,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_137.jpg,Lubang
+Pulang_138,Lubang,sedang,permukaan hancur berkerikil tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443397,114.697722,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_138.jpg,Lubang
+Pulang_139,Lubang,sedang,permukaan hancur berkerikil tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443397,114.697722,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_139.jpg,Lubang
+Pulang_140,Lubang,rendah,permukaan hancur berkerikil,,Parah,ok,Sedang,KM 17-24,Pulang,-3.443397,114.697722,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_140.jpg,Lubang
+Pulang_141,Lubang,sedang,permukaan hancur berkerikil tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443345,114.69764,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_141.jpg,Lubang
+Pulang_142,Lubang,rendah,permukaan hancur berkerikil,,Parah,ok,Sedang,KM 17-24,Pulang,-3.44334,114.697632,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_142.jpg,Lubang
+Pulang_143,Lubang,sedang,permukaan hancur berkerikil tergenang,,Parah,ok,Sedang,KM 17-24,Pulang,-3.44334,114.697632,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_143.jpg,Lubang
+Pulang_144,Lubang,rendah,permukaan hancur berkerikil,,Sedang,rendah,Ringan,KM 17-24,Pulang,-3.443325,114.697588,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_144.jpg,Lubang
+Pulang_145,Lubang,tinggi,lubang luas tergenang,,Parah,ok,,KM 17-24,Pulang,-3.443261,114.697558,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_145.jpg,Lubang
+Pulang_146,Lubang,sedang,cekungan tergenang (alur roda),,Parah,rendah,,KM 17-24,Pulang,-3.442927,114.6972,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_146.jpg,Lubang
+Pulang_147,Ragu,rendah,alur/pelepasan butir (foto jauh),Retak,Ringan,rendah,,KM 17-24,Pulang,-3.442923,114.697178,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_147.jpg,Retak
+Pulang_148,Lubang,sedang,cekungan tergenang (alur roda),,Parah,rendah,Sedang,KM 17-24,Pulang,-3.442847,114.697098,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_148.jpg,Lubang
+Pulang_149,Lubang,sedang,cekungan tergenang (alur roda),,Parah,rendah,Sedang,KM 17-24,Pulang,-3.44281,114.697043,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_149.jpg,Lubang
+Pulang_150,Lubang,sedang,lubang + tambalan persegi + retak,,Parah,ok,Sedang,KM 17-24,Pulang,-3.442192,114.696282,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_150.jpg,Lubang
+Pulang_151,Tambalan,sedang,tambalan aspal di tepi,,Sedang,ok,Ringan,KM 17-24,Pulang,-3.442248,114.696315,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_151.jpg,Tambalan
+Pulang_152,Tambalan,sedang,tambalan aspal memanjang di tepi + retak,,Sedang,ok,,KM 17-24,Pulang,-3.44221,114.696285,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_152.jpg,Tambalan
+Pulang_153,Tambalan,sedang,tambalan luas + retak (foto jauh),,Sedang,rendah,,KM 17-24,Pulang,-3.439095,114.693983,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_153.jpg,Tambalan
+Pulang_154,Retak,rendah,retak/pengelupasan memanjang,,Sedang,ok,,KM 17-24,Pulang,-3.434925,114.690902,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_154.jpg,Retak
+Pulang_155,Ragu,rendah,foto buram (motion blur),Lubang,Ringan,rendah,,KM 17-24,Pulang,-3.432077,114.68884,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_155.jpg,Lubang
+Pulang_156,Retak,tinggi,,,Sedang,ok,,KM 17-24,Pulang,-3.431705,114.68853,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_156.jpg,Retak
+Pulang_157,Lubang,rendah,lubang dangkal dekat kanstin,,Ringan,rendah,,KM 17-24,Pulang,-3.431553,114.688468,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_157.jpg,Lubang
+Pulang_158,Lubang,rendah,lubang dangkal dekat kanstin,,Sedang,rendah,,KM 17-24,Pulang,-3.431548,114.688467,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_158.jpg,Lubang
+Pulang_159,Tambalan,sedang,tambalan dekat kanstin,,Sedang,ok,,KM 17-24,Pulang,-3.43129,114.68845,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_159.jpg,Tambalan
+Pulang_160,Ragu,rendah,tutup saluran persegi rusak,Lubang,Ringan,rendah,Parah,KM 17-24,Pulang,-3.429287,114.686843,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_160.jpg,Lubang
+Pulang_161,Retak,tinggi,,,Ringan,ok,,KM 17-24,Pulang,-3.429287,114.686847,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_161.jpg,Retak
+Pulang_162,Ragu,rendah,pengelupasan permukaan,Tambalan,Sedang,rendah,,KM 17-24,Pulang,-3.42845,114.686235,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_162.jpg,Tambalan
+Pulang_163,Tambalan,rendah,tambalan + retak dekat kanstin,,Ringan,ok,,KM 17-24,Pulang,-3.428457,114.686237,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_163.jpg,Tambalan
+Pulang_164,Retak,rendah,retak dekat kanstin,,Ringan,rendah,Sedang,KM 17-24,Pulang,-3.42801,114.685925,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_164.jpg,Retak
+Pulang_165,Tambalan,tinggi,,,Ringan,ok,,KM 17-24,Pulang,-3.427768,114.685745,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_165.jpg,Tambalan
+Pulang_166,Ragu,rendah,bercak pucat (pengelupasan),Tambalan,Sedang,rendah,,KM 17-24,Pulang,-3.427792,114.685748,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_166.jpg,Tambalan
+Pulang_167,Retak,sedang,,,Ringan,ok,,KM 17-24,Pulang,-3.427788,114.685752,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_167.jpg,Retak
+Pulang_168,Tambalan,rendah,tambalan dekat kanstin,Retak,Ringan,rendah,,KM 17-24,Pulang,-3.427487,114.685518,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_168.jpg,Retak
+Pulang_169,Tambalan,rendah,tambalan dekat kanstin (foto jauh),,Sedang,rendah,,KM 17-24,Pulang,-3.426987,114.68517,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_169.jpg,Tambalan
+Pulang_170,Lubang,sedang,lubang dangkal dalam area tambalan,,Sedang,ok,,KM 17-24,Pulang,-3.427071,114.685019,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_170.jpg,Lubang
+Pulang_171,Lubang,sedang,lubang dangkal + retak,Retak,Parah,ok,Sedang,KM 17-24,Pulang,-3.427071,114.684985,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_171.jpg,Retak
+Pulang_172,Lubang,tinggi,,,Sedang,ok,,KM 17-24,Pulang,-3.427066,114.684983,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_172.jpg,Lubang
+Pulang_173,Lubang,tinggi,,,Sedang,ok,Ringan,KM 17-24,Pulang,-3.426978,114.68494,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_173.jpg,Lubang
+Pulang_174,Lubang,sedang,pengelupasan / lubang dangkal luas,,Sedang,rendah,,KM 17-24,Pulang,-3.426626,114.684823,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_174.jpg,Lubang
+Pulang_175,Lubang,sedang,pengelupasan / lubang dangkal luas,,Sedang,rendah,,KM 17-24,Pulang,-3.426611,114.684806,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_175.jpg,Lubang
+Pulang_176,Lubang,tinggi,tepi jalan hancur,,Parah,ok,,KM 17-24,Pulang,-3.4266,114.684806,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_176.jpg,Lubang
+Pulang_177,Ragu,rendah,foto pemandangan jalan,Tambalan,Parah,rendah,,KM 17-24,Pulang,-3.42659,114.684812,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_177.jpg,Tambalan
+Pulang_178,Tambalan,sedang,tambalan persegi retak,Retak,Sedang,ok,,KM 17-24,Pulang,-3.4266,114.6848,Dataset/KM 17-24/Crop foto/Arah Pulang/Pulang_178.jpg,Retak
