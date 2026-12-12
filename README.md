@@ -35,6 +35,12 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
     <td><img src="screenshots/index-full.png" alt="Halaman peta interaktif BrokenRoad" width="420"></td>
     <td><img src="screenshots/about-full.png" alt="Halaman tentang BrokenRoad" width="420"></td>
   </tr>
+  <tr>
+    <th colspan="2">Tampilan 3D fasilitas publik</th>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="screenshots/map3d.png" alt="Peta 3D bangunan fasilitas publik dengan model hotel bertingkat di Jl. A. Yani" width="860"></td>
+  </tr>
 </table>
 
 ## Fitur
