@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="BrokenRoad: Peta Kerusakan Jalan A. Yani Km 0-24">
+  <defs>
+    <radialGradient id="glowA" cx="0.12" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.92" cy="0.2" r="0.55">
+      <stop offset="0" stop-color="#2563EB" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="880" height="220" rx="24" fill="#0B1120"/>
+  <rect width="880" height="220" rx="24" fill="url(#glowA)"/>
+  <rect width="880" height="220" rx="24" fill="url(#glowB)"/>
+  <rect x=".5" y=".5" width="879" height="219" rx="23.5" fill="none" stroke="#FFFFFF" stroke-opacity=".12"/>
+
+  <!-- logo mark -->
+  <g transform="translate(48 50) scale(3.75)">
+    <path d="M10.5 1H21.5C27 1 31 5 31 10.5V21.5C31 27 27 31 21.5 31H10.5C5 31 1 27 1 21.5V10.5C1 5 5 1 10.5 1Z" fill="#111A2E" stroke="#FFFFFF" stroke-opacity=".55" stroke-width=".6"/>
+    <path d="M11.5 8V24M11.5 8H17a4 4 0 0 1 0 8M11.5 24H18a4 4 0 0 0 0-8" fill="none" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.5 16H18" stroke="#FBBF24" stroke-width="2.4" stroke-dasharray="2.4 2.4" fill="none"/>
+    <circle cx="24.5" cy="7.5" r="1.9" fill="#F59E0B"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="200" y="104" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#F8FAFC"
+        font-family="'Space Grotesk', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">BrokenRoad</text>
+  <circle cx="580" cy="98" r="7" fill="#F59E0B"/>
+  <path d="M202 128H354" stroke="#FBBF24" stroke-width="5" stroke-dasharray="20 12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="376" cy="128" rx="9" ry="5" fill="#0B1120" stroke="#F87171" stroke-width="3"/>
+  <path d="M398 128H558" stroke="#FBBF24" stroke-width="5" stroke-dasharray="20 12" stroke-linecap="round" fill="none"/>
+
+  <text x="200" y="170" fill="#CBD5E1" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="19">Peta kerusakan Jl. A. Yani Km 0–24, Banjarmasin–Banjarbaru</text>
+</svg>

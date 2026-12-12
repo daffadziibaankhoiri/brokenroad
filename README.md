@@ -1,242 +1,142 @@
-# BrokenRoad — Peta Kerusakan Jalan A. Yani Km 0–24
+<p align="center">
+  <img src="assets/readme-banner.svg" alt="BrokenRoad" width="760">
+</p>
 
-WebGIS dan model *machine learning* untuk memetakan kerusakan jalan di koridor **Jl. A. Yani, Banjarmasin – Banjarbaru (Km 0–24)**, arah pergi dan pulang.
+<p align="center">
+  <img src="https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white" alt="Leaflet">
+  <img src="https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/GSAP-3.12-88CE02?logo=greensock&logoColor=black" alt="GSAP">
+  <img src="https://img.shields.io/badge/QGIS-3.x-589632?logo=qgis&logoColor=white" alt="QGIS">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/PyTorch-EfficientNet--B0-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
+</p>
 
-Project ini dikerjakan untuk tugas akhir mata kuliah **Geoinformatika**, Program Studi S1 Teknologi Informasi, Fakultas Teknik, Universitas Lambung Mangkurat (2026).
+WebGIS untuk memetakan kerusakan jalan di koridor **Jl. A. Yani, Banjarmasin–Banjarbaru (Km 0–24)**, arah pergi dan pulang. Jenis dan tingkat kerusakan diklasifikasikan dengan model *machine learning*.
+
+Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Teknik, Universitas Lambung Mangkurat (2026).
 
 | Nama | NIM |
 |---|---|
 | Daffa Dziiba'an Khoiri | 2510817210005 |
 | Madzharul Ilmi | 2510817210024 |
 
----
+## Tampilan
 
-## Daftar isi
+<table>
+  <tr>
+    <th>Peta interaktif (<code>index.html</code>)</th>
+    <th>Tentang (<code>about.html</code>)</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/index-full.png" alt="Halaman peta interaktif BrokenRoad" width="420"></td>
+    <td><img src="screenshots/about-full.png" alt="Halaman tentang BrokenRoad" width="420"></td>
+  </tr>
+</table>
 
-1. [Ringkasan](#ringkasan)
-2. [Struktur repository](#struktur-repository)
-3. [Status data (penting)](#status-data-penting)
-4. [Menjalankan WebGIS](#menjalankan-webgis)
-5. [Membuat ulang data GeoJSON](#membuat-ulang-data-geojson)
-6. [Machine learning](#machine-learning)
-7. [Hasil](#hasil)
-8. [Keterbatasan](#keterbatasan)
-9. [Konfigurasi, credential, dan database](#konfigurasi-credential-dan-database)
-10. [Sumber dan referensi](#sumber-dan-referensi)
+## Fitur
 
----
+- 502 titik kerusakan dari survei lapangan bergeotag, lengkap dengan foto yang bisa diperbesar.
+- Jenis kerusakan (Lubang, Retak, Tambalan) dan tingkat kerusakan (Ringan, Sedang, Berat).
+- Filter per arah, tingkat, wilayah, dan pencarian ruas.
+- Daftar prioritas ruas ±500 m dengan metode SAW (*Simple Additive Weighting*).
+- Layer elemen jaringan, fasilitas publik, buffer, jalur alternatif, dan 3 pilihan peta dasar.
 
-## Ringkasan
+## Menjalankan WebGIS
 
-- **Survei lapangan:** 502 foto kerusakan jalan bergeotag (3840×1440 px), dibagi ke 3 segmen (Km 0–6, Km 6–17, Km 17–24) dan 2 arah.
-- **Klasifikasi jenis kerusakan:** Lubang / Retak / Tambalan, memakai EfficientNet-B0 dengan *incremental fine-tuning*.
-- **Klasifikasi tingkat kerusakan:** Ringan / Sedang / Berat, dengan rubrik visual yang diadaptasi dari PCI (ASTM D6433).
-- **WebGIS:** peta interaktif berbasis Leaflet. Titik kerusakan dan ruas ±500 m bisa difilter per arah, tingkat, dan wilayah. Ada daftar prioritas ruas memakai metode SAW (*Simple Additive Weighting*) dan foto di setiap titik.
+Halaman ini statis dan tidak perlu *build*. GeoJSON dimuat dengan `fetch()`, jadi halaman harus dibuka lewat server lokal, bukan dengan klik dua kali `index.html`.
 
-> **Istilah tingkat:** WebGIS memakai **Ringan / Sedang / Berat**. Pada kode ML dan file hasil ML, kelas tertinggi bernama **Parah**. Keduanya berarti tingkat yang sama.
+```bash
+python -m http.server 8000
+```
 
----
+Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, dan peta dasar.
+
+### Membuat ulang GeoJSON (opsional)
+
+File di `data/` sudah siap pakai. Langkah ini hanya perlu kalau data diubah.
+
+```bash
+pip install -r requirements.txt
+python tools/xlsx-to-json.py path/ke/Dataset   # bisa dilewati, tools/geotag.json sudah ada
+node tools/generate-data.js                     # menulis 5 GeoJSON ke data/
+```
 
 ## Struktur repository
 
 ```
 brokenroad/
-├── index.html              Halaman peta (WebGIS)
-├── about.html              Metodologi, tim, catatan data
+├── index.html, about.html   Halaman WebGIS
 ├── css/style.css
-├── js/
-│   ├── app.js              Memuat GeoJSON, filter, daftar prioritas, panel detail
-│   ├── map.js              Layer Leaflet, simbol, legenda, peta dasar
-│   └── anim.js             Animasi halaman
-├── assets/
-│   └── foto/               502 foto survei (WebP, versi kecil) untuk popup
-├── data/                   GeoJSON yang dibaca WebGIS
-│   ├── titik_kerusakan.geojson     502 titik (label manual + prediksi model)
-│   ├── prioritas_segmen.geojson    Ruas ±500 m + skor SAW
-│   ├── jalur_alternatif.geojson
-│   ├── fasilitas_publik.geojson
-│   └── elemen_jaringan.geojson
-├── tools/                  Pengolahan data untuk WebGIS
-│   ├── xlsx-to-json.py     Data_Geotag_*.xlsx → geotag.json
-│   ├── generate-data.js    Membuat 5 GeoJSON di data/
-│   ├── centerline-osm.json Garis tengah Jl. A. Yani (OpenStreetMap)
-│   ├── geotag.json
-│   └── ml-kerusakan.geojson  Hasil prediksi model ML (input generate-data.js)
-└── requirements.txt        Dependensi Python untuk tools/
+├── js/                      app.js (data, filter, prioritas), map.js (layer Leaflet), anim.js
+├── assets/foto/             502 foto survei (WebP) sebagai sample dataset
+├── data/                    5 GeoJSON yang dibaca WebGIS
+├── tools/                   Script pengolahan data (xlsx-to-json.py, generate-data.js) dan input-nya
+├── screenshots/             Tangkapan layar untuk README
+└── requirements.txt         Dependensi Python
 ```
 
-**Tidak disimpan di repository:**
-- dataset lengkap (±750 MB, foto asli + `Data_Geotag_*.xlsx`): [link Google Drive — isi di sini]. Sebagai *sample dataset*, repository sudah memuat 502 foto versi kecil di `assets/foto/` dan data geotag hasil olahan di `tools/geotag.json`.
+Dataset lengkap (±750 MB, foto asli dan `Data_Geotag_*.xlsx`) tidak disimpan di repository: [isi link Google Drive].
 
----
+## Status data
 
-## Status data (penting)
+| Data | Status |
+|---|---|
+| Koordinat, foto, arah, kecamatan, tanggal | **Asli**, dari survei lapangan |
+| Jenis dan tingkat kerusakan | **Asli**, penilaian manual dari foto (rubrik visual berbasis PCI) |
+| `prediksi_*`, `peluang_parah` | **Asli**, keluaran model ML |
+| Kemacetan, posisi fasilitas publik, jalur alternatif | **Simulasi** (dibuat acak) |
+| `skor_saw`, `kelas_prioritas` | **Ilustratif**, karena memakai kriteria yang masih simulasi |
 
-Tidak semua atribut di `data/` berasal dari pengukuran. Rinciannya:
+Peta titik kerusakan memakai data asli. Peringkat prioritas ruas belum bisa dipakai sebagai hasil analisis.
 
-| Atribut | Sumber | Status |
-|---|---|---|
-| Koordinat, foto, arah, kecamatan, tanggal survei | Survei lapangan (GPS Map Camera) | **Asli** |
-| `jenis_kerusakan`, `tingkat_kerusakan` | Penilaian manual dari foto (rubrik visual berbasis PCI) | **Asli** |
-| `prediksi_*`, `peluang_parah` | Model ML (EfficientNet-B0) | **Asli** (keluaran model) |
-| Nama dan Km elemen jaringan serta fasilitas publik | Diketik manual di `generate-data.js` | Perkiraan |
-| Posisi fasilitas publik | Digeser acak 60–150 m dari jalan | **Simulasi** |
-| `kemacetan` | Dipilih acak (*seeded*) | **Simulasi** |
-| Jalur alternatif dan `tambahan_jarak_m` | Dibuat acak | **Simulasi** |
-| `skor_saw`, `kelas_prioritas` | Dihitung dari kriteria di atas | **Ilustratif**, karena K3–K5 masih simulasi |
+## Metode prioritas (SAW)
 
-Karena itu, peringkat prioritas ruas di WebGIS **belum bisa dipakai sebagai hasil analisis**. Peta titik kerusakan (jenis dan tingkat) memakai data asli.
-
-> Ganti tabel ini kalau data kemacetan, fasilitas, dan jalur alternatif sudah diganti dengan hasil analisis QGIS yang sebenarnya.
-
----
-
-## Menjalankan WebGIS
-
-WebGIS berupa halaman statis, jadi tidak butuh *build*. File GeoJSON dimuat dengan `fetch()`, sehingga halaman **harus dibuka lewat server lokal**. Membuka `index.html` langsung dengan klik dua kali (`file://`) akan diblokir browser.
-
-Pilih salah satu cara:
-
-```bash
-# Python
-python -m http.server 8000
-
-# atau Node.js
-npx serve .
-```
-
-Lalu buka `http://localhost:8000`. Pengguna VS Code juga bisa memakai ekstensi **Live Server**.
-
-Dibutuhkan koneksi internet, karena Leaflet, GSAP, dan peta dasar (OpenStreetMap, Esri) dimuat dari CDN.
-
----
-
-## Membuat ulang data GeoJSON
-
-Langkah ini hanya perlu kalau data diubah. File di `data/` sudah siap pakai.
-
-Dibutuhkan Python 3 dan Node.js 18 atau lebih baru. Tidak ada dependensi npm.
-
-```bash
-pip install -r requirements.txt
-
-# 1. Gabungkan data geotag survei (folder Dataset ada di luar repo)
-#    Bisa dilewati: tools/geotag.json sudah tersedia
-python tools/xlsx-to-json.py path/ke/Dataset
-
-# 2. Buat 5 GeoJSON di data/
-node tools/generate-data.js
-```
-
-### Metode prioritas (SAW)
-
-Setiap ruas ±500 m dinilai dengan 5 kriteria berskala 1–3:
+Setiap ruas ±500 m dinilai dengan 5 kriteria berskala 1–3.
 
 | Kode | Kriteria | Bobot |
 |---|---|---|
-| K1 | Tingkat kerusakan terparah di ruas | 0,35 |
-| K2 | Jumlah titik kerusakan (≤3 / 4–8 / >8) | 0,15 |
-| K3 | Tingkat kemacetan (Lancar / Padat / Macet) | 0,20 |
-| K4 | Jumlah fasilitas publik dalam radius 200 m | 0,15 |
-| K5 | Tambahan jarak jalur alternatif (<1 km / 1–3 km / >3 km) | 0,15 |
+| K1 | Tingkat kerusakan terparah | 0,35 |
+| K2 | Jumlah titik kerusakan | 0,15 |
+| K3 | Tingkat kemacetan | 0,20 |
+| K4 | Fasilitas publik dalam radius 200 m | 0,15 |
+| K5 | Tambahan jarak jalur alternatif | 0,15 |
 
-Skor = Σ (bobot × nilai). Kelas prioritas: **Tinggi** jika skor ≥ 2,3, **Sedang** jika skor ≥ 1,7, selain itu **Rendah**.
-
----
+Skor = Σ (bobot × nilai). **Tinggi** jika skor ≥ 2,3, **Sedang** jika ≥ 1,7, selain itu **Rendah**.
 
 ## Machine learning
 
-Model dilatih terpisah dari WebGIS. Repository ini hanya memuat **hasil prediksinya** (`tools/ml-kerusakan.geojson`), yang lalu digabung ke `data/titik_kerusakan.geojson`. Kode training tidak perlu dijalankan untuk membuka WebGIS.
+Model dilatih terpisah. Repository ini hanya memuat hasil prediksinya (`tools/ml-kerusakan.geojson`).
 
-- **Model:** EfficientNet-B0, bobot pretrained ImageNet (PyTorch/torchvision).
-- **Input:** 192×512 px, mendekati rasio foto asli. Ukuran 224×224 dipakai sebagai pembanding.
-- **Pembagian data:** 64% train, 16% val, 20% test, dengan `StratifiedGroupKFold`. Foto berurutan dikelompokkan per 8 foto supaya foto yang hampir sama tidak masuk ke train dan test sekaligus.
-- **Incremental fine-tuning:** 3 tahap, yaitu classifier saja (8 epoch, lr 1e-3), lalu 3 blok terakhir (12 epoch, lr 1e-4), lalu seluruh jaringan (12 epoch, lr 2e-5).
-- **Pemilihan model:** epoch dengan F1 macro tertinggi di data validasi. Tiap konfigurasi diulang dengan 3 seed (42, 1, 2).
+- **Model:** EfficientNet-B0 pretrained ImageNet, *incremental fine-tuning* 3 tahap, input 192×512 px.
+- **Evaluasi:** data dibagi 64/16/20 (train/val/test) tanpa kebocoran antar foto berurutan, diulang dengan 3 seed.
 
----
+| Model | Akurasi test | F1 macro |
+|---|---|---|
+| Jenis kerusakan | 0,765 ± 0,035 | 0,749 ± 0,029 |
+| Tingkat kerusakan | 0,716 ± 0,023 | 0,700 ± 0,055 |
 
-## Hasil
-
-### Distribusi label
-
-| Jenis | Ringan | Sedang | Parah | Total |
-|---|---|---|---|---|
-| Lubang | 52 | 59 | 42 | 153 |
-| Retak | 176 | 52 | 2 | 230 |
-| Tambalan | 64 | 47 | 8 | 119 |
-| **Total** | **292** | **158** | **52** | **502** |
-
-### Kinerja model (data test, rata-rata ± std dari 3 seed)
-
-| Model | Input | Akurasi | F1 macro |
-|---|---|---|---|
-| **Jenis kerusakan** | 192×512 | **0,765 ± 0,035** | 0,749 ± 0,029 |
-| Jenis kerusakan (pembanding) | 224×224 | 0,755 ± 0,059 | 0,735 ± 0,069 |
-| **Tingkat kerusakan** | 192×512 | **0,716 ± 0,023** | 0,700 ± 0,055 |
-
-Kelas Parah pada model tingkat: **recall 0,63 ± 0,15**, **precision 0,82 ± 0,07**.
-
-### Konsistensi label tingkat
-
-50 foto acak dinilai ulang secara buta. Hasilnya dibandingkan dengan label awal:
-
-| Ukuran | Nilai |
-|---|---|
-| Persentase sama | 64% |
-| Cohen's kappa (3 kelas) | 0,35 (lemah) |
-| Cohen's kappa (Ringan+Sedang vs Parah) | 0,64 (baik) |
-
-Hampir semua perbedaan penilaian terjadi antara **Ringan dan Sedang**. Kesalahan model juga paling banyak terjadi di sana.
-
-### Ringkasan per segmen (label manual)
-
-| Segmen | Titik | Ringan | Sedang | Parah | % Parah |
-|---|---|---|---|---|---|
-| Km 0–6 | 167 | 88 | 63 | 16 | 10% |
-| Km 6–17 | 214 | 157 | 39 | 18 | 8% |
-| Km 17–24 | 121 | 47 | 56 | 18 | 15% |
-
-### Pembahasan singkat
-
-- Akurasi berada di bawah jurnal acuan (97,10%). Ada tiga penyebab:
-  - Data berupa foto lapangan dengan bayangan, genangan, dan beberapa kerusakan dalam satu foto.
-  - Pembagian data dibuat anti-bocor.
-  - Batas antar kelas tingkat memang ambigu, terlihat dari kappa 0,35.
-- **Tambalan** adalah kelas jenis paling lemah, karena sering tertukar dengan Lubang.
-- Input 192×512 tidak terbukti lebih akurat daripada 224×224, tetapi hasilnya lebih stabil antar seed.
-
----
+Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara jenis **Tambalan dan Lubang**. Di WebGIS tingkat tertinggi disebut **Berat**, sedangkan di file hasil ML disebut **Parah**.
 
 ## Keterbatasan
 
-- Kedalaman lubang dan tinggi tambalan tidak bisa diukur dari satu foto. Rubrik tingkat kerusakan hanya bersifat visual.
-- Label awal dibuat dengan bantuan AI (Claude), lalu diperiksa dan direvisi manual oleh penulis (51 label tingkat direvisi). Kappa di atas diukur antara label awal tersebut dan penilaian buta penulis, **bukan antara dua penilai manusia**.
-- Beberapa tutup manhole ikut diberi label Tambalan.
-- Jumlah foto tingkat Parah sedikit (52 foto) dan didominasi Lubang (42 dari 52; Retak Parah hanya 2 foto), sehingga recall Parah sangat bervariasi antar seed.
-- Model belum diuji pada jalan lain.
-- Sebagian atribut WebGIS masih simulasi. Lihat [Status data](#status-data-penting).
-- Prediksi pada foto yang ikut dipakai training (kolom `dipakai_training = true`) cenderung lebih akurat daripada kenyataan. Angka kinerja yang valid hanya yang berasal dari data test.
+- Rubrik tingkat kerusakan hanya visual. Kedalaman lubang tidak bisa diukur dari foto.
+- Foto tingkat Parah sedikit (52 dari 502), sehingga hasil kelas ini bervariasi antar seed.
+- Model belum diuji di ruas jalan lain.
+- Sebagian atribut WebGIS masih simulasi (lihat [Status data](#status-data)).
 
----
+## Konfigurasi dan dependensi
 
-## Konfigurasi, credential, dan database
+- **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan.
+- **Database:** tidak dipakai. Semua data berupa GeoJSON dan JSON.
+- **Konfigurasi:** path data di `js/app.js` (objek `DATA`), bobot SAW di `tools/generate-data.js`.
+- **Dependensi:** Python 3 dengan `requirements.txt`, Node.js 18+ tanpa paket npm, dan browser modern.
 
-- **Credential:** tidak ada API key atau password. Semua peta dasar dan library dipakai tanpa kunci, jadi `.env` dan `.env.example` tidak diperlukan.
-- **Database:** tidak dipakai. Semua data disimpan sebagai file GeoJSON dan CSV.
-- **Konfigurasi:**
-  - Path data WebGIS ada di `js/app.js`, objek `DATA`.
-  - Bobot SAW dan batas kelas ada di `tools/generate-data.js`.
-- **Dependensi:**
-  - Python 3: `requirements.txt` (hanya `openpyxl`, untuk `tools/xlsx-to-json.py`).
-  - Node.js 18 atau lebih baru, tanpa paket npm.
-  - Browser modern dengan koneksi internet.
+## Referensi
 
----
-
-## Sumber dan referensi
-
-- Winanjaya, R., Damanik, I. S., & Kamil, M. *Application of EfficientNet Transfer Learning with Incremental Fine-Tuning for Road Damage Detection.* Applied Information System and Management (AISM), UIN Syarif Hidayatullah Jakarta. DOI: [10.15408/aism.v9i1.50124](https://doi.org/10.15408/aism.v9i1.50124)
-- ASTM D6433: *Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys.*
+- Winanjaya, R., Damanik, I. S., & Kamil, M. *Application of EfficientNet Transfer Learning with Incremental Fine-Tuning for Road Damage Detection.* AISM, UIN Syarif Hidayatullah Jakarta. DOI: [10.15408/aism.v9i1.50124](https://doi.org/10.15408/aism.v9i1.50124)
+- ASTM D6433, *Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys.*
 - Tan, M., & Le, Q. V. (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.* ICML.
-- Peta dasar © OpenStreetMap contributors; citra © Esri. Library: Leaflet, GSAP, PyTorch, torchvision, scikit-learn.
+- Peta dasar © OpenStreetMap contributors, citra © Esri.
