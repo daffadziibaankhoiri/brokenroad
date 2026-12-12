@@ -13,6 +13,7 @@
     hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
     hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
     rute: 'data/rute_survei.geojson',          // hanya untuk mengurutkan titik di sepanjang jalan
+    kelompok: 'data/kelompok_fasilitas.csv',   // kelompok bangunan tiap fasilitas, menentukan model 3D
   };
   const PLACEHOLDER = 'assets/placeholder-road.svg';
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
@@ -29,7 +30,8 @@
   const arahLabel = (a) => `${esc(a)} (${a === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'})`;
 
   const state = { arah: '', tingkat: '', wilayah: '', q: '' };
-  let D, current = null;
+  let D, current = null, shownFasilitas = null, is3d = false;
+  const kelompokOf = {};                                // id_fasilitas → kelompok_bangunan
   const byId = { titik: {}, elemen: {}, fasilitas: {} };
   const coordOf = {};                                   // id_kerusakan → [lon, lat]
   const fasByTitik = {}, titikByFas = {}, titikByElemen = {};
@@ -37,11 +39,12 @@
   // ---------- load ----------
   async function load() {
     BRMap.init(showDetail, openLightbox);
+    BRMap3D.init({ container: $('#map3d'), onSelect: (kind, p) => showDetail(kind, byId[kind][kind === 'titik' ? p.id_kerusakan : p.id_fasilitas] || p), onExit: exit3d, onZoom: openLightbox, padding: padding3d });
     try {
       const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`${url} (${res.status})`);
-        return [k, await res.json()];
+        return [k, url.endsWith('.csv') ? parseCsv(await res.text()) : await res.json()];
       }));
       D = Object.fromEntries(entries);
     } catch (err) {
@@ -57,6 +60,7 @@
     D.titik.features.forEach((f) => { byId.titik[f.properties.id_kerusakan] = f.properties; coordOf[f.properties.id_kerusakan] = f.geometry.coordinates; });
     D.elemen.features.forEach((f) => { byId.elemen[f.properties.id_elemen] = f.properties; });
     D.fasilitas.features.forEach((f) => { byId.fasilitas[f.properties.id_fasilitas] = f.properties; });
+    D.kelompok.forEach((r) => { kelompokOf[r.id_fasilitas] = r.kelompok_bangunan; });
     const push = (obj, key, val) => (obj[key] ||= []).push(val);
     D.hubFasilitas.features.forEach(({ properties: h }) => {
       push(fasByTitik, h.id_kerusakan, h);
@@ -67,10 +71,31 @@
 
     $('#map-loading').hidden = true;
     BRMap.setData(D);
+    BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, kelompok: kelompokOf });
     renderHeroMap();
     bindUI();
     apply();
     window.BRAnim?.dataReady();
+  }
+
+  // CSV sederhana dengan nilai bertanda kutip (nama fasilitas bisa berisi koma)
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const [head, ...body] = rows;
+    return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
   }
 
   // ---------- peta mini di hero (SVG dari data yang sama) ----------
@@ -154,6 +179,7 @@
   function apply() {
     const titik = D.titik.features.filter((f) => matchTitik(f.properties));
     BRMap.setFiltered(titik);
+    BRMap3D.setTitik(titik);
     $('#kpi-titik').textContent = titik.length;
     $('#kpi-berat').textContent = titik.filter((f) => f.properties.tingkat_kerusakan === 'Berat').length;
     renderList(titik.map((f) => f.properties));
@@ -188,6 +214,7 @@
   // ---------- detail ----------
   function showDetail(kind, p) {
     current = kind === 'titik' ? p : null;
+    shownFasilitas = kind === 'fasilitas' ? p.id_fasilitas : null;
     $('#tab-detail').innerHTML = { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML }[kind](p);
     switchTab('detail');
     markSelected();
@@ -306,6 +333,7 @@
       ${rows([
         ['ID Fasilitas', `<span class="mono">${esc(p.id_fasilitas)}</span>`],
         ['Kategori', esc(p.kategori)],
+        ['Kelompok Bangunan', esc(kelompokOf[p.id_fasilitas])],
         ['Sisi Jalan', arahLabel(p.arah)],
         ['Wilayah', esc(p.kecamatan)],
         ['Alamat', esc(p.alamat)],
@@ -332,6 +360,11 @@
     } else {
       setLayer(kind, true);
       BRMap.focus(kind, id);
+    }
+    if (is3d) {
+      if (kind === 'fasilitas') BRMap3D.focus(id);
+      else if (kind === 'titik') BRMap3D.showTitik(id, { notify: false });   // popup yang sama seperti di peta 2D
+      else BRMap3D.flyTo([p.lon, p.lat]);
     }
     showDetail(kind, p);
   }
@@ -360,6 +393,52 @@
     BRMap.toggle(name, on);
     if (on && cb?.dataset.parent) setLayer(cb.dataset.parent, true);
     if (!on) $$(`[data-parent="${name}"]`).forEach((sub) => { sub.checked = false; BRMap.toggle(sub.dataset.layer, false); });
+    // Tampilan 3D hanya ditawarkan selama layer fasilitas publik menyala
+    if (name === 'fasilitas') { $('#btn-3d').hidden = !on; if (!on && is3d) exit3d(); }
+  }
+
+  // ---------- tampilan 3D fasilitas ----------
+  async function enter3d() {
+    const btn = $('#btn-3d'), box = $('#map3d'), loading = $('#map-loading');
+    is3d = true;
+    btn.setAttribute('aria-pressed', 'true');
+    $('.workspace').classList.add('is-3d');
+    box.hidden = false;
+    loading.textContent = 'Memuat peta 3D...';
+    loading.hidden = false;
+    try {
+      const p = await BRMap3D.open({ ...BRMap.view(), focusId: shownFasilitas });
+      if (!is3d) return;                              // sudah ditutup lagi sebelum selesai dimuat
+      showDetail('fasilitas', p);
+    } catch (err) {
+      exit3d();
+      const e = $('#map-error');
+      e.hidden = false;
+      e.innerHTML = `<div><h3>Peta 3D gagal dimuat</h3><p>${esc(err.message)}</p><p>Periksa koneksi internet, lalu coba lagi.</p>
+        <button type="button" class="reset-btn" id="map-error-close">Tutup</button></div>`;
+      $('#map-error-close').addEventListener('click', () => { e.hidden = true; });
+    } finally {
+      loading.hidden = true;
+    }
+  }
+
+  function exit3d() {
+    if (!is3d) return;
+    is3d = false;
+    $('#btn-3d').setAttribute('aria-pressed', 'false');
+    $('.workspace').classList.remove('is-3d');
+    $('#map3d').hidden = true;
+    try { const v = BRMap3D.view(); BRMap.setView(v.center, v.zoom + 1); } catch { /* peta 3D belum sempat dibuat */ }
+    $('#btn-3d').focus();
+  }
+
+  // Panel di atas peta menutupi sebagian kanvas; titik fokus 3D digeser ke area yang terlihat
+  function padding3d() {
+    const pad = { top: 60, bottom: 40, left: 40, right: 40 };
+    const side = $('.panel--side'), layers = $('.panel--layers');
+    if (getComputedStyle(side).position === 'absolute') pad.right = side.offsetWidth + 32;
+    if (getComputedStyle(layers).position === 'absolute') pad.left = layers.offsetWidth + 32;
+    return pad;
   }
 
   // ---------- events ----------
@@ -384,6 +463,7 @@
     });
 
     $$('[data-layer]').forEach((cb) => cb.addEventListener('change', () => setLayer(cb.dataset.layer, cb.checked)));
+    $('#btn-3d').addEventListener('click', () => (is3d ? exit3d() : enter3d()));
     $$('input[name="basemap"]').forEach((r) => r.addEventListener('change', () => BRMap.setBasemap(r.value)));
 
     $('#tab-list').addEventListener('click', (e) => {

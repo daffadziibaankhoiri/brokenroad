@@ -7,6 +7,8 @@
   <img src="https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/MapLibre_GL-4.7-396CB2?logo=maplibre&logoColor=white" alt="MapLibre GL">
+  <img src="https://img.shields.io/badge/three.js-r169-000000?logo=threedotjs&logoColor=white" alt="three.js">
   <img src="https://img.shields.io/badge/GSAP-3.12-88CE02?logo=greensock&logoColor=black" alt="GSAP">
   <img src="https://img.shields.io/badge/QGIS-3.x-589632?logo=qgis&logoColor=white" alt="QGIS">
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
@@ -42,6 +44,7 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 - Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
 - 110 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 106 fasilitas publik, masing-masing dengan zona 100 m.
 - Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 100 m.
+- Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, SPBU berkanopi, hotel bertingkat, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D (foto bisa diperbesar, panah sebelumnya/berikutnya per arah).
 - Perbandingan label manual dengan prediksi model *machine learning* di setiap titik.
 
 ## Menjalankan WebGIS
@@ -52,7 +55,7 @@ Halaman ini statis dan tidak perlu *build*. GeoJSON dimuat dengan `fetch()`, jad
 python -m http.server 8000
 ```
 
-Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, dan peta dasar.
+Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, MapLibre, three.js, dan peta dasar.
 
 ## Struktur repository
 
@@ -60,7 +63,7 @@ Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi
 brokenroad/
 ├── index.html, about.html   Halaman WebGIS
 ├── css/style.css
-├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), anim.js
+├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), map3d.js (peta 3D), anim.js
 ├── assets/foto/             502 foto survei (WebP) sebagai sample dataset
 ├── data/                    GeoJSON hasil ekspor QGIS, satu file per layer
 ├── ml/                      Script pengolahan data foto (machine learning) dan label_kerusakan.csv
@@ -81,9 +84,10 @@ Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom 
 | `Fasilitas_Publik.geojson` | Fasilitas umum di sepanjang koridor | 106 |
 | `Zona_Elemen_100m.geojson`, `Zona_Fasilitas_100m.geojson` | Buffer 100 m | 110, 106 |
 | `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 100 m | 275, 423 |
+| `kelompok_fasilitas.csv` | Kelompok bangunan tiap fasilitas (16 kelompok) untuk model 3D. Bukan dari QGIS; dicocokkan lewat `id_fasilitas` | 106 |
 | `rute_survei.geojson` | Rute survei, dipakai untuk mengurutkan tombol sebelumnya/berikutnya di popup (tidak digambar) | 1 |
 
-Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama.
+Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama. Fasilitas baru perlu ditambahkan juga ke `kelompok_fasilitas.csv`; tanpa baris di sana, model 3D-nya memakai bentuk kantor.
 
 ## Machine learning
 
@@ -108,14 +112,14 @@ Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara
 
 ## Konfigurasi dan dependensi
 
-- **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan.
+- **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan. Peta dasar 3D dari OpenFreeMap juga tanpa key.
 - **Database:** tidak dipakai. Semua data berupa file GeoJSON.
 - **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`). Hyperparameter ML berupa argumen `ml/train.py`.
-- **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal. Dependensi script ML ada di `ml/requirements.txt`, ditambah PyTorch.
+- **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, begitu juga MapLibre GL 4.7 dan three.js r169 yang baru diunduh saat tampilan 3D dibuka, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal. Dependensi script ML ada di `ml/requirements.txt`, ditambah PyTorch.
 
 ## Referensi
 
 - Winanjaya, R., Damanik, I. S., & Kamil, M. *Application of EfficientNet Transfer Learning with Incremental Fine-Tuning for Road Damage Detection.* AISM, UIN Syarif Hidayatullah Jakarta. DOI: [10.15408/aism.v9i1.50124](https://doi.org/10.15408/aism.v9i1.50124)
 - ASTM D6433, *Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys.*
 - Tan, M., & Le, Q. V. (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.* ICML.
-- Peta dasar © OpenStreetMap contributors, citra © Esri.
+- Peta dasar © OpenStreetMap contributors, citra © Esri, peta vektor 3D © OpenFreeMap dan OpenMapTiles.

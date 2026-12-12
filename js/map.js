@@ -142,10 +142,14 @@
   }
 
   // Pindah ke titik sebelum/berikutnya pada arah yang sama; arah Pergi dan Pulang tidak saling menyambung
-  function step(fromId, dir) {
+  // id titik sebelum (dir -1) atau sesudah (dir 1) pada arah yang sama; dipakai juga oleh peta 3D
+  function neighbor(fromId, dir) {
     const from = index.titik[fromId]?.feature.properties;
-    if (!from) return;
-    const id = (seq[from.arah] || [])[seqPos[fromId] + dir];
+    return (from && (seq[from.arah] || [])[seqPos[fromId] + dir]) || null;
+  }
+
+  function step(fromId, dir) {
+    const id = neighbor(fromId, dir);
     const layer = id && index.titik[id];
     if (!layer) return;
     highlight(layer);
@@ -251,6 +255,10 @@
 
   function reset() { if (corridorBounds) map.flyToBounds(corridorBounds, { duration: 0.8 }); }
 
+  // Pusat dan zoom peta, untuk berpindah ke/dari tampilan 3D. Koordinat [lon, lat] seperti GeoJSON.
+  function view() { const c = map.getCenter(); return { center: [c.lng, c.lat], zoom: map.getZoom() }; }
+  function setView([lon, lat], zoom) { map.setView([lat, lon], Math.round(zoom), { animate: false }); }
+
   // ---------- controls ----------
   function addLegend() {
     const c = L.control({ position: 'bottomleft' });
@@ -286,5 +294,6 @@
     c.addTo(map);
   }
 
-  window.BRMap = { init, setData, setFiltered, focus, toggle, setBasemap, reset, fotoUrl, COLOR };
+  window.BRMap = { init, setData, setFiltered, focus, toggle, setBasemap, reset, view, setView, fotoUrl, COLOR,
+    popupHTML: titikPopup, neighbor, PLACEHOLDER };
 })();

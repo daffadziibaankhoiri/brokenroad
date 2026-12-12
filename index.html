@@ -125,6 +125,10 @@
           <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaElemen" data-parent="elemen">Zona 100 m</label>
           <label class="layer-row"><input type="checkbox" data-layer="fasilitas"><i class="lg-ring"></i>Fasilitas Publik</label>
           <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaFasilitas" data-parent="fasilitas">Zona 100 m</label>
+          <button type="button" class="btn-3d" id="btn-3d" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v9m0 0l8-4.5M12 12l-8-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span class="btn-3d__on">Lihat bangunan 3D</span><span class="btn-3d__off">Kembali ke peta 2D</span>
+          </button>
           <label class="layer-row"><input type="checkbox" data-layer="hubungan"><i class="lg-dash"></i>Hubungan ≤ 100 m</label>
 
           <h3 class="panel__title" id="h-basemap">Peta Dasar</h3>
@@ -136,6 +140,7 @@
         <!-- Kolom tengah: peta -->
         <div class="map-wrap card">
           <div id="map" role="application" aria-label="Peta interaktif kerusakan jalan"></div>
+          <div id="map3d" role="application" aria-label="Peta 3D bangunan fasilitas publik" hidden></div>
           <div id="map-loading" class="map-loading" role="status">Memuat data peta...</div>
           <div id="map-error" class="map-error" hidden></div>
         </div>
@@ -196,6 +201,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/anim.js"></script>
   <script src="js/map.js"></script>
+  <script src="js/map3d.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

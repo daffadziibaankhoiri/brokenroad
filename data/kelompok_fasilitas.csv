@@ -1,0 +1,107 @@
+id_fasilitas,nama,kategori,kelompok_bangunan
+FP-001,Taman siring 0 km banjarmasin,Ruang Terbuka,Taman dan Lapangan
+FP-002,Halte Taman Siring km 0,Transportasi,Halte
+FP-003,Tri Darma Suci Nurani,Ibadah,Klenteng
+FP-004,"Taman Siring Sungai Martapura Maskot Bakantan, Banjarmasin",Ruang Terbuka,Taman dan Lapangan
+FP-005,Bank BRI UNIT Paal Satu,Layanan Publik,Bank
+FP-006,Balai Pengawasan Ketenagakerjaan Daerah Wilayah I Prov Kalsel,Layanan Publik,Kantor Pemerintah
+FP-007,Hapeworld,Perdagangan,Toko dan Ruko
+FP-008,favehotel Ahmad Yani Banjarmasin,Perdagangan,Hotel
+FP-009,Halte Dishub RSUD Ulin Banjarmasin,Transportasi,Halte
+FP-010,Jelita Hotel,Perdagangan,Hotel
+FP-011,Duta Mall Banjarmasin,Perdagangan,Mall
+FP-012,Outlet Amanda Brownies - Banjarmasin,Perdagangan,Toko dan Ruko
+FP-013,PT. Air Minum Bandarmasih (Perseroda),Layanan Publik,Utilitas
+FP-014,bank bjb Kantor Cabang Banjarmasin,Layanan Publik,Bank
+FP-015,BPJS Kesehatan Cabang Banjarmasin,Layanan Publik,Kantor Pemerintah
+FP-016,Alfamart - Ahmad Yani Km 4,Perdagangan,Minimarket
+FP-017,APOTEK KIMIA FARMA 120,Kesehatan,Kesehatan
+FP-018,Bank BRI CRM - KC BANJARMASIN A YANI,Layanan Publik,Bank
+FP-019,Wetland Square,Perdagangan,Mall
+FP-020,POLITEKNIK HASNUR,Pendidikan,Pendidikan
+FP-021,RS. BHAYANGKARA TK. III BANJARMASIN,Kesehatan,Kesehatan
+FP-022,Tri Mandiri Sejati Banjarmasin,Perdagangan,Toko dan Ruko
+FP-023,Masjid Besar At-Taqwa,Ibadah,Masjid
+FP-024,Polsekta Banjarmasin Timur,Layanan Publik,Polisi dan Militer
+FP-025,"Alfamart Jalan A. Yani KM 4,6",Perdagangan,Minimarket
+FP-026,Bank Syariah Indonesia KCP Banjarmasin A Yani,Layanan Publik,Bank
+FP-027,Galeri Smartfren Banjarmasin,Perdagangan,Toko dan Ruko
+FP-028,PT PLN (Persero) ULP Ahmad Yani,Layanan Publik,Utilitas
+FP-029,Indomaret Fresh A. Yani Km 4,Perdagangan,Minimarket
+FP-030,G' Sign Hotel Banjarmasin,Perdagangan,Hotel
+FP-031,HERO Supermarket Banjarmasin A.Yani Km 5.5,Perdagangan,Minimarket
+FP-032,MITRA SUZUKI - PT. Mitra Megah Profitamas,Perdagangan,Toko dan Ruko
+FP-033,SPBU Pertamina 6470201,Transportasi,SPBU
+FP-034,Masjid Nurul Huda,Ibadah,Masjid
+FP-035,Dinas Perpustakaan dan Kearsipan Provinsi Kalimantan Selatan,Layanan Publik,Kantor Pemerintah
+FP-036,Indomaret - A. Yani KM 6.7,Perdagangan,Minimarket
+FP-037,BCA KCP A. Yani II,Layanan Publik,Bank
+FP-038,Masjid Besar Al-Munawarah,Ibadah,Masjid
+FP-039,Alfamart A Yani KM 7.7,Perdagangan,Minimarket
+FP-040,BRI KCP PALAPAN,Layanan Publik,Bank
+FP-041,Bank Mandiri Kertak Hanyar,Layanan Publik,Bank
+FP-042,Musholla Sabilul Mursyiddin,Ibadah,Masjid
+FP-043,Indomaret KM 12,Perdagangan,Minimarket
+FP-044,Universitas N.U,Pendidikan,Pendidikan
+FP-045,SPBU Gambut,Transportasi,SPBU
+FP-046,SPBU Malintang Baru,Transportasi,SPBU
+FP-047,UNIVERSITAS CAHAYA BANGSA | YOUCB,Pendidikan,Pendidikan
+FP-048,Indomaret - A. Yani KM 17,Perdagangan,Minimarket
+FP-049,SPBU Landasan Ulin,Transportasi,SPBU
+FP-050,Masjid Hidayatullah,Ibadah,Masjid
+FP-051,Indomaret - A. Yani KM 22,Perdagangan,Minimarket
+FP-052,Pertamina SPBU 64.706.07 Landu,Transportasi,SPBU
+FP-053,Kantor Imigrasi Kelas I TPI Banjarbaru,Layanan Publik,Kantor Pemerintah
+FP-054,Balai Diklat Kementrian Agama,Pendidikan,Pendidikan
+FP-055,Kantor Layanan SIM Banjarmasin,Layanan Publik,Polisi dan Militer
+FP-056,Indomaret - A. Yani KM 21,Perdagangan,Minimarket
+FP-057,PLN Gambut,Layanan Publik,Utilitas
+FP-058,Bank BRI Unit Liang Anggang,Layanan Publik,Bank
+FP-059,Pertamina,Transportasi,SPBU
+FP-060,Polsek Gambut,Layanan Publik,Polisi dan Militer
+FP-061,SMP Negeri 1 Gambut,Pendidikan,Pendidikan
+FP-062,KUA Gambut Kab Banjar,Layanan Publik,Kantor Pemerintah
+FP-063,Indomaret A Yani KM 15,Perdagangan,Minimarket
+FP-064,PUSKESMAS Gambut,Kesehatan,Kesehatan
+FP-065,Kantorpos Gambut,Layanan Publik,Kantor Pemerintah
+FP-066,Pasar kindai limpuar Gambut,Perdagangan,Pasar
+FP-067,Indomaret A Yani KM 13.8,Perdagangan,Minimarket
+FP-068,"Alfamart - A. Yani KM 12,9",Perdagangan,Minimarket
+FP-069,The Galeria Mall Banjar,Perdagangan,Mall
+FP-070,Masjid Nurul Hadi,Ibadah,Masjid
+FP-071,"YAMAHA BANJARMASIN, pal10 Surya Prima Kencana",Perdagangan,Toko dan Ruko
+FP-072,Alfamart Km. 10,Perdagangan,Minimarket
+FP-073,Pom pertamina pal 10,Transportasi,SPBU
+FP-074,BANK BTN,Layanan Publik,Bank
+FP-075,Kantor OJK Provinsi Kalimantan Selatan,Layanan Publik,Kantor Pemerintah
+FP-076,Kantor Pos,Layanan Publik,Kantor Pemerintah
+FP-077,Alfamart Jalan A.Yani KM.8,Perdagangan,Minimarket
+FP-078,Indomaret - A. Yani KM 7.2,Perdagangan,Minimarket
+FP-079,Pertamina Gas Station,Transportasi,SPBU
+FP-080,Alfamart A. Yani KM 6 (1GP5),Perdagangan,Minimarket
+FP-081,Zuri Express Banjarmasin by ZHM,Perdagangan,Hotel
+FP-082,Bank Kalsel,Layanan Publik,Bank
+FP-083,GraPARI Telkomsel,Perdagangan,Toko dan Ruko
+FP-084,Royal Jelita Hotel,Perdagangan,Hotel
+FP-085,Hotel Banjarmasin International,Perdagangan,Hotel
+FP-086,Mie Gacoan Banjarmasin Ahmad Yani,Perdagangan,Toko dan Ruko
+FP-087,Bank Mandiri KCP Banjarmasin A.Yani,Layanan Publik,Bank
+FP-088,BCA KCP A. Yani,Layanan Publik,Bank
+FP-089,Galaxy Hotel Banjarmasin,Perdagangan,Hotel
+FP-090,Nobu National Bank,Layanan Publik,Bank
+FP-091,Pasar Daerah Sudimampir Banjarmasin,Perdagangan,Pasar
+FP-092,Masjid Noor,Ibadah,Masjid
+FP-093,Bank BRI CRM - KC BANJARMASIN SAMUDRA,Layanan Publik,Bank
+FP-094,Merpati Pos,Layanan Publik,Kantor Pemerintah
+FP-095,BNI CABANG BANJARMASIN,Layanan Publik,Bank
+FP-096,BANK INDONESIA,Layanan Publik,Bank
+FP-097,BCA KCU BANJARMASIN,Layanan Publik,Bank
+FP-098,DPRD Provinsi Kalimantan Selatan,Layanan Publik,Kantor Pemerintah
+FP-099,Bank Syariah Indonesia KC Banjarmasin Lambung Mangkurat,Layanan Publik,Bank
+FP-100,PT PLN (Persero) UP3 Banjarmasin,Layanan Publik,Utilitas
+FP-101,Bank Mandiri Banjarmasin Lambung Mangkurat,Layanan Publik,Bank
+FP-102,Kantor DPD Golkar Tk 1,Layanan Publik,Kantor Pemerintah
+FP-103,Lapangan Tenis Korem 101 Antasari,Ruang Terbuka,Taman dan Lapangan
+FP-104,Masjid Raya Sabilal Muhtadin - Banjarmasin,Ibadah,Masjid
+FP-105,SPBU Sabilal Muhtadin Pertamina,Transportasi,SPBU
+FP-106,Korem 101/Antasari,Layanan Publik,Polisi dan Militer
