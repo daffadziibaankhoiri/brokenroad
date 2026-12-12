@@ -160,18 +160,25 @@
     (el.querySelector(`[data-step="${dir}"]:not([disabled])`) || el.querySelector('[data-step]:not([disabled])'))?.focus();
   }
 
-  // Posisi tiap titik di sepanjang rute survei: jarak kumulatif ke titik rute terdekat.
-  // Nomor foto Pulang diberi per segmen, jadi tidak bisa dipakai sebagai urutan di sepanjang jalan.
+  // Posisi tiap titik di sepanjang rute survei (chainage): titik diproyeksikan ke ruas rute terdekat,
+  // lalu jarak kumulatif sampai titik proyeksi itu. Memakai titik sudut terdekat saja tidak cukup:
+  // sudut rute berjarak ±20 m, sehingga titik yang berdekatan mendapat Km yang sama dan urutannya acak.
+  // Nomor foto Pulang diberi per segmen, jadi juga tidak bisa dipakai sebagai urutan di sepanjang jalan.
   function hitungKm(rute, titik) {
-    const line = rute.features[0].geometry.coordinates;
     const kx = 111320 * Math.cos((3.4 * Math.PI) / 180), ky = 110540;
-    const dist = (a, b) => Math.hypot((a[0] - b[0]) * kx, (a[1] - b[1]) * ky);
+    const P = rute.features[0].geometry.coordinates.map(([lon, lat]) => [lon * kx, lat * ky]);
     const cum = [0];
-    for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + dist(line[i - 1], line[i]));
+    for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     titik.features.forEach((f) => {
-      let best = Infinity, at = 0;
-      line.forEach((c, i) => { const d = dist(c, f.geometry.coordinates); if (d < best) { best = d; at = i; } });
-      kmOf[f.properties.id_kerusakan] = cum[at];
+      const qx = f.geometry.coordinates[0] * kx, qy = f.geometry.coordinates[1] * ky;
+      let best = Infinity, km = 0;
+      for (let i = 1; i < P.length; i++) {
+        const [ax, ay] = P[i - 1], dx = P[i][0] - ax, dy = P[i][1] - ay, L2 = dx * dx + dy * dy || 1;
+        const t = Math.max(0, Math.min(1, ((qx - ax) * dx + (qy - ay) * dy) / L2));
+        const d = Math.hypot(ax + t * dx - qx, ay + t * dy - qy);
+        if (d < best) { best = d; km = cum[i - 1] + t * Math.sqrt(L2); }
+      }
+      kmOf[f.properties.id_kerusakan] = km;
     });
   }
 
@@ -185,8 +192,6 @@
   function setData(d) {
     hitungKm(d.rute, d.titik);
     layers.jalan.addData(d.jalan);
-    layers.zonaElemen.addData(d.zonaElemen);
-    layers.zonaFasilitas.addData(d.zonaFasilitas);
     const link = (fc, color) => L.geoJSON(fc, { pane: 'linkPane', interactive: false,
       style: { color, weight: 1.5, opacity: 0.8, dashArray: '2, 4' } }).addTo(layers.hubungan);
     link(d.hubElemen, COLOR.hubElemen);
@@ -213,15 +218,18 @@
     reset();
   }
 
+  // Data layer yang dimuat belakangan (zona 100 m), lihat loadLazy di app.js
+  function addLayerData(name, fc) { layers[name].addData(fc); }
+
   // Redraws titik from the filtered features
   function setFiltered(titikFeatures) {
     index.titik = {};
     selected = null;
-    // Urutan navigasi mengikuti arah perjalanan: Pergi dari Km 0 ke Km 24, Pulang dari Km 24 ke Km 0
+    // Kedua lajur diurutkan dari Km 0 ke Km 24, jadi panah › selalu bergerak ke kanan/bawah di peta (ke arah Banjarbaru).
+    // Lajur Pergi dan Pulang tetap punya urutan masing-masing dan tidak saling menyambung.
     seq = { Pergi: [], Pulang: [] }; seqPos = {};
     titikFeatures.map((f) => f.properties).sort((a, b) => kmOf[a.id_kerusakan] - kmOf[b.id_kerusakan])
       .forEach((p) => (seq[p.arah] ||= []).push(p.id_kerusakan));
-    seq.Pulang.reverse();
     Object.values(seq).forEach((ids) => ids.forEach((id, i) => { seqPos[id] = i; }));
     layers.titik.clearLayers().addData(titikFeatures);
   }
@@ -295,5 +303,5 @@
   }
 
   window.BRMap = { init, setData, setFiltered, focus, toggle, setBasemap, reset, view, setView, fotoUrl, COLOR,
-    popupHTML: titikPopup, neighbor, PLACEHOLDER };
+    popupHTML: titikPopup, neighbor, addLayerData, PLACEHOLDER };
 })();

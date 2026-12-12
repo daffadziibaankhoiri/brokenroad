@@ -81,7 +81,9 @@
   // Dipanggil app.js setiap daftar kerusakan dirender ulang (filter berubah)
   function list() {
     if (!motion) return;
-    gsap.from('#tab-list .seg-card', { x: 24, autoAlpha: 0, duration: 0.45, stagger: { each: 0.03, amount: 0.5 }, overwrite: true });
+    // Hanya kartu yang kemungkinan terlihat; menganimasikan ke-502 kartu membuat ganti filter tersendat
+    const cards = [...document.querySelectorAll('#tab-list .seg-card')].slice(0, 12);
+    gsap.from(cards, { x: 24, autoAlpha: 0, duration: 0.45, stagger: 0.03, overwrite: true });
   }
 
   // Panel detail meluncur masuk saat objek diklik

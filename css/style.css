@@ -319,7 +319,9 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* kartu daftar prioritas */
 .seg-card { width: 100%; text-align: left; font: inherit; color: inherit; display: grid; grid-template-columns: 30px 1fr auto; gap: 0 10px; align-items: start;
   padding: 10px 12px 12px 10px; margin-bottom: 8px; background: var(--fill); border: 1px solid var(--line);
-  border-left: 4px solid var(--c); border-radius: 12px; transition: background .15s; }
+  border-left: 4px solid var(--c); border-radius: 12px; transition: background .15s;
+  /* 502 kartu: yang di luar area gulir tidak dihitung tata letak dan tidak digambar. 'auto' mengingat tinggi aslinya */
+  content-visibility: auto; contain-intrinsic-size: auto 99px; }
 .seg-card:hover { background: var(--surface-hi); }
 .seg-card:active { background: #1E2A42; }
 .seg-card.selected { background: var(--cbg); }

@@ -120,7 +120,7 @@ Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara
 
 - **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan. Peta dasar 3D dari OpenFreeMap juga tanpa key.
 - **Database:** tidak dipakai. Semua data berupa file GeoJSON.
-- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`). Hyperparameter ML berupa argumen `ml/train.py`.
+- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`, dan `LAZY` untuk zona 100 m yang baru dimuat saat layernya dinyalakan). Hyperparameter ML berupa argumen `ml/train.py`.
 - **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, begitu juga MapLibre GL 4.7 dan three.js r169 yang baru diunduh saat tampilan 3D dibuka, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal. Dependensi script ML ada di `ml/requirements.txt`, ditambah PyTorch.
 
 ## Referensi

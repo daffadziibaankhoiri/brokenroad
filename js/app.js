@@ -8,13 +8,17 @@
     jalan: 'data/Jalan_AYani_OSM.geojson',
     elemen: 'data/Elemen_Jaringan.geojson',
     fasilitas: 'data/Fasilitas_Publik.geojson',
-    zonaElemen: 'data/Zona_Elemen_100m.geojson',
-    zonaFasilitas: 'data/Zona_Fasilitas_100m.geojson',
     hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
     hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
     rute: 'data/rute_survei.geojson',          // hanya untuk mengurutkan titik di sepanjang jalan
     kelompok: 'data/kelompok_fasilitas.csv',   // kelompok bangunan tiap fasilitas, menentukan model 3D
   };
+  // Zona 100 m mati secara default (±430 KB), jadi baru diunduh saat checkbox-nya pertama kali dicentang
+  const LAZY = {
+    zonaElemen: 'data/Zona_Elemen_100m.geojson',
+    zonaFasilitas: 'data/Zona_Fasilitas_100m.geojson',
+  };
+  const lazyLoad = {};
   const PLACEHOLDER = 'assets/placeholder-road.svg';
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
   const RANK = { Berat: 0, Sedang: 1, Ringan: 2 };
@@ -391,10 +395,24 @@
     const cb = $(`[data-layer="${name}"]`);
     if (cb) cb.checked = on;
     BRMap.toggle(name, on);
+    if (on && LAZY[name]) loadLazy(name, cb);
     if (on && cb?.dataset.parent) setLayer(cb.dataset.parent, true);
     if (!on) $$(`[data-parent="${name}"]`).forEach((sub) => { sub.checked = false; BRMap.toggle(sub.dataset.layer, false); });
     // Tampilan 3D hanya ditawarkan selama layer fasilitas publik menyala
     if (name === 'fasilitas') { $('#btn-3d').hidden = !on; if (!on && is3d) exit3d(); }
+  }
+
+  // Layer sudah ada di peta (kosong); datanya diisi begitu unduhan selesai. Kalau gagal, checkbox dikembalikan.
+  function loadLazy(name, cb) {
+    lazyLoad[name] ||= fetch(LAZY[name])
+      .then((res) => { if (!res.ok) throw new Error(`${LAZY[name]} (${res.status})`); return res.json(); })
+      .then((fc) => { BRMap.addLayerData(name, fc); cb?.removeAttribute('title'); })
+      .catch((err) => {
+        delete lazyLoad[name];                        // boleh dicoba lagi
+        console.error('Gagal memuat layer', err);
+        if (cb) { cb.checked = false; cb.title = 'Gagal dimuat, centang lagi untuk mencoba ulang'; }
+        BRMap.toggle(name, false);
+      });
   }
 
   // ---------- tampilan 3D fasilitas ----------
