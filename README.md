@@ -61,30 +61,12 @@ brokenroad/
 │   ├── generate-data.js    Membuat 5 GeoJSON di data/
 │   ├── centerline-osm.json Garis tengah Jl. A. Yani (OpenStreetMap)
 │   ├── geotag.json
-│   └── ml-kerusakan.geojson  Salinan hasil ml/peta/kerusakan.geojson
-├── ml/                     Machine learning
-│   ├── requirements.txt
-│   ├── setup_ml.bat        Membuat environment conda "jalan" (Windows)
-│   ├── cek_instalasi.py    Cek PyTorch + GPU
-│   ├── train.py            Training EfficientNet-B0 (3 tahap fine-tuning)
-│   ├── buat_peta.py        Prediksi semua foto → GeoJSON/CSV/peta HTML
-│   ├── susun_folder.py     Susun folder per jenis dari label_kerusakan.csv
-│   ├── susun_tingkat.py    Susun folder per tingkat dari label_kerusakan.csv
-│   ├── baca_revisi.py      Salin revisi label dari revisi_tingkat.xlsx ke CSV
-│   ├── hitung_kesepakatan.py  Cohen's kappa antar penilai
-│   ├── ringkas_hasil.py    Rata-rata ± std semua run
-│   ├── latih_ulang_tingkat.bat  Revisi label → susun → training ulang
-│   ├── label_kerusakan.csv Label jenis + tingkat + koordinat 502 foto
-│   ├── sample_dataset/     Contoh foto per kelas
-│   └── hasil/              Konfigurasi, laporan test, grafik tiap run
-└── docs/
-    ├── rubrik_tingkat.md
-    └── PANDUAN_QGIS.txt
+│   └── ml-kerusakan.geojson  Hasil prediksi model ML (input generate-data.js)
+└── requirements.txt        Dependensi Python untuk tools/
 ```
 
 **Tidak disimpan di repository:**
-- dataset lengkap (±750 MB): [link Google Drive — isi di sini]
-- file model `.pt`: lihat bagian *Releases* di GitHub
+- dataset lengkap (±750 MB, foto asli + `Data_Geotag_*.xlsx`): [link Google Drive — isi di sini]. Sebagai *sample dataset*, repository sudah memuat 502 foto versi kecil di `assets/foto/` dan data geotag hasil olahan di `tools/geotag.json`.
 
 ---
 
@@ -95,8 +77,8 @@ Tidak semua atribut di `data/` berasal dari pengukuran. Rinciannya:
 | Atribut | Sumber | Status |
 |---|---|---|
 | Koordinat, foto, arah, kecamatan, tanggal survei | Survei lapangan (GPS Map Camera) | **Asli** |
-| `jenis_kerusakan`, `tingkat_kerusakan` | Penilaian manual dari foto (lihat [rubrik](docs/rubrik_tingkat.md)) | **Asli** |
-| `prediksi_*`, `peluang_parah` | Model ML di folder `ml/` | **Asli** (keluaran model) |
+| `jenis_kerusakan`, `tingkat_kerusakan` | Penilaian manual dari foto (rubrik visual berbasis PCI) | **Asli** |
+| `prediksi_*`, `peluang_parah` | Model ML (EfficientNet-B0) | **Asli** (keluaran model) |
 | Nama dan Km elemen jaringan serta fasilitas publik | Diketik manual di `generate-data.js` | Perkiraan |
 | Posisi fasilitas publik | Digeser acak 60–150 m dari jalan | **Simulasi** |
 | `kemacetan` | Dipilih acak (*seeded*) | **Simulasi** |
@@ -131,16 +113,18 @@ Dibutuhkan koneksi internet, karena Leaflet, GSAP, dan peta dasar (OpenStreetMap
 
 ## Membuat ulang data GeoJSON
 
-Dibutuhkan Python 3 (dengan `openpyxl`) dan Node.js 18 atau lebih baru. Tidak ada dependensi npm.
+Langkah ini hanya perlu kalau data diubah. File di `data/` sudah siap pakai.
+
+Dibutuhkan Python 3 dan Node.js 18 atau lebih baru. Tidak ada dependensi npm.
 
 ```bash
+pip install -r requirements.txt
+
 # 1. Gabungkan data geotag survei (folder Dataset ada di luar repo)
+#    Bisa dilewati: tools/geotag.json sudah tersedia
 python tools/xlsx-to-json.py path/ke/Dataset
 
-# 2. Salin hasil ML terbaru
-cp ml/peta/kerusakan.geojson tools/ml-kerusakan.geojson
-
-# 3. Buat 5 GeoJSON di data/
+# 2. Buat 5 GeoJSON di data/
 node tools/generate-data.js
 ```
 
@@ -162,113 +146,13 @@ Skor = Σ (bobot × nilai). Kelas prioritas: **Tinggi** jika skor ≥ 2,3, **Sed
 
 ## Machine learning
 
-### Instalasi (Windows + GPU NVIDIA)
+Model dilatih terpisah dari WebGIS. Repository ini hanya memuat **hasil prediksinya** (`tools/ml-kerusakan.geojson`), yang lalu digabung ke `data/titik_kerusakan.geojson`. Kode training tidak perlu dijalankan untuk membuka WebGIS.
 
-Dibutuhkan Miniconda dan driver NVIDIA yang mendukung CUDA 12.8 atau lebih baru. Cek dengan perintah `nvidia-smi`.
-
-```bat
-cd ml
-setup_ml.bat
-```
-
-Script ini membuat environment conda `jalan` (Python 3.11), memasang PyTorch (versi CUDA bila ada GPU NVIDIA, selain itu versi CPU) beserta isi `requirements.txt`, lalu menjalankan `cek_instalasi.py`.
-
-Pemasangan manual:
-
-```bash
-conda create -n jalan python=3.11 -y
-conda activate jalan
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-pip install -r ml/requirements.txt
-```
-
-> Selalu jalankan `conda activate jalan` sebelum menjalankan script. Prompt harus diawali `(jalan)`.
-
-### Menyiapkan dataset
-
-1. Taruh folder `Dataset/` (dari Google Drive) sejajar dengan folder `ml/`.
-2. Susun folder per kelas berdasarkan `label_kerusakan.csv`:
-   ```bash
-   cd ml
-   python susun_folder.py      # → dataset_klasifikasi/{Lubang,Retak,Tambalan}
-   python susun_tingkat.py     # → dataset_tingkat/{Ringan,Sedang,Parah}
-   ```
-
-Kolom penting di `label_kerusakan.csv`:
-
-| Kolom | Isi |
-|---|---|
-| `label` / `label_cek` | Jenis awal / koreksi manual |
-| `tingkat` / `tingkat_cek` | Tingkat awal / koreksi manual |
-| `yakin`, `yakin_tingkat` | `rendah` = penilaian meragukan |
-| `Latitude`, `Longitude` | Koordinat foto |
-| `path_asli` | Lokasi foto di folder Dataset |
-
-Label final = kolom `*_cek` bila terisi, selain itu kolom aslinya.
-
-### Training
-
-```bash
-# Model jenis kerusakan
-python train.py --size 192x512 --seed 42
-
-# Model tingkat kerusakan
-python train.py --data dataset_tingkat --kelas Ringan Sedang Parah --size 192x512 --seed 42
-
-# Ringkasan semua run (rata-rata ± std)
-python ringkas_hasil.py
-```
-
-Opsi `train.py` yang sering dipakai:
-
-| Opsi | Default | Keterangan |
-|---|---|---|
-| `--data` | `dataset_klasifikasi` | Folder dataset (satu subfolder per kelas) |
-| `--kelas` | `Lubang Retak Tambalan` | Nama kelas = nama subfolder |
-| `--size` | `224x224` | Ukuran input TINGGIxLEBAR |
-| `--epochs` | `8 12 12` | Jumlah epoch tahap 1, 2, 3 |
-| `--lr` | `1e-3 1e-4 2e-5` | Learning rate tiap tahap |
-| `--seed` | `42` | Juga menentukan pembagian data |
-
-Hasil tiap run disimpan di `ml/hasil/<nama-run>/`: `config.json`, `laporan_test.txt`, `grafik.png`, `riwayat.csv`, `split.csv`, `prediksi_test.csv`, dan `model_terbaik.pt`.
-
-### Prediksi dan peta
-
-```bash
-python buat_peta.py
-```
-
-Script ini memilih model dengan val F1 tertinggi secara otomatis, lalu menghasilkan isi `ml/peta/`:
-- `kerusakan.geojson`: untuk QGIS dan `tools/generate-data.js`
-- `hasil_prediksi.csv`
-- `peta_kerusakan.html`: peta cepat untuk pengecekan
-- `ringkasan_segmen.csv`: jumlah kerusakan per segmen dari label manual
-- `ringkasan_segmen_prediksi.csv`: jumlah kerusakan per segmen dari prediksi model
-
-### Revisi label
-
-1. Isi kolom "Tingkat baru" di `revisi_tingkat.xlsx`, atau kolom `tingkat_cek` di `label_kerusakan.csv`.
-2. Jalankan `latih_ulang_tingkat.bat`. Script ini menyalin revisi, menyusun ulang folder, memindahkan hasil lama ke `hasil_lama/`, lalu melatih ulang 3 seed.
-
-### Metode
-
-- **Model:** EfficientNet-B0 dengan bobot pretrained ImageNet (torchvision).
+- **Model:** EfficientNet-B0, bobot pretrained ImageNet (PyTorch/torchvision).
 - **Input:** 192×512 px, mendekati rasio foto asli. Ukuran 224×224 dipakai sebagai pembanding.
-- **Augmentasi:** *random resized crop*, *horizontal flip*, rotasi ±8°, *color jitter*.
 - **Pembagian data:** 64% train, 16% val, 20% test, dengan `StratifiedGroupKFold`. Foto berurutan dikelompokkan per 8 foto supaya foto yang hampir sama tidak masuk ke train dan test sekaligus.
-- **Incremental fine-tuning:**
-
-  | Tahap | Bagian yang dilatih | Epoch | Learning rate |
-  |---|---|---|---|
-  | 1 | Classifier saja | 8 | 1e-3 |
-  | 2 | 3 blok terakhir + classifier | 12 | 1e-4 |
-  | 3 | Seluruh jaringan | 12 | 2e-5 |
-
-  Semua lapisan BatchNorm dibekukan supaya tetap stabil dengan batch kecil.
-- **Lain-lain:** AdamW, *cosine annealing*, bobot kelas, *label smoothing* 0,05.
-- **Pemilihan model:** epoch dengan **F1 macro** tertinggi di data validasi. Data test hanya dipakai sekali di akhir.
-- **Pengulangan:** tiap konfigurasi dilatih dengan 3 seed (42, 1, 2), masing-masing dengan pembagian data yang berbeda.
-- **Hardware:** NVIDIA RTX 4060 Laptop GPU 8 GB.
+- **Incremental fine-tuning:** 3 tahap, yaitu classifier saja (8 epoch, lr 1e-3), lalu 3 blok terakhir (12 epoch, lr 1e-4), lalu seluruh jaringan (12 epoch, lr 2e-5).
+- **Pemilihan model:** epoch dengan F1 macro tertinggi di data validasi. Tiap konfigurasi diulang dengan 3 seed (42, 1, 2).
 
 ---
 
@@ -343,9 +227,8 @@ Hampir semua perbedaan penilaian terjadi antara **Ringan dan Sedang**. Kesalahan
 - **Konfigurasi:**
   - Path data WebGIS ada di `js/app.js`, objek `DATA`.
   - Bobot SAW dan batas kelas ada di `tools/generate-data.js`.
-  - Hyperparameter training ada di argumen `ml/train.py`. Konfigurasi tiap run tersimpan di `ml/hasil/*/config.json`.
 - **Dependensi:**
-  - Python: `ml/requirements.txt`, ditambah PyTorch dan torchvision.
+  - Python 3: `requirements.txt` (hanya `openpyxl`, untuk `tools/xlsx-to-json.py`).
   - Node.js 18 atau lebih baru, tanpa paket npm.
   - Browser modern dengan koneksi internet.
 
