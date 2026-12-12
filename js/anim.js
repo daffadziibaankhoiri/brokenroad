@@ -56,11 +56,11 @@
 
   // Dipanggil app.js setelah GeoJSON dimuat
   // Angka KPI menghitung naik dari 0. Mulai setelah data siap dan kartunya mulai terlihat;
-  // kalau tidak, angka kecil (24, 18) selesai menghitung saat kartu masih transparan.
+  // kalau tidak, angka kecil (24, 52) selesai menghitung saat kartu masih transparan.
   function startKpi() {
     if (kpiStarted || !kpiReady || !metricsShown) return;
     kpiStarted = true;
-    document.querySelectorAll('#kpi-km, #kpi-titik, #kpi-tinggi').forEach((el, i) => {
+    document.querySelectorAll('#kpi-km, #kpi-titik, #kpi-berat').forEach((el, i) => {
       const end = parseInt(el.textContent, 10);
       if (!Number.isFinite(end)) return;
       const o = { v: 0 };
@@ -73,14 +73,12 @@
     if (!motion) return;
     kpiReady = true;
     startKpi();
-    // Ruas di peta mini "tergambar" satu per satu (urutan DOM: prioritas rendah dulu, tinggi terakhir)
-    const segs = document.querySelectorAll('#hero-map .seg');
-    segs.forEach((p) => { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); });
-    gsap.to(segs, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut', stagger: { amount: 1.4 }, delay: 0.6,
-      clearProps: 'strokeDasharray,strokeDashoffset' });
+    // Titik di peta mini muncul berurutan dari Km 0 ke Km 24 (barat ke timur), bukan urutan DOM
+    const dots = [...document.querySelectorAll('#hero-map .dot')].sort((a, b) => a.cx.baseVal.value - b.cx.baseVal.value);
+    gsap.from(dots, { attr: { r: 0 }, duration: 0.4, ease: 'back.out(2)', stagger: { amount: 1.4 }, delay: 0.6 });
   }
 
-  // Dipanggil app.js setiap daftar prioritas dirender ulang (filter berubah)
+  // Dipanggil app.js setiap daftar kerusakan dirender ulang (filter berubah)
   function list() {
     if (!motion) return;
     gsap.from('#tab-list .seg-card', { x: 24, autoAlpha: 0, duration: 0.45, stagger: { each: 0.03, amount: 0.5 }, overwrite: true });

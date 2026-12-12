@@ -30,7 +30,7 @@
       <div class="container">
         <p class="hero__kicker mono">Tentang Kami</p>
         <h1>Peta lubang, <mark>bukan</mark> peta keluhan.</h1>
-        <p class="lead">BrokenRoad adalah tugas akhir Geoinformatika yang memetakan kerusakan permukaan Jl. A. Yani dari Banjarmasin (Km 0) sampai Bundaran Landasan Ulin (Km 24), lalu mengurutkan ruas mana yang paling mendesak untuk diperbaiki.</p>
+        <p class="lead">BrokenRoad adalah tugas akhir Geoinformatika yang memetakan kerusakan permukaan Jl. A. Yani dari Banjarmasin (Km 0) sampai Bundaran Landasan Ulin (Km 24), lalu menghubungkannya dengan simpang, lampu lalu lintas, dan fasilitas umum di sekitarnya.</p>
         <div class="hero__actions">
           <a href="index.html#peta" class="btn-primary">Buka peta interaktif</a>
           <a href="#tim" class="btn-ghost">Kenalan dengan tim</a>
@@ -46,7 +46,7 @@
           <h2>Jalan yang sama, dilewati setiap hari.</h2>
           <div class="prose">
             <p>Jl. A. Yani adalah jalur utama yang menghubungkan Banjarmasin dan Banjarbaru. Setiap hari jalan ini dipakai pekerja, pelajar, angkutan barang, dan kendaraan menuju bandara. Di jalan seramai ini, kerusakan kecil cepat jadi masalah besar: kendaraan melambat, antrean memanjang, dan risiko kecelakaan naik.</p>
-            <p>Informasi soal jalan rusak biasanya tersebar di foto media sosial atau laporan yang sulit dibandingkan satu sama lain. BrokenRoad merapikannya ke dalam satu peta: di mana rusaknya, seberapa parah, dan ruas mana yang sebaiknya didahulukan.</p>
+            <p>Informasi soal jalan rusak biasanya tersebar di foto media sosial atau laporan yang sulit dibandingkan satu sama lain. BrokenRoad merapikannya ke dalam satu peta: di mana rusaknya, seberapa parah, dan fasilitas umum mana yang ikut terdampak.</p>
           </div>
         </div>
         <aside class="card can-do reveal">
@@ -54,8 +54,8 @@
           <ul class="check-list">
             <li>Melihat titik kerusakan beserta fotonya</li>
             <li>Menyaring per arah (pergi/pulang), tingkat kerusakan, atau wilayah</li>
-            <li>Melihat urutan ruas yang paling perlu diperbaiki</li>
-            <li>Mengecek jalan pengalihan bila sebuah ruas ditutup</li>
+            <li>Melihat simpang, lampu lalu lintas, U-turn, dan fasilitas umum dalam 100 m dari kerusakan</li>
+            <li>Membandingkan label manual dengan prediksi model machine learning</li>
           </ul>
         </aside>
       </div>
@@ -72,28 +72,28 @@
         <li class="card step reveal">
           <span class="step__num mono">01</span>
           <h3>Survei lapangan</h3>
-          <p>Koridor Km 0–24 (sampai Bundaran Landasan Ulin) ditelusuri dua arah, pergi dan pulang, lalu dibagi per ±500 m. Setiap kerusakan dicatat: jenis, tingkat keparahan, koordinat, dan fotonya. Km 24–36 belum disurvei karena keterbatasan waktu.</p>
+          <p>Koridor Km 0–24 (sampai Bundaran Landasan Ulin) ditelusuri dua arah, pergi dan pulang, lalu dibagi ke tiga segmen (Km 0–6, 6–17, 17–24). Setiap kerusakan dicatat: jenis, tingkat keparahan, koordinat, dan fotonya. Km 24–36 belum disurvei karena keterbatasan waktu.</p>
         </li>
         <li class="card step reveal">
           <span class="step__num mono">02</span>
           <h3>Olah di QGIS</h3>
-          <p>Data survei digabung dengan jaringan jalan dan fasilitas umum dari OpenStreetMap. QGIS dipakai untuk mencari simpang terdekat dan fasilitas umum di sekitar setiap ruas.</p>
+          <p>Titik survei digabung dengan Jl. A. Yani dan elemen jaringan dari OpenStreetMap serta data fasilitas umum. QGIS dipakai untuk mencari elemen dan fasilitas dalam radius 100 m dari setiap titik.</p>
         </li>
         <li class="card step reveal">
           <span class="step__num mono">03</span>
-          <h3>Tentukan prioritas</h3>
-          <p>Setiap ruas dinilai dari lima hal di bawah, lalu diberi label prioritas Tinggi, Sedang, atau Rendah. Hasilnya tampil di peta interaktif.</p>
+          <h3>Tampilkan di peta</h3>
+          <p>Hasil QGIS diekspor ke GeoJSON, satu file per layer, lalu dibaca langsung oleh peta interaktif. Setiap titik bisa diklik untuk melihat foto dan atributnya.</p>
         </li>
       </ol>
 
       <div class="card factors reveal">
-        <h3>Lima hal yang menentukan prioritas</h3>
+        <h3>Yang dicatat untuk setiap titik</h3>
         <ul class="factor-list">
-          <li><b>Seberapa parah rusaknya</b><span>Faktor paling berpengaruh</span></li>
-          <li><b>Seberapa macet lalu lintasnya</b><span>Lancar, padat, atau macet</span></li>
-          <li><b>Seberapa banyak titik kerusakan</b><span>Jumlah titik per ruas 500 m</span></li>
-          <li><b>Ada fasilitas umum di dekatnya</b><span>Sekolah, pasar, rumah sakit, kantor</span></li>
-          <li><b>Seberapa jauh jalan memutarnya</b><span>Kalau ruas harus ditutup</span></li>
+          <li><b>Tingkat kerusakan</b><span>Ringan, sedang, atau berat</span></li>
+          <li><b>Jenis kerusakan</b><span>Lubang, retak, atau tambalan</span></li>
+          <li><b>Elemen jaringan terdekat</b><span>Simpang, lampu, U-turn, bundaran</span></li>
+          <li><b>Fasilitas umum ≤ 100 m</b><span>Kantor, toko, sekolah, ibadah</span></li>
+          <li><b>Prediksi model ML</b><span>Jenis, tingkat, dan keyakinannya</span></li>
         </ul>
       </div>
     </section>
@@ -138,14 +138,15 @@
           <h3>Sumber data</h3>
           <ul>
             <li>Survei lapangan koridor Jl. A. Yani, pergi–pulang</li>
-            <li>Jaringan jalan &amp; fasilitas umum dari OpenStreetMap (plugin QuickOSM)</li>
-            <li>Analisis dan ekspor GeoJSON dari QGIS 3.x</li>
+            <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (plugin QuickOSM)</li>
+            <li>Fasilitas umum di sepanjang koridor, lokasinya dicek lewat Google Maps</li>
+            <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
           </ul>
         </div>
         <div class="card note note--warn reveal">
           <h3>Yang perlu diingat</h3>
           <ul>
-            <li>Data di versi ini masih <b>sampel ilustratif</b>, belum hasil survei final.</li>
+            <li>Tingkat kerusakan dinilai <b>secara visual dari foto</b>; kedalaman lubang tidak diukur.</li>
             <li>Kondisi jalan bisa berubah setelah survei dilakukan.</li>
             <li>BrokenRoad adalah alat bantu melihat gambaran, bukan laporan resmi pemerintah.</li>
           </ul>
@@ -182,12 +183,12 @@
         <h3>Sumber Data</h3>
         <ul>
           <li>Survei lapangan koridor Jl. A. Yani (pergi–pulang)</li>
-          <li>OpenStreetMap via plugin QuickOSM</li>
-          <li>GeoJSON hasil ekspor QGIS 3.x</li>
+          <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (QuickOSM)</li>
+          <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
         </ul>
       </div>
     </div>
-    <p class="container footer-note">Peta dasar © OpenStreetMap contributors, Tiles © Esri. Data pada versi ini adalah sampel ilustratif.</p>
+    <p class="container footer-note">Peta dasar © OpenStreetMap contributors, Tiles © Esri.</p>
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>

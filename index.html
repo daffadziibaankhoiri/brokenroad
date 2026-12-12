@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BrokenRoad · Pemetaan Kerusakan Jalan A. Yani</title>
-  <meta name="description" content="WebGIS pemetaan kerusakan dan prioritas perbaikan Jl. A. Yani Banjarmasin–Banjarbaru (metode SAW).">
+  <meta name="description" content="WebGIS pemetaan kerusakan Jl. A. Yani Banjarmasin–Banjarbaru beserta elemen jaringan dan fasilitas publik di sekitarnya.">
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,11 @@
         <div class="hero__text">
           <p class="hero__kicker mono">WebGIS Geoinformatika · Teknologi Informasi FT ULM 2026</p>
           <h1>Jalan A. Yani bolong? Kami <mark>petakan</mark> lubangnya.</h1>
-          <p class="lead">Lihat di mana saja Jl. A. Yani Km 0–24 (Banjarmasin–Bundaran Landasan Ulin) rusak, seberapa parah kerusakannya, dan ruas mana yang sebaiknya diperbaiki lebih dulu.</p>
+          <p class="lead">Lihat di mana saja Jl. A. Yani Km 0–24 (Banjarmasin–Bundaran Landasan Ulin) rusak, seberapa parah kerusakannya, dan fasilitas umum mana saja yang berada di dekatnya.</p>
           <dl class="metrics">
             <div><dt>Koridor pergi–pulang</dt><dd class="mono"><span id="kpi-km">24</span><small> km</small></dd></div>
             <div><dt>Titik kerusakan</dt><dd class="mono" id="kpi-titik">–</dd></div>
-            <div class="metrics__alert"><dt>Ruas prioritas tinggi</dt><dd class="mono" id="kpi-tinggi">–</dd></div>
+            <div class="metrics__alert"><dt>Kerusakan berat</dt><dd class="mono" id="kpi-berat">–</dd></div>
           </dl>
           <a href="#peta" class="btn-primary">Buka peta interaktif</a>
         </div>
@@ -45,16 +45,16 @@
         <div class="hero__stage">
           <figure class="route-card">
             <figcaption class="route-card__head mono"><span>Koridor Jl. A. Yani</span><span>Km 0 → 24</span></figcaption>
-            <svg id="hero-map" class="route-map" viewBox="0 0 488 423" role="img" aria-label="Peta mini koridor Jl. A. Yani dengan ruas rusak berwarna sesuai prioritas"></svg>
+            <svg id="hero-map" class="route-map" viewBox="0 0 488 423" role="img" aria-label="Peta mini koridor Jl. A. Yani dengan titik kerusakan berwarna sesuai tingkatnya"></svg>
             <div class="route-card__foot">
-              <span><i class="sw sw--berat"></i>Tinggi</span><span><i class="sw sw--sedang"></i>Sedang</span><span><i class="sw sw--ringan"></i>Rendah</span>
-              <span class="route-card__hint">klik ruas untuk detail</span>
+              <span><i class="sw sw--berat"></i>Berat</span><span><i class="sw sw--sedang"></i>Sedang</span><span><i class="sw sw--ringan"></i>Ringan</span>
+              <span class="route-card__hint">klik titik untuk detail</span>
             </div>
           </figure>
 
           <!-- Kartu kaca mengambang, diisi app.js dari GeoJSON -->
           <button type="button" class="chip chip--top" id="hero-top" hidden>
-            <span class="chip__label mono">Paling mendesak</span>
+            <span class="chip__label mono">Fasilitas paling terdampak</span>
             <span class="chip__title" id="hero-top-ruas"></span>
             <span class="chip__meta mono" id="hero-top-meta"></span>
             <span class="chip__score mono" id="hero-top-score"></span>
@@ -72,8 +72,8 @@
     <section id="peta" class="container section">
       <div class="section-head reveal">
         <p class="section-head__index mono">01 · Peta Interaktif</p>
-        <h2>Kondisi jalan, ruas demi ruas.</h2>
-        <p class="section-head__sub">Saring berdasarkan arah, tingkat kerusakan, atau wilayah. Klik titik atau ruas di peta untuk melihat foto dan detailnya.</p>
+        <h2>Kondisi jalan, titik demi titik.</h2>
+        <p class="section-head__sub">Saring berdasarkan arah, tingkat kerusakan, atau wilayah. Klik titik kerusakan, elemen jaringan, atau fasilitas di peta untuk melihat detailnya.</p>
       </div>
       <div class="card filter-bar" role="search">
         <div class="filter-group" data-filter="arah" role="group" aria-labelledby="fl-arah">
@@ -111,7 +111,7 @@
             <option>Gambut</option>
             <option>Liang Anggang</option>
           </select>
-          <input id="f-search" class="input input--search" type="search" placeholder="Cari ruas (Km 12) atau ID (SEG-PG-024)" aria-label="Cari ruas jalan atau ID segmen">
+          <input id="f-search" class="input input--search" type="search" placeholder="Cari ID (PG-012), jenis, atau alamat" aria-label="Cari ID kerusakan, jenis, atau alamat">
         </div>
       </div>
 
@@ -120,11 +120,12 @@
         <aside class="card panel panel--layers">
           <h3 class="panel__title" id="h-layers">Legenda</h3>
           <label class="layer-row"><input type="checkbox" data-layer="titik" checked><i class="lg-dot"></i>Titik Kerusakan</label>
-          <label class="layer-row"><input type="checkbox" data-layer="segmen" checked><i class="lg-line"></i>Prioritas Segmen (500 m)</label>
+          <label class="layer-row"><input type="checkbox" data-layer="jalan" checked><i class="lg-line"></i>Jl. A. Yani (OSM)</label>
           <label class="layer-row"><input type="checkbox" data-layer="elemen"><i class="lg-sq"></i>Elemen Jaringan</label>
-          <label class="layer-row layer-row--sub"><input type="checkbox" id="buffer-elemen">Buffer 100 m</label>
-          <label class="layer-row"><input type="checkbox" data-layer="fasilitas"><i class="lg-ring"></i>Fasilitas Publik &amp; Buffer 200 m</label>
-          <label class="layer-row"><input type="checkbox" data-layer="jalur"><i class="lg-dash"></i>Jalur Alternatif</label>
+          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaElemen" data-parent="elemen">Zona 100 m</label>
+          <label class="layer-row"><input type="checkbox" data-layer="fasilitas"><i class="lg-ring"></i>Fasilitas Publik</label>
+          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaFasilitas" data-parent="fasilitas">Zona 100 m</label>
+          <label class="layer-row"><input type="checkbox" data-layer="hubungan"><i class="lg-dash"></i>Hubungan ≤ 100 m</label>
 
           <h3 class="panel__title" id="h-basemap">Peta Dasar</h3>
           <label class="layer-row"><input type="radio" name="basemap" value="light">Light Gray (Esri Canvas)</label>
@@ -142,12 +143,12 @@
         <!-- Kolom kanan: daftar & detail -->
         <aside class="card panel panel--side">
           <div class="tabs" role="tablist" aria-label="Panel informasi peta">
-            <button class="tab active" role="tab" id="tab-btn-list" aria-controls="tab-list" data-tab="list" aria-selected="true" tabindex="0">Daftar Prioritas <span id="list-count" class="mono count"></span></button>
+            <button class="tab active" role="tab" id="tab-btn-list" aria-controls="tab-list" data-tab="list" aria-selected="true" tabindex="0">Daftar Kerusakan <span id="list-count" class="mono count"></span></button>
             <button class="tab" role="tab" id="tab-btn-detail" aria-controls="tab-detail" data-tab="detail" aria-selected="false" tabindex="-1">Detail Objek</button>
           </div>
-          <div class="tab-body" id="tab-list" role="tabpanel" aria-labelledby="tab-btn-list"><p class="empty" role="status">Memuat daftar prioritas...</p></div>
+          <div class="tab-body" id="tab-list" role="tabpanel" aria-labelledby="tab-btn-list"><p class="empty" role="status">Memuat daftar kerusakan...</p></div>
           <div class="tab-body" id="tab-detail" role="tabpanel" aria-labelledby="tab-btn-detail" hidden>
-            <p class="empty">Klik titik atau segmen di peta, atau pilih kartu di Daftar Prioritas.</p>
+            <p class="empty">Klik titik, elemen, atau fasilitas di peta, atau pilih kartu di Daftar Kerusakan.</p>
           </div>
         </aside>
       </div>
@@ -173,13 +174,13 @@
         <h3>Sumber Data</h3>
         <ul>
           <li>Survei lapangan koridor Jl. A. Yani (pergi–pulang)</li>
-          <li>OpenStreetMap via plugin QuickOSM</li>
-          <li>GeoJSON hasil ekspor QGIS 3.x (GeoPackage EPSG:32750 → WGS 84 EPSG:4326 untuk Leaflet)</li>
+          <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (QuickOSM)</li>
+          <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
         </ul>
       </div>
     </div>
     <p class="container footer-quote">“Cukup jalan yang rusak, hati ku jangan”</p>
-    <p class="container footer-note">Peta dasar © OpenStreetMap contributors, Tiles © Esri. Data pada versi ini adalah sampel ilustratif.</p>
+    <p class="container footer-note">Peta dasar © OpenStreetMap contributors, Tiles © Esri.</p>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="Foto dokumentasi diperbesar">

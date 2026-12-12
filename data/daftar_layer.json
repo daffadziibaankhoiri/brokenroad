@@ -1,0 +1,181 @@
+[
+  {
+    "file": "Elemen_Jaringan.geojson",
+    "layer": "Elemen_Jaringan",
+    "geometri": "Point",
+    "jumlah_fitur": 110,
+    "kolom": [
+      "fid",
+      "id_elemen",
+      "jenis",
+      "jenis_label",
+      "kelas",
+      "nama",
+      "sumber",
+      "lat",
+      "lon",
+      "n_kerusakan_100m",
+      "n_pergi",
+      "n_pulang"
+    ]
+  },
+  {
+    "file": "Fasilitas_Publik.geojson",
+    "layer": "Fasilitas_Publik",
+    "geometri": "Point",
+    "jumlah_fitur": 106,
+    "kolom": [
+      "fid",
+      "id_fasilitas",
+      "nama",
+      "kategori",
+      "arah",
+      "kecamatan",
+      "alamat",
+      "link_maps",
+      "catatan",
+      "lat",
+      "lon",
+      "status_100m",
+      "jml_rusak_100m",
+      "jml_ringan",
+      "jml_sedang",
+      "jml_berat_100m",
+      "jarak_terdekat_m",
+      "id_rusak_terdekat",
+      "jarak_berat_terdekat_m",
+      "jml_rusak_sama_arah",
+      "status_100m_sama_arah"
+    ]
+  },
+  {
+    "file": "Hubungan_Kerusakan_Elemen.geojson",
+    "layer": "Hubungan_Kerusakan_Elemen",
+    "geometri": "Line",
+    "jumlah_fitur": 275,
+    "kolom": [
+      "fid",
+      "id_kerusakan",
+      "id_elemen",
+      "jenis_label",
+      "jarak_m"
+    ]
+  },
+  {
+    "file": "Hubungan_Kerusakan_Fasilitas.geojson",
+    "layer": "Hubungan_Kerusakan_Fasilitas",
+    "geometri": "Line",
+    "jumlah_fitur": 423,
+    "kolom": [
+      "fid",
+      "id_fasilitas",
+      "id_kerusakan",
+      "jarak_m",
+      "tingkat",
+      "arah_fasilitas",
+      "arah_kerusakan",
+      "lintas_jalur"
+    ]
+  },
+  {
+    "file": "Jalan_AYani_OSM.geojson",
+    "layer": "Jalan_AYani_OSM",
+    "geometri": "Line",
+    "jumlah_fitur": 58,
+    "kolom": [
+      "fid",
+      "osm_id",
+      "nama",
+      "highway",
+      "oneway",
+      "panjang_m"
+    ]
+  },
+  {
+    "file": "Titik_Kerusakan.geojson",
+    "layer": "Titik_Kerusakan",
+    "geometri": "Point",
+    "jumlah_fitur": 502,
+    "kolom": [
+      "fid",
+      "id_kerusakan",
+      "no_survei",
+      "arah",
+      "id_segmen",
+      "jenis_kerusakan",
+      "tingkat",
+      "panjang_m",
+      "lebar_m",
+      "kedalaman_cm",
+      "foto",
+      "foto_path",
+      "waktu_survei",
+      "lat",
+      "lon",
+      "kecamatan",
+      "alamat",
+      "catatan",
+      "id_elemen_terdekat",
+      "jenis_elemen_terdekat",
+      "jarak_elemen_m",
+      "dekat_elemen_100m",
+      "n_elemen_100m",
+      "elemen_100m",
+      "tingkat_kerusakan",
+      "jenis_manual",
+      "tingkat_manual",
+      "jenis_pred",
+      "jenis_conf",
+      "tingkat_pred",
+      "tingkat_conf",
+      "p_parah",
+      "dipakai_training",
+      "segmen_km",
+      "skor_tingkat",
+      "ml_sesuai_jenis",
+      "ml_sesuai_tingkat"
+    ]
+  },
+  {
+    "file": "Zona_Elemen_100m.geojson",
+    "layer": "Zona_Elemen_100m",
+    "geometri": "Polygon",
+    "jumlah_fitur": 110,
+    "kolom": [
+      "fid",
+      "id_elemen",
+      "jenis_label",
+      "n_kerusakan_100m"
+    ]
+  },
+  {
+    "file": "Zona_Fasilitas_100m.geojson",
+    "layer": "Zona_Fasilitas_100m",
+    "geometri": "Polygon",
+    "jumlah_fitur": 106,
+    "kolom": [
+      "fid",
+      "id_fasilitas",
+      "nama",
+      "kategori",
+      "jml_rusak_100m",
+      "jml_ringan",
+      "jml_sedang",
+      "jml_berat"
+    ]
+  },
+  {
+    "file": "rute_survei.geojson",
+    "layer": "rute_survei",
+    "geometri": "Line",
+    "jumlah_fitur": 1,
+    "kolom": [
+      "fid",
+      "id",
+      "nama_ruas",
+      "titik_awal",
+      "titik_akhir",
+      "keterangan"
+    ]
+  }
+]

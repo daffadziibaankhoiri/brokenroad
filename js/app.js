@@ -1,31 +1,37 @@
 /* BrokenRoad: app.js
- * UI logic: data loading, filters, KPIs, priority list, detail panel, and syncing with the map.
+ * UI logic: data loading, filters, KPIs, damage list, detail panel, and syncing with the map.
+ * All data comes from the QGIS export in data/ (one file per layer).
  */
 (function () {
   const FILES = {
-    titik: 'data/titik_kerusakan.geojson',
-    segmen: 'data/prioritas_segmen.geojson',
-    elemen: 'data/elemen_jaringan.geojson',
-    fasilitas: 'data/fasilitas_publik.geojson',
-    jalur: 'data/jalur_alternatif.geojson',
+    titik: 'data/Titik_Kerusakan.geojson',
+    jalan: 'data/Jalan_AYani_OSM.geojson',
+    elemen: 'data/Elemen_Jaringan.geojson',
+    fasilitas: 'data/Fasilitas_Publik.geojson',
+    zonaElemen: 'data/Zona_Elemen_100m.geojson',
+    zonaFasilitas: 'data/Zona_Fasilitas_100m.geojson',
+    hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
+    hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
   };
   const PLACEHOLDER = 'assets/placeholder-road.svg';
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
-  const KELAS_CLS = { Tinggi: 'berat', Sedang: 'sedang', Rendah: 'ringan' };
-  // Faktor penentu prioritas (k1..k5 di GeoJSON), diurutkan dari yang paling berpengaruh
-  const CRIT = [['k1', 'Tingkat kerusakan'], ['k3', 'Kemacetan'], ['k2', 'Jumlah titik kerusakan'],
-    ['k4', 'Fasilitas umum di sekitar'], ['k5', 'Sulitnya jalan pengalihan']];
-  const LEVEL = ['', 'Rendah', 'Sedang', 'Tinggi'];
+  const RANK = { Berat: 0, Sedang: 1, Ringan: 2 };
+  // Model ML menamai kelas tertinggi "Parah"; di WebGIS disebut "Berat"
+  const tingkatLabel = (t) => (t === 'Parah' ? 'Berat' : t);
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
   // GeoJSON can come from outside (a QGIS export), so escape it before writing into innerHTML
   const esc = (v) => String(v ?? '–').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const num = (x, d = 2) => Number(x).toFixed(d).replace('.', ',');
   const pct = (x) => `${Math.round(Number(x) * 100)}%`;
+  const m = (x) => `${Number(x).toLocaleString('id-ID', { maximumFractionDigits: 1 })} m`;
+  const arahLabel = (a) => `${esc(a)} (${a === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'})`;
 
   const state = { arah: '', tingkat: '', wilayah: '', q: '' };
-  let D, segById = {}, altBySeg = {}, titikBySeg = {}, current = null;
+  let D, current = null;
+  const byId = { titik: {}, elemen: {}, fasilitas: {} };
+  const coordOf = {};                                   // id_kerusakan → [lon, lat]
+  const fasByTitik = {}, titikByFas = {}, titikByElemen = {};
 
   // ---------- load ----------
   async function load() {
@@ -39,7 +45,7 @@
       D = Object.fromEntries(entries);
     } catch (err) {
       $('#map-loading').hidden = true;
-      $('#tab-list').innerHTML = '<p class="empty" role="alert">Daftar prioritas tidak bisa ditampilkan karena data gagal dimuat.</p>';
+      $('#tab-list').innerHTML = '<p class="empty" role="alert">Daftar kerusakan tidak bisa ditampilkan karena data gagal dimuat.</p>';
       const box = $('#map-error');
       box.hidden = false;
       box.innerHTML = `<div><h3>Data GeoJSON gagal dimuat</h3><p>${esc(err.message)}</p>
@@ -47,9 +53,17 @@
         <code>python -m http.server 8000</code> lalu buka <code>http://localhost:8000</code>, atau pakai ekstensi Live Server di VS Code.</p></div>`;
       return;
     }
-    D.segmen.features.forEach((f) => { segById[f.properties.id_segmen] = f.properties; });
-    D.jalur.features.forEach((f) => { altBySeg[f.properties.id_segmen] = f.properties; });
-    D.titik.features.forEach((f) => { (titikBySeg[f.properties.id_segmen] ||= []).push(f.properties); });
+    D.titik.features.forEach((f) => { byId.titik[f.properties.id_kerusakan] = f.properties; coordOf[f.properties.id_kerusakan] = f.geometry.coordinates; });
+    D.elemen.features.forEach((f) => { byId.elemen[f.properties.id_elemen] = f.properties; });
+    D.fasilitas.features.forEach((f) => { byId.fasilitas[f.properties.id_fasilitas] = f.properties; });
+    const push = (obj, key, val) => (obj[key] ||= []).push(val);
+    D.hubFasilitas.features.forEach(({ properties: h }) => {
+      push(fasByTitik, h.id_kerusakan, h);
+      push(titikByFas, h.id_fasilitas, h);
+    });
+    D.hubElemen.features.forEach(({ properties: h }) => push(titikByElemen, h.id_elemen, h));
+    [fasByTitik, titikByFas, titikByElemen].forEach((o) => Object.values(o).forEach((a) => a.sort((x, y) => x.jarak_m - y.jarak_m)));
+
     $('#map-loading').hidden = true;
     BRMap.setData(D);
     renderHeroMap();
@@ -61,25 +75,31 @@
   // ---------- peta mini di hero (SVG dari data yang sama) ----------
   function renderHeroMap() {
     const svg = $('#hero-map');
-    const road = D.elemen.features.slice().sort((a, b) => a.properties.km - b.properties.km).map((f) => f.geometry.coordinates);
-    const all = road.concat(...D.segmen.features.map((f) => f.geometry.coordinates));
+    const lines = D.jalan.features.flatMap((f) => (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates]));
+    const all = lines.flat();
     const lons = all.map((c) => c[0]), lats = all.map((c) => c[1]);
     const x0 = Math.min(...lons), x1 = Math.max(...lons), y0 = Math.min(...lats), y1 = Math.max(...lats);
     // shortcut: equirectangular projection without a cos(lat) correction; at ~3°S the distortion is <0.2%
     const W = 420, k = W / (x1 - x0), P = 34, H = (y1 - y0) * k;
     const xy = ([lon, lat]) => [((lon - x0) * k + P).toFixed(1), ((y1 - lat) * k + P).toFixed(1)];
     const pts = (cs) => cs.map((c) => xy(c).join(',')).join(' ');
-    const [sx, sy] = xy(road[0]), [ex, ey] = xy(road[road.length - 1]);
-    const corner = D.elemen.features.find((f) => /Liang Anggang/.test(f.properties.nama));
+    // Km 0 = ujung paling utara (Banjarmasin), Km 24 = ujung paling timur (Bundaran Landasan Ulin)
+    const [sx, sy] = xy(all.reduce((a, b) => (b[1] > a[1] ? b : a)));
+    const [ex, ey] = xy(all.reduce((a, b) => (b[0] > a[0] ? b : a)));
+    const corner = D.elemen.features.find((f) => /Liang Anggang/.test(f.properties.nama || ''));
     const [cx, cy] = corner ? xy(corner.geometry.coordinates) : [0, 0];
     const kmLen = (5000 / 111320) * k; // panjang 5 km dalam satuan SVG
-    const segs = D.segmen.features.slice().sort((a, b) => a.properties.skor_saw - b.properties.skor_saw) // prioritas tinggi digambar paling atas
-      .map((f) => `<polyline class="seg" data-seg="${esc(f.properties.id_segmen)}" points="${pts(f.geometry.coordinates)}" stroke="${BRMap.COLOR[f.properties.kelas_prioritas]}" stroke-width="7" stroke-linecap="round" fill="none"><title>${esc(f.properties.ruas)} · Prioritas ${esc(f.properties.kelas_prioritas)}</title></polyline>`).join('');
+    const road = lines.map((l) => `<polyline points="${pts(l)}"/>`).join('');
+    const dots = D.titik.features.slice().sort((a, b) => RANK[b.properties.tingkat_kerusakan] - RANK[a.properties.tingkat_kerusakan]) // Berat digambar paling atas
+      .map((f) => {
+        const p = f.properties, [x, y] = xy(f.geometry.coordinates);
+        return `<circle class="dot" data-titik="${esc(p.id_kerusakan)}" cx="${x}" cy="${y}" r="${p.tingkat_kerusakan === 'Berat' ? 4 : 2.6}" fill="${BRMap.COLOR[p.tingkat_kerusakan]}"><title>${esc(p.id_kerusakan)} · ${esc(p.jenis_kerusakan)} ${esc(p.tingkat_kerusakan)}</title></circle>`;
+      }).join('');
     svg.setAttribute('viewBox', `0 0 ${W + 2 * P} ${(H + 2 * P).toFixed(0)}`);
     svg.innerHTML = `
-      <polyline points="${pts(road)}" stroke="#334155" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <polyline points="${pts(road)}" stroke="#F1F5F9" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="5 6" fill="none"/>
-      ${segs}
+      <g stroke="#334155" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">${road}</g>
+      <g stroke="#F1F5F9" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="5 6" fill="none">${road}</g>
+      ${dots}
       <g font-family="JetBrains Mono, monospace" font-size="11" fill="#F1F5F9">
         <circle cx="${sx}" cy="${sy}" r="6" fill="#0B1120" stroke="#F1F5F9" stroke-width="2"/>
         <text x="${+sx + 12}" y="${+sy + 4}">Banjarmasin · Km 0</text>
@@ -95,26 +115,26 @@
         <text x="${(kmLen + 6).toFixed(1)}" y="4">5 km</text>
       </g>`;
 
-    // Penanda berdenyut di tengah ruas dengan skor tertinggi + kartu "Paling mendesak"
-    const top = D.segmen.features.reduce((a, b) => (b.properties.skor_saw > a.properties.skor_saw ? b : a));
-    const tc = top.geometry.coordinates, [mx, my] = xy(tc[Math.floor(tc.length / 2)]);
+    // Kartu "Paling terdampak": fasilitas publik dengan titik rusak terbanyak dalam radius 100 m
+    const top = D.fasilitas.features.reduce((a, b) => (b.properties.jml_rusak_100m > a.properties.jml_rusak_100m ? b : a)).properties;
+    const tc = D.fasilitas.features.find((f) => f.properties.id_fasilitas === top.id_fasilitas).geometry.coordinates;
+    const [mx, my] = xy(tc);
     svg.insertAdjacentHTML('beforeend', `<g class="pulse" transform="translate(${mx} ${my})" pointer-events="none">
-      <circle r="9" fill="none" stroke="${BRMap.COLOR.Tinggi}" stroke-width="2"/><circle r="4" fill="${BRMap.COLOR.Tinggi}"/></g>`);
-    const tp = top.properties;
-    $('#hero-top').dataset.seg = tp.id_segmen;
-    $('#hero-top-ruas').textContent = tp.ruas;
-    $('#hero-top-meta').textContent = `${tp.id_segmen} · ${tp.kecamatan}`;
-    $('#hero-top-score').textContent = num(tp.skor_saw);
+      <circle r="9" fill="none" stroke="${BRMap.COLOR.fasilitas}" stroke-width="2"/><circle r="4" fill="${BRMap.COLOR.fasilitas}"/></g>`);
+    $('#hero-top').dataset.fasilitas = top.id_fasilitas;
+    $('#hero-top-ruas').textContent = top.nama;
+    $('#hero-top-meta').textContent = `${top.kategori} · titik rusak ≤ 100 m`;
+    $('#hero-top-score').textContent = top.jml_rusak_100m;
     $('#hero-top').hidden = false;
 
     // Kartu sebaran: proporsi titik Berat / Sedang / Ringan
     const cnt = { Berat: 0, Sedang: 0, Ringan: 0 };
     D.titik.features.forEach((f) => { if (f.properties.tingkat_kerusakan in cnt) cnt[f.properties.tingkat_kerusakan]++; });
     const total = D.titik.features.length || 1;
-    $('#hero-mix-bar').innerHTML = Object.entries(cnt).map(([k, n]) =>
-      `<i class="sw--${TINGKAT_CLS[k]}" style="flex:${n}" title="${k}: ${n}"></i>`).join('');
-    $('#hero-mix-legend').innerHTML = Object.entries(cnt).map(([k, n]) =>
-      `<span><i class="sw sw--${TINGKAT_CLS[k]}"></i>${k} ${Math.round((n / total) * 100)}%</span>`).join('');
+    $('#hero-mix-bar').innerHTML = Object.entries(cnt).map(([key, n]) =>
+      `<i class="sw--${TINGKAT_CLS[key]}" style="flex:${n}" title="${key}: ${n}"></i>`).join('');
+    $('#hero-mix-legend').innerHTML = Object.entries(cnt).map(([key, n]) =>
+      `<span><i class="sw sw--${TINGKAT_CLS[key]}"></i>${key} ${Math.round((n / total) * 100)}%</span>`).join('');
     $('#hero-mix').hidden = false;
   }
 
@@ -124,7 +144,7 @@
     if (state.tingkat && p.tingkat_kerusakan !== state.tingkat) return false;
     if (state.wilayah && p.kecamatan !== state.wilayah) return false;
     if (state.q) {
-      const hay = `${p.ruas} ${p.id_segmen} ${p.id_kerusakan}`.toLowerCase();
+      const hay = `${p.id_kerusakan} ${p.jenis_kerusakan} ${p.segmen_km} ${p.alamat}`.toLowerCase();
       if (!hay.includes(state.q)) return false;
     }
     return true;
@@ -132,45 +152,42 @@
 
   function apply() {
     const titik = D.titik.features.filter((f) => matchTitik(f.properties));
-    const ids = new Set(titik.map((f) => f.properties.id_segmen));
-    const segmen = D.segmen.features.filter((f) => ids.has(f.properties.id_segmen));
-    BRMap.setFiltered(titik, segmen);
-
+    BRMap.setFiltered(titik);
     $('#kpi-titik').textContent = titik.length;
-    $('#kpi-tinggi').textContent = segmen.filter((f) => f.properties.kelas_prioritas === 'Tinggi').length;
-    renderList(segmen.map((f) => f.properties));
+    $('#kpi-berat').textContent = titik.filter((f) => f.properties.tingkat_kerusakan === 'Berat').length;
+    renderList(titik.map((f) => f.properties));
   }
 
   // ---------- list ----------
-  function renderList(segs) {
-    segs.sort((a, b) => b.skor_saw - a.skor_saw);
-    $('#list-count').textContent = segs.length;
-    $('#tab-list').innerHTML = segs.length ? segs.map((s, i) => {
-      const n = (titikBySeg[s.id_segmen] || []).filter(matchTitik).length;
-      const cls = KELAS_CLS[s.kelas_prioritas];
-      return `<button class="seg-card" data-seg="${esc(s.id_segmen)}" style="--c:var(--${cls});--cbg:var(--${cls}-bg)">
+  function renderList(items) {
+    // Berat dulu; dalam tingkat yang sama, yang paling banyak fasilitas umum di dekatnya lebih atas
+    const nFas = (p) => (fasByTitik[p.id_kerusakan] || []).length;
+    items.sort((a, b) => RANK[a.tingkat_kerusakan] - RANK[b.tingkat_kerusakan] || nFas(b) - nFas(a) || a.no_survei - b.no_survei);
+    $('#list-count').textContent = items.length;
+    $('#tab-list').innerHTML = items.length ? items.map((p, i) => {
+      const cls = TINGKAT_CLS[p.tingkat_kerusakan], n = nFas(p);
+      return `<button class="seg-card" data-titik="${esc(p.id_kerusakan)}" style="--c:var(--${cls});--cbg:var(--${cls}-bg)">
         <span class="seg-card__rank">${String(i + 1).padStart(2, '0')}</span>
         <span class="seg-card__body">
-          <span class="seg-card__id">${esc(s.id_segmen)} · ${s.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'}</span>
-          <span class="seg-card__ruas">${esc(s.ruas)}</span>
-          <span class="seg-card__meta">${esc(s.kecamatan)} · ${n} titik · ${esc(s.tingkat_kerusakan)} · ${esc(s.kemacetan)}</span>
-          <span class="seg-card__bar"><i style="width:${((s.skor_saw - 1) / 2) * 100}%"></i></span>
+          <span class="seg-card__id">${esc(p.id_kerusakan)} · ${p.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'}</span>
+          <span class="seg-card__ruas">${esc(p.jenis_kerusakan)} · ${esc(p.segmen_km)}</span>
+          <span class="seg-card__meta">${esc(p.kecamatan)}${n ? ` · ${n} fasilitas ≤ 100 m` : ''}</span>
         </span>
-        <span class="seg-card__score">${num(s.skor_saw)}<small>${esc(s.kelas_prioritas)}</small></span>
+        <span class="seg-card__score seg-card__score--word">${esc(p.tingkat_kerusakan)}</span>
       </button>`;
-    }).join('') : '<p class="empty">Tidak ada segmen yang cocok dengan filter.</p>';
+    }).join('') : '<p class="empty">Tidak ada titik kerusakan yang cocok dengan filter.</p>';
     markSelected();
     window.BRAnim?.list();
   }
 
   function markSelected() {
-    $$('.seg-card').forEach((c) => c.classList.toggle('selected', !!current && c.dataset.seg === current.id_segmen));
+    $$('.seg-card').forEach((c) => c.classList.toggle('selected', !!current && c.dataset.titik === current.id_kerusakan));
   }
 
   // ---------- detail ----------
   function showDetail(kind, p) {
-    current = p;
-    $('#tab-detail').innerHTML = kind === 'titik' ? titikHTML(p) : segmenHTML(p);
+    current = kind === 'titik' ? p : null;
+    $('#tab-detail').innerHTML = { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML }[kind](p);
     switchTab('detail');
     markSelected();
     window.BRAnim?.detail();
@@ -217,87 +234,104 @@
     $('#tab-detail').addEventListener('keydown', trigger);
   }
 
-  const badges = (tingkat, kelas) => `<div class="detail-head">
-    <span class="badge badge--${TINGKAT_CLS[tingkat]}">Rusak ${esc(tingkat)}</span>
-    <span class="badge badge--${KELAS_CLS[kelas]}">Prioritas ${esc(kelas)}</span></div>`;
+  const rows = (pairs) => `<table class="attr"><tbody>${pairs.filter(Boolean).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+  const goto = (kind, id, label) => `<button class="btn-link" data-goto="${kind}" data-id="${esc(id)}">${label}</button>`;
+  const coordRow = (id) => { const [lon, lat] = coordOf[id]; return `<span class="mono">${lat.toFixed(6)}, ${lon.toFixed(6)}</span>`; };
 
-  const scoreBox = (seg) => `<div class="score-box">
-    <div><div class="score-box__lbl">Skor Prioritas</div><div class="score-box__val" style="color:${BRMap.COLOR[seg.kelas_prioritas]}">${num(seg.skor_saw)} <small class="score-box__lbl">/ 3</small></div></div>
-    <span class="badge badge--${KELAS_CLS[seg.kelas_prioritas]}">${esc(seg.kelas_prioritas)}</span></div>`;
-
-  function altBlock(idSeg) {
-    const a = altBySeg[idSeg];
-    return a
-      ? `<button class="btn btn--alt" data-alt="${esc(idSeg)}">Tampilkan Jalur Alternatif</button><div id="alt-info"></div>`
-      : '<button class="btn" disabled>Tidak ada jalur alternatif</button>';
+  // Daftar titik kerusakan yang terhubung (≤ 100 m) ke sebuah elemen/fasilitas
+  function titikList(links) {
+    if (!links?.length) return '<p class="empty">Tidak ada titik kerusakan dalam 100 m.</p>';
+    return `<ul class="mini-list">${links.map((h) => {
+      const t = byId.titik[h.id_kerusakan];
+      return `<li><i class="sw sw--${TINGKAT_CLS[t.tingkat_kerusakan]}"></i>
+        ${goto('titik', t.id_kerusakan, `<span class="mono">${esc(t.id_kerusakan)}</span>`)} ${esc(t.jenis_kerusakan)} · ${esc(t.tingkat_kerusakan)} · <span class="mono">${m(h.jarak_m)}</span></li>`;
+    }).join('')}</ul>`;
   }
-
-  const rows = (pairs) => `<table class="attr"><tbody>${pairs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
 
   function titikHTML(p) {
-    const seg = segById[p.id_segmen];
-    const [lon, lat] = D.titik.features.find((f) => f.properties.id_kerusakan === p.id_kerusakan).geometry.coordinates;
+    const fas = fasByTitik[p.id_kerusakan] || [];
+    const ml = p.jenis_pred
+      ? `${esc(p.jenis_pred)} <span class="mono">${pct(p.jenis_conf)}</span> · ${esc(tingkatLabel(p.tingkat_pred))} <span class="mono">${pct(p.tingkat_conf)}</span>`
+      : 'Belum ada';
     return `
-      <img class="photo" src="${esc(p.foto || PLACEHOLDER)}" width="960" height="360" alt="Foto dokumentasi survei ${esc(p.id_kerusakan)}">
-      <p class="photo-cap">${p.foto ? `Dokumentasi survei · ${esc(p.tanggal_survei)}` : 'Foto dokumentasi belum tersedia'}</p>
-      ${badges(p.tingkat_kerusakan, p.kelas_prioritas)}
-      <h3 class="detail-title">${esc(p.jenis_kerusakan)} · ${esc(p.ruas)}</h3>
+      <img class="photo" src="${esc(BRMap.fotoUrl(p))}" width="960" height="360" alt="Foto dokumentasi survei ${esc(p.id_kerusakan)}">
+      <p class="photo-cap">${p.foto ? `Dokumentasi survei · ${esc(p.waktu_survei)}` : 'Foto dokumentasi belum tersedia'}</p>
+      <div class="detail-head"><span class="badge badge--${TINGKAT_CLS[p.tingkat_kerusakan]}">Rusak ${esc(p.tingkat_kerusakan)}</span></div>
+      <h3 class="detail-title">${esc(p.jenis_kerusakan)} · ${esc(p.segmen_km)}</h3>
       ${rows([
         ['ID Kerusakan', `<span class="mono">${esc(p.id_kerusakan)}</span>`],
-        ['ID Segmen', `<button class="btn-link mono" data-goto-seg="${esc(p.id_segmen)}">${esc(p.id_segmen)}</button>`],
-        ['Arah Lintasan', `${esc(p.arah)} (${p.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'})`],
+        ['Arah Lintasan', arahLabel(p.arah)],
         ['Wilayah', esc(p.kecamatan)],
+        ['Alamat', esc(p.alamat)],
         ['Jenis Kerusakan', `${esc(p.jenis_kerusakan)} <span class="mono">(label manual)</span>`],
-        ['Prediksi Model', p.prediksi_jenis
-          ? `${esc(p.prediksi_jenis)} <span class="mono">${pct(p.prediksi_jenis_conf)}</span> · ${esc(p.prediksi_tingkat)} <span class="mono">${pct(p.prediksi_tingkat_conf)}</span>${p.waspada_parah ? ' · <b>waspada parah</b>' : ''}`
-          : 'Belum ada'],
-        ['Tingkat Kemacetan', esc(p.kemacetan)],
-        ['Elemen Jaringan ≤ 100 m', esc(p.elemen_terdekat || 'Tidak ada')],
-        ['Fasilitas Publik ≤ 200 m', esc(p.fasilitas_200m || 'Tidak ada')],
-        ['Koordinat (lat, lon)', `<span class="mono">${lat.toFixed(6)}, ${lon.toFixed(6)}</span>`],
-        ['Tanggal Survei', `<span class="mono">${esc(p.tanggal_survei)}</span>`],
-      ])}
-      ${scoreBox(seg)}
-      ${altBlock(p.id_segmen)}`;
+        ['Prediksi Model', ml],
+        ['Kesesuaian Model', `Jenis ${esc(p.ml_sesuai_jenis)} · Tingkat ${esc(p.ml_sesuai_tingkat)}`],
+        ['Peluang Parah (model)', `<span class="mono">${pct(p.p_parah)}</span>`],
+        ['Elemen Terdekat', p.id_elemen_terdekat
+          ? `${goto('elemen', p.id_elemen_terdekat, esc(p.jenis_elemen_terdekat))} <span class="mono">${m(p.jarak_elemen_m)}</span>`
+          : 'Tidak ada'],
+        ['Elemen ≤ 100 m', esc(p.elemen_100m || 'Tidak ada')],
+        ['Fasilitas ≤ 100 m', fas.length
+          ? fas.map((h) => `${goto('fasilitas', h.id_fasilitas, esc(byId.fasilitas[h.id_fasilitas]?.nama || h.id_fasilitas))} <span class="mono">${m(h.jarak_m)}</span>`).join('<br>')
+          : 'Tidak ada'],
+        ['Koordinat (lat, lon)', coordRow(p.id_kerusakan)],
+        ['Waktu Survei', `<span class="mono">${esc(p.waktu_survei)}</span>`],
+        p.catatan && ['Catatan', esc(p.catatan)],
+      ])}`;
   }
 
-  function segmenHTML(s) {
-    const pts = (titikBySeg[s.id_segmen] || []);
-    const bars = CRIT.map(([k, label]) =>
-      `<span>${label}</span><span class="bar"><i style="width:${(s[k] / 3) * 100}%"></i></span><span>${LEVEL[s[k]]}</span>`).join('');
-    // Ruas tidak punya foto sendiri: tampilkan foto titik terparah di ruas ini (Berat > Sedang > Ringan)
-    const rank = { Berat: 0, Sedang: 1, Ringan: 2 };
-    const rep = pts.filter((t) => t.foto).sort((a, b) => rank[a.tingkat_kerusakan] - rank[b.tingkat_kerusakan])[0];
+  function elemenHTML(p) {
     return `
-      <img class="photo" src="${esc(rep ? rep.foto : PLACEHOLDER)}" width="960" height="360" alt="${rep ? `Foto titik ${esc(rep.id_kerusakan)}, kerusakan ${esc(rep.tingkat_kerusakan)} di ruas ${esc(s.ruas)}` : `Foto ruas ${esc(s.ruas)} belum tersedia`}">
-      <p class="photo-cap">${rep ? `Titik terparah di ruas ini · ${esc(rep.id_kerusakan)} · ${esc(rep.tingkat_kerusakan)}` : 'Foto dokumentasi belum tersedia'}</p>
-      ${badges(s.tingkat_kerusakan, s.kelas_prioritas)}
-      <h3 class="detail-title">${esc(s.ruas)}</h3>
-      ${scoreBox(s)}
-      <p class="panel__title">Kenapa prioritas ini?</p>
-      <div class="crit-bars">${bars}</div>
+      <div class="detail-head"><span class="badge badge--alt">${esc(p.jenis_label)}</span></div>
+      <h3 class="detail-title">${esc(p.nama || p.jenis_label)}</h3>
       ${rows([
-        ['ID Segmen', `<span class="mono">${esc(s.id_segmen)}</span>`],
-        ['Arah Lintasan', `${esc(s.arah)} (${s.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'})`],
-        ['Wilayah', esc(s.kecamatan)],
-        ['Kilometer', `<span class="mono">${num(s.km_awal, 1)} – ${num(s.km_akhir, 1)} km</span>`],
-        ['Tingkat Kemacetan', esc(s.kemacetan)],
-        ['Jumlah Titik Kerusakan', `<span class="mono">${esc(s.jumlah_titik)} titik / 500 m</span>`],
-        ['Fasilitas ≤ 200 m', `<span class="mono">${esc(s.jumlah_fasilitas_200m)}</span>`],
-        ['Tambahan Jarak Alt.', s.tambahan_jarak_m == null ? 'Tidak ada alternatif' : `<span class="mono">+${esc(s.tambahan_jarak_m)} m</span>`],
+        ['ID Elemen', `<span class="mono">${esc(p.id_elemen)}</span>`],
+        ['Jenis', esc(p.jenis_label)],
+        p.kelas && ['Kelas Jalan', esc(p.kelas)],
+        ['Kerusakan ≤ 100 m', `<span class="mono">${esc(p.n_kerusakan_100m)}</span> titik (pergi ${esc(p.n_pergi)}, pulang ${esc(p.n_pulang)})`],
+        ['Sumber', `<span class="mono">${esc(p.sumber)}</span>`],
+        ['Koordinat (lat, lon)', `<span class="mono">${esc(p.lat)}, ${esc(p.lon)}</span>`],
       ])}
-      <p class="panel__title" style="margin-top:14px">Titik Kerusakan (${pts.length})</p>
-      <ul class="mini-list">${pts.map((t) => `<li><i class="sw sw--${TINGKAT_CLS[t.tingkat_kerusakan]}"></i>
-        <button class="btn-link mono" data-goto-titik="${esc(t.id_kerusakan)}">${esc(t.id_kerusakan)}</button> ${esc(t.jenis_kerusakan)} · ${esc(t.tingkat_kerusakan)}</li>`).join('')}</ul>
-      <div style="margin-top:12px">${altBlock(s.id_segmen)}</div>`;
+      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 100 m (${(titikByElemen[p.id_elemen] || []).length})</p>
+      ${titikList(titikByElemen[p.id_elemen])}`;
+  }
+
+  function fasilitasHTML(p) {
+    const dekat = p.jml_rusak_100m > 0;
+    const maps = /^https:\/\//.test(p.link_maps || '') ? `<a href="${esc(p.link_maps)}" target="_blank" rel="noopener">Buka di Google Maps</a>` : null;
+    return `
+      <div class="detail-head"><span class="badge badge--${p.jml_berat_100m ? 'berat' : dekat ? 'sedang' : 'ringan'}">${esc(p.status_100m)}</span></div>
+      <h3 class="detail-title">${esc(p.nama)}</h3>
+      ${rows([
+        ['ID Fasilitas', `<span class="mono">${esc(p.id_fasilitas)}</span>`],
+        ['Kategori', esc(p.kategori)],
+        ['Sisi Jalan', arahLabel(p.arah)],
+        ['Wilayah', esc(p.kecamatan)],
+        ['Alamat', esc(p.alamat)],
+        ['Kerusakan ≤ 100 m', `<span class="mono">${esc(p.jml_rusak_100m)}</span> titik (berat ${esc(p.jml_berat_100m)}, sedang ${esc(p.jml_sedang)}, ringan ${esc(p.jml_ringan)})`],
+        ['Di Sisi yang Sama', `<span class="mono">${esc(p.jml_rusak_sama_arah)}</span> titik`],
+        ['Kerusakan Terdekat', p.id_rusak_terdekat
+          ? `${goto('titik', p.id_rusak_terdekat, `<span class="mono">${esc(p.id_rusak_terdekat)}</span>`)} <span class="mono">${m(p.jarak_terdekat_m)}</span>`
+          : 'Tidak ada'],
+        p.jarak_berat_terdekat_m != null && ['Kerusakan Berat Terdekat', `<span class="mono">${m(p.jarak_berat_terdekat_m)}</span>`],
+        maps && ['Lokasi', maps],
+        p.catatan && ['Catatan', esc(p.catatan)],
+      ])}
+      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 100 m (${(titikByFas[p.id_fasilitas] || []).length})</p>
+      ${titikList(titikByFas[p.id_fasilitas])}`;
   }
 
   // Selecting from the list or a link: focus on the map, then open the detail.
-  // If the object is hidden by a filter, reset the filters first so it can be shown.
+  // A titik hidden by a filter resets the filters first; elemen/fasilitas turn their layer on.
   function select(kind, id) {
-    const group = kind === 'titik' ? 'titik' : 'segmen';
-    if (!BRMap.focus(group, id)) { resetFilters(); BRMap.focus(group, id); }
-    const p = kind === 'titik' ? D.titik.features.find((f) => f.properties.id_kerusakan === id).properties : segById[id];
+    const p = byId[kind][id];
+    if (!p) return;
+    if (kind === 'titik') {
+      if (!BRMap.focus('titik', id)) { resetFilters(); BRMap.focus('titik', id); }
+    } else {
+      setLayer(kind, true);
+      BRMap.focus(kind, id);
+    }
     showDetail(kind, p);
   }
 
@@ -318,6 +352,15 @@
     apply();
   }
 
+  // Checkbox layer: sub-layer (data-parent) ikut menyalakan induknya; induk dimatikan, sub-layernya ikut mati
+  function setLayer(name, on) {
+    const cb = $(`[data-layer="${name}"]`);
+    if (cb) cb.checked = on;
+    BRMap.toggle(name, on);
+    if (on && cb?.dataset.parent) setLayer(cb.dataset.parent, true);
+    if (!on) $$(`[data-parent="${name}"]`).forEach((sub) => { sub.checked = false; BRMap.toggle(sub.dataset.layer, false); });
+  }
+
   // ---------- events ----------
   function bindUI() {
     // Pill (desktop) dan dropdown (ponsel) mengendalikan filter yang sama; keduanya selalu disamakan
@@ -336,44 +379,27 @@
     let t;
     $('#f-search').addEventListener('input', (e) => {
       clearTimeout(t);
-      t = setTimeout(() => { state.q = e.target.value.trim().toLowerCase().replace(/(\d)\.(\d)/g, '$1,$2'); apply(); }, 200);
+      t = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); apply(); }, 200);
     });
 
-    $$('[data-layer]').forEach((cb) => cb.addEventListener('change', () => {
-      BRMap.toggle(cb.dataset.layer, cb.checked);
-      if (cb.dataset.layer === 'elemen') BRMap.setElemenBuffer(cb.checked && $('#buffer-elemen').checked);
-    }));
-    $('#buffer-elemen').addEventListener('change', (e) => {
-      if (e.target.checked && !$('[data-layer="elemen"]').checked) {
-        $('[data-layer="elemen"]').checked = true;
-        BRMap.toggle('elemen', true);
-      }
-      BRMap.setElemenBuffer(e.target.checked);
-    });
+    $$('[data-layer]').forEach((cb) => cb.addEventListener('change', () => setLayer(cb.dataset.layer, cb.checked)));
     $$('input[name="basemap"]').forEach((r) => r.addEventListener('change', () => BRMap.setBasemap(r.value)));
 
     $('#tab-list').addEventListener('click', (e) => {
       const c = e.target.closest('.seg-card');
-      if (c) select('segmen', c.dataset.seg);
+      if (c) select('titik', c.dataset.titik);
     });
-    // Klik ruas di peta mini hero: gulir ke peta utama lalu buka detail ruas tsb
+    // Klik titik di peta mini atau kartu fasilitas di hero: gulir ke peta utama lalu buka detailnya
     $('.hero__stage').addEventListener('click', (e) => {
-      const seg = e.target.closest('[data-seg]');
-      if (!seg) return;
+      const el = e.target.closest('[data-titik], [data-fasilitas]');
+      if (!el) return;
       $('#peta').scrollIntoView();
-      select('segmen', seg.dataset.seg);
+      if (el.dataset.titik) select('titik', el.dataset.titik);
+      else select('fasilitas', el.dataset.fasilitas);
     });
     $('#tab-detail').addEventListener('click', (e) => {
-      const el = e.target.closest('[data-goto-seg], [data-goto-titik], [data-alt]');
-      if (!el) return;
-      if (el.dataset.gotoSeg) select('segmen', el.dataset.gotoSeg);
-      else if (el.dataset.gotoTitik) select('titik', el.dataset.gotoTitik);
-      else {
-        const a = BRMap.showAlt(el.dataset.alt);
-        $('[data-layer="jalur"]').checked = true;
-        $('#alt-info').innerHTML = `<div class="alt-info"><b>${esc(a.id_jalur)}</b> · ${esc(a.nama)}<br>
-          Panjang rute <span class="mono">${esc(a.panjang_m)} m</span> · Tambahan jarak <span class="mono">+${esc(a.tambahan_jarak_m)} m</span></div>`;
-      }
+      const el = e.target.closest('[data-goto]');
+      if (el) select(el.dataset.goto, el.dataset.id);
     });
   }
 

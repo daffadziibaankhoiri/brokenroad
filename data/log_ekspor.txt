@@ -1,0 +1,10 @@
+OK  Elemen_Jaringan                    110 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Elemen_Jaringan.geojson
+OK  Fasilitas_Publik                   106 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Fasilitas_Publik.geojson
+OK  Hubungan_Kerusakan_Elemen          275 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Hubungan_Kerusakan_Elemen.geojson
+OK  Hubungan_Kerusakan_Fasilitas       423 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Hubungan_Kerusakan_Fasilitas.geojson
+OK  Jalan_AYani_OSM                     58 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Jalan_AYani_OSM.geojson
+OK  Titik_Kerusakan                    502 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Titik_Kerusakan.geojson
+OK  Zona_Elemen_100m                   110 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Zona_Elemen_100m.geojson
+OK  Zona_Fasilitas_100m                106 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\Zona_Fasilitas_100m.geojson
+OK  rute_survei                          1 fitur -> D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis\rute_survei.geojson
+SELESAI: 9 layer diekspor ke D:/Geoinformatika/UTS Presentasi_Ilmi & Daffa\geojson_webgis

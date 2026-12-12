@@ -10,7 +10,6 @@
   <img src="https://img.shields.io/badge/GSAP-3.12-88CE02?logo=greensock&logoColor=black" alt="GSAP">
   <img src="https://img.shields.io/badge/QGIS-3.x-589632?logo=qgis&logoColor=white" alt="QGIS">
   <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Node.js-18%2B-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js">
   <img src="https://img.shields.io/badge/PyTorch-EfficientNet--B0-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
 </p>
 
@@ -40,9 +39,10 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 
 - 502 titik kerusakan dari survei lapangan bergeotag, lengkap dengan foto yang bisa diperbesar.
 - Jenis kerusakan (Lubang, Retak, Tambalan) dan tingkat kerusakan (Ringan, Sedang, Berat).
-- Filter per arah, tingkat, wilayah, dan pencarian ruas.
-- Daftar prioritas ruas ±500 m dengan metode SAW (*Simple Additive Weighting*).
-- Layer elemen jaringan, fasilitas publik, buffer, jalur alternatif, dan 3 pilihan peta dasar.
+- Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
+- 110 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 106 fasilitas publik, masing-masing dengan zona 100 m.
+- Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 100 m.
+- Perbandingan label manual dengan prediksi model *machine learning* di setiap titik.
 
 ## Menjalankan WebGIS
 
@@ -54,61 +54,39 @@ python -m http.server 8000
 
 Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, dan peta dasar.
 
-### Membuat ulang GeoJSON (opsional)
-
-File di `data/` sudah siap pakai. Langkah ini hanya perlu kalau data diubah.
-
-```bash
-pip install -r requirements.txt
-python tools/xlsx-to-json.py path/ke/Dataset   # bisa dilewati, tools/geotag.json sudah ada
-node tools/generate-data.js                     # menulis 5 GeoJSON ke data/
-```
-
 ## Struktur repository
 
 ```
 brokenroad/
 ├── index.html, about.html   Halaman WebGIS
 ├── css/style.css
-├── js/                      app.js (data, filter, prioritas), map.js (layer Leaflet), anim.js
+├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), anim.js
 ├── assets/foto/             502 foto survei (WebP) sebagai sample dataset
-├── data/                    5 GeoJSON yang dibaca WebGIS
-├── tools/                   Script pengolahan data (xlsx-to-json.py, generate-data.js) dan input-nya
-├── screenshots/             Tangkapan layar untuk README
-└── requirements.txt         Dependensi Python
+├── data/                    GeoJSON hasil ekspor QGIS, satu file per layer
+└── screenshots/             Tangkapan layar untuk README
 ```
 
 Dataset lengkap (±750 MB, foto asli dan `Data_Geotag_*.xlsx`) tidak disimpan di repository: [isi link Google Drive].
 
-## Status data
+## Data
 
-| Data | Status |
-|---|---|
-| Koordinat, foto, arah, kecamatan, tanggal | **Asli**, dari survei lapangan |
-| Jenis dan tingkat kerusakan | **Asli**, penilaian manual dari foto (rubrik visual berbasis PCI) |
-| `prediksi_*`, `peluang_parah` | **Asli**, keluaran model ML |
-| Kemacetan, posisi fasilitas publik, jalur alternatif | **Simulasi** (dibuat acak) |
-| `skor_saw`, `kelas_prioritas` | **Ilustratif**, karena memakai kriteria yang masih simulasi |
+Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom tiap layer ada di `data/daftar_layer.json`.
 
-Peta titik kerusakan memakai data asli. Peringkat prioritas ruas belum bisa dipakai sebagai hasil analisis.
-
-## Metode prioritas (SAW)
-
-Setiap ruas ±500 m dinilai dengan 5 kriteria berskala 1–3.
-
-| Kode | Kriteria | Bobot |
+| File | Isi | Fitur |
 |---|---|---|
-| K1 | Tingkat kerusakan terparah | 0,35 |
-| K2 | Jumlah titik kerusakan | 0,15 |
-| K3 | Tingkat kemacetan | 0,20 |
-| K4 | Fasilitas publik dalam radius 200 m | 0,15 |
-| K5 | Tambahan jarak jalur alternatif | 0,15 |
+| `Titik_Kerusakan.geojson` | Titik survei: jenis, tingkat, foto, alamat, prediksi ML, elemen terdekat | 502 |
+| `Jalan_AYani_OSM.geojson` | Ruas Jl. A. Yani Km 0–24 dari OSM | 58 |
+| `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM) | 110 |
+| `Fasilitas_Publik.geojson` | Fasilitas umum di sepanjang koridor | 106 |
+| `Zona_Elemen_100m.geojson`, `Zona_Fasilitas_100m.geojson` | Buffer 100 m | 110, 106 |
+| `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 100 m | 275, 423 |
+| `rute_survei.geojson` | Rute survei (tidak ditampilkan di peta) | 1 |
 
-Skor = Σ (bobot × nilai). **Tinggi** jika skor ≥ 2,3, **Sedang** jika ≥ 1,7, selain itu **Rendah**.
+Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama.
 
 ## Machine learning
 
-Model dilatih terpisah. Repository ini hanya memuat hasil prediksinya (`tools/ml-kerusakan.geojson`).
+Model dilatih terpisah. Hasil prediksinya sudah digabung ke `Titik_Kerusakan.geojson` (kolom `jenis_pred`, `tingkat_pred`, `p_parah`).
 
 - **Model:** EfficientNet-B0 pretrained ImageNet, *incremental fine-tuning* 3 tahap, input 192×512 px.
 - **Evaluasi:** data dibagi 64/16/20 (train/val/test) tanpa kebocoran antar foto berurutan, diulang dengan 3 seed.
@@ -125,14 +103,14 @@ Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara
 - Rubrik tingkat kerusakan hanya visual. Kedalaman lubang tidak bisa diukur dari foto.
 - Foto tingkat Parah sedikit (52 dari 502), sehingga hasil kelas ini bervariasi antar seed.
 - Model belum diuji di ruas jalan lain.
-- Sebagian atribut WebGIS masih simulasi (lihat [Status data](#status-data)).
+- Ukuran kerusakan (`panjang_m`, `lebar_m`, `kedalaman_cm`) belum diisi.
 
 ## Konfigurasi dan dependensi
 
 - **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan.
-- **Database:** tidak dipakai. Semua data berupa GeoJSON dan JSON.
-- **Konfigurasi:** path data di `js/app.js` (objek `DATA`), bobot SAW di `tools/generate-data.js`.
-- **Dependensi:** Python 3 dengan `requirements.txt`, Node.js 18+ tanpa paket npm, dan browser modern.
+- **Database:** tidak dipakai. Semua data berupa file GeoJSON.
+- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`).
+- **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal.
 
 ## Referensi
 
