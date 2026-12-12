@@ -9,6 +9,9 @@
     alt: '#2563EB', elemen: '#E2E8F0', fasilitas: '#7C3AED',
   };
   const RADIUS = { Ringan: 6, Sedang: 9, Berat: 12 };
+  const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
+  const PLACEHOLDER = 'assets/placeholder-road.svg';
+  const esc = (v) => String(v ?? '–').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const EJ_CODE = { 'Simpang': 'S', 'Lampu Lalu Lintas': 'L', 'U-Turn': 'U', 'Bundaran': 'B' };
   const FP_CODE = { 'Pasar': 'P', 'Sekolah': 'Sk', 'Rumah Sakit': 'RS', 'Perkantoran': 'K' };
 
@@ -69,7 +72,26 @@
     const p = f.properties;
     index.titik[p.id_kerusakan] = layer;
     layer.bindTooltip(`<b>${p.id_kerusakan}</b> · ${p.jenis_kerusakan} (${p.tingkat_kerusakan})`, { className: 'tip', direction: 'top' });
+    // Konten dibuat saat popup dibuka, bukan untuk 502 titik sekaligus
+    layer.bindPopup(() => titikPopup(p), { className: 'pop-wrap', minWidth: 240, maxWidth: 240, autoPanPadding: [40, 40] });
+    layer.on('popupopen', (e) => {
+      layer.closeTooltip();   // tooltip dan popup sama-sama muncul di atas titik dan saling menutupi
+      const img = e.popup.getElement().querySelector('.pop__img');
+      img?.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
+    });
     layer.on('click', () => { highlight('titik', layer); onSelect('titik', p); });
+  }
+
+  function titikPopup(p) {
+    const km = Number(p.km).toLocaleString('id-ID', { maximumFractionDigits: 2 });
+    return `<div class="pop">
+      <img class="pop__img" src="${esc(p.foto || PLACEHOLDER)}" width="240" height="90" alt="Foto kerusakan ${esc(p.id_kerusakan)}">
+      <div class="pop__km">Km ${km} <span>· ${esc(p.arah)}</span></div>
+      <dl class="pop__attr">
+        <div><dt>Jenis</dt><dd>${esc(p.jenis_kerusakan)}</dd></div>
+        <div><dt>Tingkat</dt><dd><span class="badge badge--${TINGKAT_CLS[p.tingkat_kerusakan]}">${esc(p.tingkat_kerusakan)}</span></dd></div>
+      </dl>
+    </div>`;
   }
   function bindSegmen(f, layer) {
     const p = f.properties;

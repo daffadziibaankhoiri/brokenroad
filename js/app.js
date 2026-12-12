@@ -175,7 +175,46 @@
     markSelected();
     window.BRAnim?.detail();
     const img = $('#tab-detail .photo');
-    if (img) img.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
+    if (!img) return;
+    img.addEventListener('error', () => { img.src = PLACEHOLDER; makeUnzoomable(img); }, { once: true });
+    if (img.getAttribute('src') !== PLACEHOLDER) {
+      img.classList.add('zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.title = 'Klik untuk memperbesar';
+    }
+  }
+
+  function makeUnzoomable(img) {
+    img.classList.remove('zoomable');
+    img.removeAttribute('tabindex');
+    img.removeAttribute('role');
+    img.removeAttribute('title');
+  }
+
+  // ---------- lightbox foto ----------
+  function openLightbox(img) {
+    const box = $('#lightbox');
+    $('#lightbox-img').src = img.currentSrc || img.src;
+    $('#lightbox-img').alt = img.alt;
+    $('#lightbox-cap').textContent = [$('#tab-detail .detail-title')?.textContent, $('#tab-detail .photo-cap')?.textContent]
+      .filter(Boolean).join(' · ');
+    box.showModal();
+  }
+
+  function bindLightbox() {
+    const box = $('#lightbox');
+    $('#lightbox-close').addEventListener('click', () => box.close());
+    // dialog memenuhi layar; klik di luar foto (target = dialog itu sendiri) menutup
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    const trigger = (e) => {
+      const img = e.target.closest('.photo.zoomable');
+      if (!img) return;
+      if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+      openLightbox(img);
+    };
+    $('#tab-detail').addEventListener('click', trigger);
+    $('#tab-detail').addEventListener('keydown', trigger);
   }
 
   const badges = (tingkat, kelas) => `<div class="detail-head">
@@ -273,6 +312,7 @@
   function resetFilters() {
     Object.assign(state, { arah: '', tingkat: '', wilayah: '', q: '' });
     $$('.filter-group[data-filter] .pill').forEach((b) => setPill(b, b.dataset.value === ''));
+    $$('.filter-select').forEach((s) => { s.value = ''; });
     $('#f-wilayah').value = '';
     $('#f-search').value = '';
     apply();
@@ -280,13 +320,18 @@
 
   // ---------- events ----------
   function bindUI() {
-    $$('.filter-group[data-filter]').forEach((g) => g.addEventListener('click', (e) => {
-      const b = e.target.closest('.pill');
-      if (!b) return;
-      g.querySelectorAll('.pill').forEach((x) => setPill(x, x === b));
-      state[g.dataset.filter] = b.dataset.value;
-      apply();
-    }));
+    // Pill (desktop) dan dropdown (ponsel) mengendalikan filter yang sama; keduanya selalu disamakan
+    $$('.filter-group[data-filter]').forEach((g) => {
+      const sel = g.querySelector('.filter-select');
+      const set = (value) => {
+        g.querySelectorAll('.pill').forEach((x) => setPill(x, x.dataset.value === value));
+        if (sel) sel.value = value;
+        state[g.dataset.filter] = value;
+        apply();
+      };
+      g.addEventListener('click', (e) => { const b = e.target.closest('.pill'); if (b) set(b.dataset.value); });
+      sel?.addEventListener('change', () => set(sel.value));
+    });
     $('#f-wilayah').addEventListener('change', (e) => { state.wilayah = e.target.value; apply(); });
     let t;
     $('#f-search').addEventListener('input', (e) => {
@@ -347,5 +392,5 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => { bindTabs(); load(); });
+  document.addEventListener('DOMContentLoaded', () => { bindTabs(); bindLightbox(); load(); });
 })();

@@ -208,6 +208,7 @@ select.input option { background: #0F172A; color: var(--ink); }
   }
 }
 .input--search { min-width: 260px; }
+.filter-bar .filter-select { display: none; } /* hanya dipakai di ponsel, menggantikan pill. Dua kelas agar menang atas select.input base-select */
 
 /* ---------- Workspace: peta penuh + dua panel di atasnya ---------- */
 .workspace { position: relative; height: max(680px, calc(100vh - 110px)); border-radius: 32px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); }
@@ -281,6 +282,27 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* detail atribut */
 .photo { width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--night); display: block; }
 .photo-cap { font-size: 11px; color: var(--muted); margin: 4px 0 10px; }
+.photo.zoomable { cursor: zoom-in; transition: filter .2s, border-color .2s; }
+.photo.zoomable:hover, .photo.zoomable:focus-visible { filter: brightness(1.12); border-color: rgba(255, 255, 255, 0.35); }
+
+/* Lightbox foto: <dialog> modal; Esc, fokus, dan kunci scroll ditangani browser */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 24px;
+  border: 0; background: transparent; color: #fff; overflow: hidden; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: rgba(5, 8, 16, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lightbox__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+.lightbox__fig img { display: block; width: min(1382px, calc(100vw - 48px)); max-height: 80vh; height: auto; object-fit: contain; border-radius: 14px;
+  border: 1px solid var(--line); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6); background: var(--night); }
+.lightbox__fig figcaption { font-size: 14px; color: #E2E8F0; text-align: center; }
+.lightbox__close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.lightbox__close:hover { background: rgba(255, 255, 255, 0.18); }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] .lightbox__fig { animation: lb-in .25s ease-out; }
+  .lightbox[open]::backdrop { animation: lb-fade .25s ease-out; }
+}
+@keyframes lb-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes lb-fade { from { opacity: 0; } }
 .detail-head { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .detail-title { font-size: 1.1rem; margin: 6px 0 10px; }
 .attr { width: 100%; border-collapse: collapse; font-size: 13px; background: rgba(255, 255, 255, .05); border-radius: 12px; overflow: hidden; }
@@ -335,6 +357,19 @@ select.input option { background: #0F172A; color: var(--ink); }
 .leaflet-tooltip-left::before { border-left-color: rgba(15, 23, 42, .96); }
 .leaflet-tooltip-right::before { border-right-color: rgba(15, 23, 42, .96); }
 .leaflet-tooltip.tip { font: 500 12px var(--f-body); border-radius: 8px; padding: 4px 8px; }
+
+/* Popup ringkasan titik kerusakan */
+.pop-wrap .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; }
+.pop-wrap .leaflet-popup-content { margin: 8px; font: 400 13px var(--f-body); }
+.pop-wrap a.leaflet-popup-close-button { top: 13px; right: 13px; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(5, 8, 16, .65); color: #fff; font: 18px/22px var(--f-body); }
+.pop-wrap a.leaflet-popup-close-button:hover { background: rgba(5, 8, 16, .9); color: #fff; }
+.pop__img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; border-radius: 9px; background: var(--night); }
+.pop__km { margin: 8px 4px 6px; font-size: 16px; font-weight: 700; color: #fff; }
+.pop__km span { font-size: 12px; font-weight: 400; color: var(--muted); }
+.pop__attr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 4px 4px; }
+.pop__attr dt { font-size: 11px; color: var(--muted); }
+.pop__attr dd { margin: 2px 0 0; font-weight: 600; }
 .ej-icon { background: var(--night); color: var(--amber); border: 2px solid #fff; border-radius: 4px; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .fp-icon { background: #7C3AED; color: #fff; border: 2px solid #fff; border-radius: 50%; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 
@@ -438,8 +473,37 @@ select.input option { background: #0F172A; color: var(--ink); }
   .metrics dd { font-size: 1.4rem; }
   .metrics div { padding: 10px 12px; }
   .footer-grid { grid-template-columns: 1fr; }
-  .map-wrap { height: 460px; }
-  .input--search { min-width: 0; width: 100%; }
+  .input--search { min-width: 0; }
+
+  /* navbar: tetap muat di 360px dan tidak makan banyak tinggi layar */
+  .navbar { top: 8px; margin-top: 8px; gap: 8px; padding: 6px 8px 6px 16px; }
+  .brand svg { width: 118px; }
+  .navbar .nav-links { gap: 0; }
+  .navbar .nav-links a { padding: 0 10px; font-size: 13px; }
+
+  /* filter: pill diganti dropdown, disusun 2×2 (Arah | Tingkat, Wilayah | Cari).
+     display: contents membuat isi tiap kelompok langsung jadi sel grid. Label disembunyikan secara visual
+     karena opsi pertama sudah menyebut namanya ("Semua Arah"), tetapi tetap dibaca pembaca layar lewat aria-labelledby. */
+  .filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border-radius: 24px; margin-bottom: 12px; }
+  .filter-group { display: contents; }
+  .filter-bar .pill, .filter-bar .filter-label { display: none; }
+  .filter-bar .filter-select { display: inline-flex; }
+  .filter-bar select.input, .filter-bar .input--search { width: 100%; min-width: 0; }
+
+  /* peta mengisi sebagian besar layar; sisanya menyisakan area untuk menggulir halaman */
+  .map-wrap { height: 70svh; min-height: 420px; max-height: 680px; }
+  .workspace .map-wrap { order: 0; }
+  .panel--layers { order: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .panel--layers .panel__title { grid-column: 1 / -1; }
+  .panel--layers .layer-row--sub, .panel--layers .layer-row:nth-last-child(-n+3) { grid-column: 1 / -1; }
+  .panel--side { order: 2; }
+
+  /* legenda di peta dipadatkan agar tidak menutupi seperempat peta */
+  .legend { padding: 6px 10px; font-size: 11px; max-width: 70vw; }
+  .legend h4 { display: block; margin: 0 0 2px; font-size: 11px; }
+  .legend h4:not(:first-child) { margin-top: 6px; }
+  .legend .row { display: inline-flex; margin-right: 10px; gap: 5px; }
+  .legend .l, .legend .d { width: 16px; }
   .route-card__hint { margin-left: 0; }
   .notes, .factor-list { grid-template-columns: 1fr; }
   .cta-strip { padding: 24px; }

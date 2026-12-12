@@ -78,12 +78,23 @@
       <div class="card filter-bar" role="search">
         <div class="filter-group" data-filter="arah" role="group" aria-labelledby="fl-arah">
           <span class="filter-label" id="fl-arah">Arah</span>
+          <select class="input filter-select" aria-labelledby="fl-arah">
+            <option value="">Semua Arah</option>
+            <option value="Pergi">Pergi (BJM → BJB)</option>
+            <option value="Pulang">Pulang (BJB → BJM)</option>
+          </select>
           <button class="pill active" data-value="" aria-pressed="true">Semua Arah</button>
           <button class="pill" data-value="Pergi" aria-pressed="false">Pergi (BJM → BJB)</button>
           <button class="pill" data-value="Pulang" aria-pressed="false">Pulang (BJB → BJM)</button>
         </div>
         <div class="filter-group" data-filter="tingkat" role="group" aria-labelledby="fl-tingkat">
           <span class="filter-label" id="fl-tingkat">Tingkat</span>
+          <select class="input filter-select" aria-labelledby="fl-tingkat">
+            <option value="">Semua Tingkat</option>
+            <option value="Berat">Berat</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Ringan">Ringan</option>
+          </select>
           <button class="pill active" data-value="" aria-pressed="true">Semua Tingkat</button>
           <button class="pill" data-value="Berat" aria-pressed="false"><i class="sw sw--berat"></i>Berat</button>
           <button class="pill" data-value="Sedang" aria-pressed="false"><i class="sw sw--sedang"></i>Sedang</button>
@@ -170,6 +181,14 @@
     <p class="container footer-quote">“Cukup jalan yang rusak, hati ku jangan”</p>
     <p class="container footer-note">Peta dasar © OpenStreetMap contributors, Tiles © Esri. Data pada versi ini adalah sampel ilustratif.</p>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto dokumentasi diperbesar">
+    <figure class="lightbox__fig">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Tutup foto">&times;</button>
+  </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
