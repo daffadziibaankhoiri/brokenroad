@@ -377,6 +377,28 @@ select.input option { background: #0F172A; color: var(--ink); }
 .mini-list { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; }
 .mini-list li { padding: 4px 0; display: flex; gap: 6px; align-items: center; }
 
+/* ---------- Lokasi saya: tombol di peta, titik biru, panel kerusakan di sekitar ---------- */
+.locate__btn { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; background: transparent;
+  color: var(--ink); cursor: pointer; }
+.locate__btn:hover { background: var(--surface-hi); }
+.locate__btn:active { background: #1E2A42; }
+.locate__btn[data-state="on"] { color: #60A5FA; }
+.locate__btn[data-state="loading"] svg { opacity: .55; }
+@media (pointer: coarse) { .locate__btn { width: 44px; height: 44px; } }
+.me-dot { position: relative; display: block; width: 18px; height: 18px; border-radius: 50%; background: #3B82F6;
+  border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+@media (prefers-reduced-motion: no-preference) {
+  .locate__btn[data-state="loading"] svg { animation: locate-spin 1s linear infinite; }
+  .me-dot::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #3B82F6; animation: me-pulse 2s ease-out infinite; }
+}
+@keyframes locate-spin { to { transform: rotate(360deg); } }
+@keyframes me-pulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.near-back { display: inline-block; margin-bottom: 12px; font-size: 13px; }
+.near-meta { font-size: 12px; color: var(--muted); margin: 6px 0; }
+.near-sum { font-size: 13px; margin: 10px 0 4px; }
+.near-radius { display: flex; gap: 6px; margin: 10px 0 4px; }
+.near-dist { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+
 /* ---------- Leaflet: legenda, tombol, popup. Solid gelap (smoked) agar terbaca di basemap terang seperti OSM ---------- */
 .leaflet-container { font-family: var(--f-body); }
 .legend, .reset-btn, .workspace .leaflet-bar {
@@ -590,5 +612,5 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* Squircle (continuous curvature) di semua sudut membulat. Bentuk bulat sempurna dikecualikan,
    karena squircle akan mengubah lingkaran menjadi kotak membulat. Browser tanpa dukungan tetap memakai border-radius biasa. */
 @supports (corner-shape: squircle) {
-  *:not(.avatar, .sw, .lg-dot, .lg-ring, .fp-icon, .legend .c, .leaflet-interactive) { corner-shape: squircle; }
+  *:not(.avatar, .sw, .lg-dot, .lg-ring, .fp-icon, .legend .c, .leaflet-interactive, .me-dot) { corner-shape: squircle; }
 }

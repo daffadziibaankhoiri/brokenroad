@@ -29,6 +29,7 @@
   };
 
   let map, base, corridorBounds, onSelect, onZoom, ring;
+  let me = null;                // penanda lokasi pengguna: { dot, acc, area }
   const layers = {};
   const index = { titik: {}, elemen: {}, fasilitas: {} };
   let selected = null;          // titik layer yang sedang disorot
@@ -49,6 +50,7 @@
     map.createPane('roadPane').style.zIndex = 410;
     map.createPane('linkPane').style.zIndex = 420;
     map.createPane('titikPane').style.zIndex = 430;
+    map.createPane('mePane').style.zIndex = 440;   // lokasi pengguna di atas titik kerusakan
 
     layers.jalan = L.geoJSON(null, { pane: 'roadPane', interactive: false,
       style: { color: COLOR.jalan, weight: 3, opacity: 0.55, lineCap: 'round' } }).addTo(map);
@@ -69,6 +71,7 @@
 
     addLegend();
     addResetButton();
+    addLocateButton();
     bindPopupControls(map.getContainer());
   }
 
@@ -302,6 +305,54 @@
     c.addTo(map);
   }
 
+  // ---------- lokasi pengguna ----------
+  let onLocate = () => {};
+  function addLocateButton() {
+    const c = L.control({ position: 'topleft' });
+    c.onAdd = () => {
+      const box = L.DomUtil.create('div', 'leaflet-bar locate');
+      box.innerHTML = `<button type="button" class="locate__btn" aria-pressed="false" aria-label="Tampilkan lokasi saya dan kerusakan di sekitar" title="Lokasi saya">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`;
+      L.DomEvent.disableClickPropagation(box);
+      box.firstElementChild.addEventListener('click', () => onLocate());
+      return box;
+    };
+    c.addTo(map);
+  }
+  function setLocateHandler(fn) { onLocate = fn; }
+  function setLocateState(state) {               // 'off' | 'loading' | 'on'
+    const b = map.getContainer().querySelector('.locate__btn');
+    b.dataset.state = state;
+    b.setAttribute('aria-pressed', state === 'on');
+    b.setAttribute('aria-busy', state === 'loading');
+  }
+
+  // Titik biru + lingkaran akurasi GPS + lingkaran radius pencarian kerusakan
+  function showMe([lon, lat], accuracy, radius, { fit = false, pad } = {}) {
+    const ll = [lat, lon];
+    if (!me) {
+      me = {
+        acc: L.circle(ll, { pane: 'mePane', radius: accuracy, color: '#3B82F6', weight: 1, fillColor: '#3B82F6', fillOpacity: 0.12, interactive: false }),
+        area: L.circle(ll, { pane: 'zonePane', radius, color: '#F59E0B', weight: 1.5, dashArray: '6, 6', fill: false, interactive: false }),
+        dot: L.marker(ll, { pane: 'mePane', keyboard: false, interactive: false,
+          icon: L.divIcon({ className: '', html: '<span class="me-dot"></span>', iconSize: [18, 18] }) }),
+      };
+      Object.values(me).forEach((l) => l.addTo(map));
+    }
+    me.dot.setLatLng(ll);
+    me.acc.setLatLng(ll).setRadius(accuracy);
+    me.area.setLatLng(ll).setRadius(radius);
+    // pad: ruang yang tertutup panel di atas peta, agar lingkaran radius tampil utuh di area yang terlihat
+    const p = pad || { top: 40, right: 40, bottom: 40, left: 40 };
+    if (fit) map.flyToBounds(me.area.getBounds(), { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], duration: 0.8, maxZoom: 17 });
+  }
+  function clearMe() {
+    if (!me) return;
+    Object.values(me).forEach((l) => map.removeLayer(l));
+    me = null;
+  }
+
   window.BRMap = { init, setData, setFiltered, focus, toggle, setBasemap, reset, view, setView, fotoUrl, COLOR,
-    popupHTML: titikPopup, neighbor, addLayerData, PLACEHOLDER };
+    popupHTML: titikPopup, neighbor, addLayerData, PLACEHOLDER,
+    setLocateHandler, setLocateState, showMe, clearMe };
 })();

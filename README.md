@@ -17,6 +17,8 @@
 
 WebGIS untuk memetakan kerusakan jalan di koridor **Jl. A. Yani, Banjarmasin–Banjarbaru (Km 0–24)**, arah pergi dan pulang. Jenis dan tingkat kerusakan diklasifikasikan dengan model *machine learning*.
 
+**Demo:** [brokenroad.daffalx.my.id](https://brokenroad.daffalx.my.id)
+
 Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Teknik, Universitas Lambung Mangkurat (2026).
 
 | Nama | NIM |
@@ -50,6 +52,7 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 - Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
 - 110 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 106 fasilitas publik, masing-masing dengan zona 100 m.
 - Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 100 m.
+- Tombol **lokasi saya**: menampilkan posisi pengguna di peta dan daftar kerusakan dalam radius 200 m, 500 m, atau 1 km, diurutkan dari yang terdekat. Lokasi hanya diproses di browser dan tidak dikirim ke server.
 - Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, SPBU berkanopi, hotel bertingkat, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D (foto bisa diperbesar, panah sebelumnya/berikutnya per arah).
 - Perbandingan label manual dengan prediksi model *machine learning* di setiap titik.
 
@@ -61,7 +64,7 @@ Halaman ini statis dan tidak perlu *build*. GeoJSON dimuat dengan `fetch()`, jad
 python -m http.server 8000
 ```
 
-Lalu buka `http://localhost:8000`. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, MapLibre, three.js, dan peta dasar.
+Lalu buka `http://localhost:8000`. Fitur lokasi hanya berjalan di `localhost` atau lewat HTTPS, sesuai aturan browser untuk geolokasi. Bisa juga memakai `npx serve .` atau ekstensi **Live Server** di VS Code. Dibutuhkan koneksi internet untuk Leaflet, GSAP, MapLibre, three.js, dan peta dasar.
 
 ## Struktur repository
 

@@ -35,6 +35,9 @@
 
   const state = { arah: '', tingkat: '', wilayah: '', q: '' };
   let D, current = null, shownFasilitas = null, is3d = false;
+  let filtered = [];                                    // titik yang lolos filter saat ini
+  // Lokasi pengguna: hanya disimpan di memori halaman ini, tidak dikirim ke server mana pun
+  const geo = { watch: null, pos: null, acc: 0, radius: 500 };
   const kelompokOf = {};                                // id_fasilitas → kelompok_bangunan
   const byId = { titik: {}, elemen: {}, fasilitas: {} };
   const coordOf = {};                                   // id_kerusakan → [lon, lat]
@@ -75,6 +78,7 @@
 
     $('#map-loading').hidden = true;
     BRMap.setData(D);
+    BRMap.setLocateHandler(toggleLocate);
     BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, kelompok: kelompokOf });
     renderHeroMap();
     bindUI();
@@ -182,11 +186,13 @@
 
   function apply() {
     const titik = D.titik.features.filter((f) => matchTitik(f.properties));
+    filtered = titik;
     BRMap.setFiltered(titik);
     BRMap3D.setTitik(titik);
     $('#kpi-titik').textContent = titik.length;
     $('#kpi-berat').textContent = titik.filter((f) => f.properties.tingkat_kerusakan === 'Berat').length;
     renderList(titik.map((f) => f.properties));
+    if (nearbyShown()) showNearby({ quiet: true });   // daftar sekitar ikut filter
   }
 
   // ---------- list ----------
@@ -219,7 +225,9 @@
   function showDetail(kind, p) {
     current = kind === 'titik' ? p : null;
     shownFasilitas = kind === 'fasilitas' ? p.id_fasilitas : null;
-    $('#tab-detail').innerHTML = { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML }[kind](p);
+    const back = geo.pos ? '<button type="button" class="btn-link near-back" data-near>← Kerusakan di sekitar kamu</button>' : '';
+    $('#tab-detail').dataset.view = kind;
+    $('#tab-detail').innerHTML = back + { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML }[kind](p);
     switchTab('detail');
     markSelected();
     window.BRAnim?.detail();
@@ -415,6 +423,101 @@
       });
   }
 
+  // ---------- lokasi saya ----------
+  // watchPosition terus memperbarui posisi (berguna saat berjalan/berkendara); tombol yang sama mematikannya
+  function toggleLocate() {
+    if (geo.watch !== null) { stopLocate(); return; }
+    if (!window.isSecureContext || !navigator.geolocation) {
+      geoMessage('Fitur lokasi butuh koneksi HTTPS dan browser yang mendukung geolokasi.');
+      return;
+    }
+    BRMap.setLocateState('loading');
+    let first = true;
+    geo.watch = navigator.geolocation.watchPosition((p) => {
+      const pos = [p.coords.longitude, p.coords.latitude];
+      const moved = !geo.pos || distance(pos, geo.pos) > 15;
+      geo.pos = pos;
+      geo.acc = Math.round(p.coords.accuracy);
+      BRMap.setLocateState('on');
+      BRMap.showMe(pos, geo.acc, geo.radius, { fit: first, pad: padding3d() });
+      if (first) { first = false; showNearby(); }
+      else if (moved && nearbyShown()) showNearby({ quiet: true });
+    }, (err) => {
+      stopLocate();
+      geoMessage({
+        1: 'Izin lokasi ditolak. Izinkan akses lokasi untuk situs ini lewat ikon gembok di samping alamat web, lalu tekan tombol lokasi lagi.',
+        2: 'Lokasi tidak bisa ditentukan. Pastikan GPS atau layanan lokasi di perangkatmu menyala.',
+        3: 'Mencari lokasi terlalu lama. Coba lagi, sebaiknya di tempat terbuka.',
+      }[err.code] || 'Lokasi tidak bisa ditentukan.');
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  }
+
+  function stopLocate() {
+    if (geo.watch !== null) navigator.geolocation.clearWatch(geo.watch);
+    geo.watch = null;
+    geo.pos = null;
+    BRMap.clearMe();
+    BRMap.setLocateState('off');
+    if (nearbyShown()) switchTab('list');
+  }
+
+  function geoMessage(text) {
+    $('#tab-detail').dataset.view = 'pesan';
+    $('#tab-detail').innerHTML = `<h3 class="detail-title">Lokasi saya</h3><p class="empty" role="alert">${esc(text)}</p>`;
+    switchTab('detail');
+  }
+
+  // Jarak dalam meter; proyeksi datar cukup teliti untuk jarak beberapa kilometer
+  function distance([lon1, lat1], [lon2, lat2]) {
+    const kx = 111320 * Math.cos((lat1 * Math.PI) / 180);
+    return Math.hypot((lon2 - lon1) * kx, (lat2 - lat1) * 110540);
+  }
+  const fmtDist = (d) => (d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} km`);
+  const nearbyShown = () => !$('#tab-detail').hidden && $('#tab-detail').dataset.view === 'sekitar';
+
+  function showNearby({ quiet = false } = {}) {
+    if (!geo.pos) return;
+    current = null;
+    shownFasilitas = null;
+    $('#tab-detail').dataset.view = 'sekitar';
+    $('#tab-detail').innerHTML = nearbyHTML();
+    switchTab('detail');
+    markSelected();
+    if (!quiet) window.BRAnim?.detail();
+  }
+
+  function nearbyHTML() {
+    const all = filtered.map((f) => ({ p: f.properties, d: distance(geo.pos, f.geometry.coordinates) })).sort((a, b) => a.d - b.d);
+    const near = all.filter((x) => x.d <= geo.radius);
+    const cnt = { Berat: 0, Sedang: 0, Ringan: 0 };
+    near.forEach((x) => { cnt[x.p.tingkat_kerusakan]++; });
+    const pills = [200, 500, 1000].map((r) => `<button type="button" class="pill${r === geo.radius ? ' active' : ''}" data-radius="${r}" aria-pressed="${r === geo.radius}">${fmtDist(r)}</button>`).join('');
+    const item = ({ p, d }) => `<li><i class="sw sw--${TINGKAT_CLS[p.tingkat_kerusakan]}"></i>
+      ${goto('titik', p.id_kerusakan, `<span class="mono">${esc(p.id_kerusakan)}</span>`)} ${esc(p.jenis_kerusakan)} · ${esc(p.tingkat_kerusakan)}
+      <span class="near-dist mono">${fmtDist(d)}</span></li>`;
+    const LIMIT = 30;
+    let body;
+    if (near.length) {
+      body = `<p class="near-sum"><b>${near.length}</b> titik rusak dalam ${fmtDist(geo.radius)}: berat ${cnt.Berat}, sedang ${cnt.Sedang}, ringan ${cnt.Ringan}</p>
+        <ul class="mini-list near-list">${near.slice(0, LIMIT).map(item).join('')}</ul>
+        ${near.length > LIMIT ? `<p class="near-meta">dan ${near.length - LIMIT} titik lain yang lebih jauh. Perkecil radius untuk melihat yang terdekat.</p>` : ''}`;
+    } else if (all.length) {
+      const far = all[0].d > 2000 ? `<p class="near-meta">Kamu sekitar ${fmtDist(all[0].d)} dari titik kerusakan terdekat di koridor Jl. A. Yani.</p>` : '';
+      body = `<p class="empty">Tidak ada titik kerusakan dalam ${fmtDist(geo.radius)}.</p>${far}
+        <ul class="mini-list near-list">${item(all[0])}</ul>`;
+    } else {
+      body = '<p class="empty">Tidak ada titik kerusakan yang cocok dengan filter.</p>';
+    }
+    const filterOn = Object.values(state).some(Boolean);
+    return `
+      <div class="detail-head"><span class="badge badge--alt">Lokasi kamu</span></div>
+      <h3 class="detail-title">Kerusakan di sekitar kamu</h3>
+      <p class="near-meta">Akurasi GPS ±${fmtDist(geo.acc)}. Lokasimu hanya dipakai di browser ini dan tidak dikirim ke server.</p>
+      <div class="near-radius" role="group" aria-label="Radius pencarian">${pills}</div>
+      ${body}
+      ${filterOn ? '<p class="near-meta">Daftar ini mengikuti filter yang sedang aktif.</p>' : ''}`;
+  }
+
   // ---------- tampilan 3D fasilitas ----------
   async function enter3d() {
     const btn = $('#btn-3d'), box = $('#map3d'), loading = $('#map-loading');
@@ -450,7 +553,7 @@
     $('#btn-3d').focus();
   }
 
-  // Panel di atas peta menutupi sebagian kanvas; titik fokus 3D digeser ke area yang terlihat
+  // Panel di atas peta menutupi sebagian kanvas; fokus peta 3D dan lingkaran "lokasi saya" digeser ke area yang terlihat
   function padding3d() {
     const pad = { top: 60, bottom: 40, left: 40, right: 40 };
     const side = $('.panel--side'), layers = $('.panel--layers');
@@ -498,7 +601,14 @@
     });
     $('#tab-detail').addEventListener('click', (e) => {
       const el = e.target.closest('[data-goto]');
-      if (el) select(el.dataset.goto, el.dataset.id);
+      if (el) { select(el.dataset.goto, el.dataset.id); return; }
+      if (e.target.closest('[data-near]')) { showNearby(); return; }
+      const r = e.target.closest('[data-radius]');
+      if (r && geo.pos) {
+        geo.radius = Number(r.dataset.radius);
+        BRMap.showMe(geo.pos, geo.acc, geo.radius, { fit: true, pad: padding3d() });
+        showNearby({ quiet: true });
+      }
     });
   }
 
