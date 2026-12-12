@@ -12,6 +12,7 @@
     zonaFasilitas: 'data/Zona_Fasilitas_100m.geojson',
     hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
     hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
+    rute: 'data/rute_survei.geojson',          // hanya untuk mengurutkan titik di sepanjang jalan
   };
   const PLACEHOLDER = 'assets/placeholder-road.svg';
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
@@ -35,7 +36,7 @@
 
   // ---------- load ----------
   async function load() {
-    BRMap.init(showDetail);
+    BRMap.init(showDetail, openLightbox);
     try {
       const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {
         const res = await fetch(url);
@@ -210,13 +211,12 @@
   }
 
   // ---------- lightbox foto ----------
-  function openLightbox(img) {
-    const box = $('#lightbox');
-    $('#lightbox-img').src = img.currentSrc || img.src;
-    $('#lightbox-img').alt = img.alt;
-    $('#lightbox-cap').textContent = [$('#tab-detail .detail-title')?.textContent, $('#tab-detail .photo-cap')?.textContent]
-      .filter(Boolean).join(' · ');
-    box.showModal();
+  // Dipakai panel detail dan popup peta (lewat BRMap.init)
+  function openLightbox(src, alt, caption) {
+    $('#lightbox-img').src = src;
+    $('#lightbox-img').alt = alt;
+    $('#lightbox-cap').textContent = caption || '';
+    $('#lightbox').showModal();
   }
 
   function bindLightbox() {
@@ -228,7 +228,8 @@
       const img = e.target.closest('.photo.zoomable');
       if (!img) return;
       if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
-      openLightbox(img);
+      const caption = [$('#tab-detail .detail-title')?.textContent, $('#tab-detail .photo-cap')?.textContent].filter(Boolean).join(' · ');
+      openLightbox(img.currentSrc || img.src, img.alt, caption);
     };
     $('#tab-detail').addEventListener('click', trigger);
     $('#tab-detail').addEventListener('keydown', trigger);

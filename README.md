@@ -81,7 +81,7 @@ Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom 
 | `Fasilitas_Publik.geojson` | Fasilitas umum di sepanjang koridor | 106 |
 | `Zona_Elemen_100m.geojson`, `Zona_Fasilitas_100m.geojson` | Buffer 100 m | 110, 106 |
 | `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 100 m | 275, 423 |
-| `rute_survei.geojson` | Rute survei (tidak ditampilkan di peta) | 1 |
+| `rute_survei.geojson` | Rute survei, dipakai untuk mengurutkan tombol sebelumnya/berikutnya di popup (tidak digambar) | 1 |
 
 Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama.
 

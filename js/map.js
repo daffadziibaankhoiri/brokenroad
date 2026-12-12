@@ -28,16 +28,20 @@
     dark: [ESRI.replace('{v}', 'World_Dark_Gray_Base'), ESRI_ATTR, 16],
   };
 
-  let map, base, corridorBounds, onSelect, ring;
+  let map, base, corridorBounds, onSelect, onZoom, ring;
   const layers = {};
   const index = { titik: {}, elemen: {}, fasilitas: {} };
   let selected = null;          // titik layer yang sedang disorot
+  // Navigasi popup: urutan titik per arah (hanya titik yang lolos filter) dan posisinya
+  const kmOf = {};              // id_kerusakan → jarak (m) dari Km 0 di sepanjang rute survei
+  let seq = {}, seqPos = {};
 
   const titikStyle = (f) => ({ radius: RADIUS[f.properties.tingkat_kerusakan], color: '#fff', weight: 1.5,
     fillColor: COLOR[f.properties.tingkat_kerusakan], fillOpacity: 0.9 });
 
-  function init(selectCb) {
+  function init(selectCb, zoomCb) {
     onSelect = selectCb;
+    onZoom = zoomCb;
     map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([-3.39, 114.67], 12);
     setBasemap('dark');
 
@@ -65,6 +69,7 @@
 
     addLegend();
     addResetButton();
+    bindPopupControls(map.getContainer());
   }
 
   function setBasemap(key) {
@@ -83,20 +88,87 @@
     layer.on('popupopen', (e) => {
       layer.closeTooltip();   // tooltip dan popup sama-sama muncul di atas titik dan saling menutupi
       const img = e.popup.getElement().querySelector('.pop__img');
-      img?.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
+      img?.addEventListener('error', () => {
+        img.src = PLACEHOLDER;
+        img.classList.remove('zoomable'); img.removeAttribute('tabindex'); img.removeAttribute('role'); img.removeAttribute('title');
+      }, { once: true });
     });
     layer.on('click', () => { highlight(layer); onSelect('titik', p); });
   }
 
+  const ARROW = { '-1': 'M15 5l-7 7 7 7', 1: 'M9 5l7 7-7 7' };
+  function navButton(p, dir, off) {
+    const label = `${dir < 0 ? 'Titik sebelumnya' : 'Titik berikutnya'} (arah ${p.arah})`;
+    return `<button type="button" class="pop__step" data-step="${dir}" aria-label="${label}" title="${label}"${off ? ' disabled' : ''}>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${ARROW[dir]}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  }
+
   function titikPopup(p) {
-    return `<div class="pop">
-      <img class="pop__img" src="${esc(fotoUrl(p))}" width="240" height="90" alt="Foto kerusakan ${esc(p.id_kerusakan)}">
+    const ids = seq[p.arah] || [], i = seqPos[p.id_kerusakan] ?? 0;
+    const caption = `${p.id_kerusakan} · ${p.jenis_kerusakan} ${p.tingkat_kerusakan} · ${p.segmen_km} · ${p.arah}`;
+    return `<div class="pop" data-id="${esc(p.id_kerusakan)}">
+      <img class="pop__img zoomable" src="${esc(fotoUrl(p))}" width="240" height="90" tabindex="0" role="button" title="Klik untuk memperbesar"
+        alt="Foto kerusakan ${esc(p.id_kerusakan)}" data-caption="${esc(caption)}">
       <div class="pop__km">${esc(p.segmen_km)} <span>· ${esc(p.arah)}</span></div>
       <dl class="pop__attr">
         <div><dt>Jenis</dt><dd>${esc(p.jenis_kerusakan)}</dd></div>
         <div><dt>Tingkat</dt><dd><span class="badge badge--${TINGKAT_CLS[p.tingkat_kerusakan]}">${esc(p.tingkat_kerusakan)}</span></dd></div>
       </dl>
+      <div class="pop__nav">
+        ${navButton(p, -1, i <= 0)}
+        <span class="pop__pos mono">${esc(p.id_kerusakan)} · ${i + 1} / ${ids.length}</span>
+        ${navButton(p, 1, i >= ids.length - 1)}
+      </div>
     </div>`;
+  }
+
+  // Satu listener untuk semua popup. Isi popup bisa digambar ulang (mis. dibuka lagi saat animasi tutup
+  // belum selesai), jadi listener yang dipasang per elemen bisa hilang; delegasi tidak.
+  function bindPopupControls(container) {
+    container.addEventListener('click', (ev) => {
+      const pop = ev.target.closest('.pop');
+      if (!pop) return;
+      const btn = ev.target.closest('[data-step]');
+      if (btn) { L.DomEvent.stop(ev); if (!btn.disabled) step(pop.dataset.id, Number(btn.dataset.step)); return; }
+      const img = ev.target.closest('.pop__img.zoomable');
+      if (img) onZoom(img.currentSrc || img.src, img.alt, img.dataset.caption);
+    });
+    container.addEventListener('keydown', (ev) => {
+      const img = ev.target.closest('.pop .pop__img.zoomable');
+      if (!img || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+      ev.preventDefault();
+      onZoom(img.currentSrc || img.src, img.alt, img.dataset.caption);
+    });
+  }
+
+  // Pindah ke titik sebelum/berikutnya pada arah yang sama; arah Pergi dan Pulang tidak saling menyambung
+  function step(fromId, dir) {
+    const from = index.titik[fromId]?.feature.properties;
+    if (!from) return;
+    const id = (seq[from.arah] || [])[seqPos[fromId] + dir];
+    const layer = id && index.titik[id];
+    if (!layer) return;
+    highlight(layer);
+    layer.openPopup();
+    onSelect('titik', layer.feature.properties);
+    // Fokus keyboard pindah ke tombol yang sama di popup baru (atau tombol lain bila sudah di ujung)
+    const el = layer.getPopup().getElement();
+    (el.querySelector(`[data-step="${dir}"]:not([disabled])`) || el.querySelector('[data-step]:not([disabled])'))?.focus();
+  }
+
+  // Posisi tiap titik di sepanjang rute survei: jarak kumulatif ke titik rute terdekat.
+  // Nomor foto Pulang diberi per segmen, jadi tidak bisa dipakai sebagai urutan di sepanjang jalan.
+  function hitungKm(rute, titik) {
+    const line = rute.features[0].geometry.coordinates;
+    const kx = 111320 * Math.cos((3.4 * Math.PI) / 180), ky = 110540;
+    const dist = (a, b) => Math.hypot((a[0] - b[0]) * kx, (a[1] - b[1]) * ky);
+    const cum = [0];
+    for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + dist(line[i - 1], line[i]));
+    titik.features.forEach((f) => {
+      let best = Infinity, at = 0;
+      line.forEach((c, i) => { const d = dist(c, f.geometry.coordinates); if (d < best) { best = d; at = i; } });
+      kmOf[f.properties.id_kerusakan] = cum[at];
+    });
   }
 
   function iconMarker(f, cls, code) {
@@ -107,6 +179,7 @@
 
   // ---------- data ----------
   function setData(d) {
+    hitungKm(d.rute, d.titik);
     layers.jalan.addData(d.jalan);
     layers.zonaElemen.addData(d.zonaElemen);
     layers.zonaFasilitas.addData(d.zonaFasilitas);
@@ -140,6 +213,12 @@
   function setFiltered(titikFeatures) {
     index.titik = {};
     selected = null;
+    // Urutan navigasi mengikuti arah perjalanan: Pergi dari Km 0 ke Km 24, Pulang dari Km 24 ke Km 0
+    seq = { Pergi: [], Pulang: [] }; seqPos = {};
+    titikFeatures.map((f) => f.properties).sort((a, b) => kmOf[a.id_kerusakan] - kmOf[b.id_kerusakan])
+      .forEach((p) => (seq[p.arah] ||= []).push(p.id_kerusakan));
+    seq.Pulang.reverse();
+    Object.values(seq).forEach((ids) => ids.forEach((id, i) => { seqPos[id] = i; }));
     layers.titik.clearLayers().addData(titikFeatures);
   }
 
