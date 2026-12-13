@@ -10,13 +10,15 @@
     fasilitas: 'data/Fasilitas_Publik.geojson',
     hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
     hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
+    nonPublik: 'data/Bangunan_Non_Publik.geojson',
     rute: 'data/rute_survei.geojson',          // hanya untuk mengurutkan titik di sepanjang jalan
-    kelompok: 'data/kelompok_fasilitas.csv',   // kelompok bangunan tiap fasilitas, menentukan model 3D
   };
-  // Zona 100 m mati secara default (±430 KB), jadi baru diunduh saat checkbox-nya pertama kali dicentang
+  // Layer yang mati secara default (zona 50 m saja ±680 KB), jadi baru diunduh saat checkbox-nya pertama kali dicentang
   const LAZY = {
-    zonaElemen: 'data/Zona_Elemen_100m.geojson',
-    zonaFasilitas: 'data/Zona_Fasilitas_100m.geojson',
+    zonaElemen: 'data/Zona_Elemen_50m.geojson',
+    zonaFasilitas: 'data/Zona_Fasilitas_50m.geojson',
+    batas: 'data/Batas_Wilayah.geojson',
+    alternatif: 'data/Jalan_Alternatif.geojson',
   };
   const lazyLoad = {};
   const PLACEHOLDER = 'assets/placeholder-road.svg';
@@ -38,7 +40,6 @@
   let filtered = [];                                    // titik yang lolos filter saat ini
   // Lokasi pengguna: hanya disimpan di memori halaman ini, tidak dikirim ke server mana pun
   const geo = { watch: null, pos: null, acc: 0, radius: 500 };
-  const kelompokOf = {};                                // id_fasilitas → kelompok_bangunan
   const byId = { titik: {}, elemen: {}, fasilitas: {} };
   const coordOf = {};                                   // id_kerusakan → [lon, lat]
   const fasByTitik = {}, titikByFas = {}, titikByElemen = {};
@@ -51,7 +52,7 @@
       const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {
         const res = await fetch(url);
         if (!res.ok) throw new Error(`${url} (${res.status})`);
-        return [k, url.endsWith('.csv') ? parseCsv(await res.text()) : await res.json()];
+        return [k, await res.json()];
       }));
       D = Object.fromEntries(entries);
     } catch (err) {
@@ -67,7 +68,6 @@
     D.titik.features.forEach((f) => { byId.titik[f.properties.id_kerusakan] = f.properties; coordOf[f.properties.id_kerusakan] = f.geometry.coordinates; });
     D.elemen.features.forEach((f) => { byId.elemen[f.properties.id_elemen] = f.properties; });
     D.fasilitas.features.forEach((f) => { byId.fasilitas[f.properties.id_fasilitas] = f.properties; });
-    D.kelompok.forEach((r) => { kelompokOf[r.id_fasilitas] = r.kelompok_bangunan; });
     const push = (obj, key, val) => (obj[key] ||= []).push(val);
     D.hubFasilitas.features.forEach(({ properties: h }) => {
       push(fasByTitik, h.id_kerusakan, h);
@@ -79,31 +79,13 @@
     $('#map-loading').hidden = true;
     BRMap.setData(D);
     BRMap.setLocateHandler(toggleLocate);
-    BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, kelompok: kelompokOf });
+    // kelompok_bangunan menentukan model 3D tiap fasilitas
+    const kelompok = Object.fromEntries(D.fasilitas.features.map(({ properties: p }) => [p.id_fasilitas, p.kelompok_bangunan]));
+    BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, kelompok });
     renderHeroMap();
     bindUI();
     apply();
     window.BRAnim?.dataReady();
-  }
-
-  // CSV sederhana dengan nilai bertanda kutip (nama fasilitas bisa berisi koma)
-  function parseCsv(text) {
-    const rows = [];
-    let row = [], cell = '', q = false;
-    for (let i = 0; i < text.length; i++) {
-      const c = text[i];
-      if (q) {
-        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c;
-      } else if (c === '"') q = true;
-      else if (c === ',') { row.push(cell); cell = ''; }
-      else if (c === '\n' || c === '\r') {
-        if (c === '\r' && text[i + 1] === '\n') i++;
-        row.push(cell); rows.push(row); row = []; cell = '';
-      } else cell += c;
-    }
-    if (cell || row.length) { row.push(cell); rows.push(row); }
-    const [head, ...body] = rows;
-    return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
   }
 
   // ---------- peta mini di hero (SVG dari data yang sama) ----------
@@ -149,16 +131,16 @@
         <text x="${(kmLen + 6).toFixed(1)}" y="4">5 km</text>
       </g>`;
 
-    // Kartu "Paling terdampak": fasilitas publik dengan titik rusak terbanyak dalam radius 100 m
-    const top = D.fasilitas.features.reduce((a, b) => (b.properties.jml_rusak_100m > a.properties.jml_rusak_100m ? b : a)).properties;
+    // Kartu "Paling terdampak": fasilitas publik dengan titik rusak terbanyak dalam radius 50 m
+    const top = D.fasilitas.features.reduce((a, b) => (b.properties.jml_rusak_50m > a.properties.jml_rusak_50m ? b : a)).properties;
     const tc = D.fasilitas.features.find((f) => f.properties.id_fasilitas === top.id_fasilitas).geometry.coordinates;
     const [mx, my] = xy(tc);
     svg.insertAdjacentHTML('beforeend', `<g class="pulse" transform="translate(${mx} ${my})" pointer-events="none">
       <circle r="9" fill="none" stroke="${BRMap.COLOR.fasilitas}" stroke-width="2"/><circle r="4" fill="${BRMap.COLOR.fasilitas}"/></g>`);
     $('#hero-top').dataset.fasilitas = top.id_fasilitas;
     $('#hero-top-ruas').textContent = top.nama;
-    $('#hero-top-meta').textContent = `${top.kategori} · titik rusak ≤ 100 m`;
-    $('#hero-top-score').textContent = top.jml_rusak_100m;
+    $('#hero-top-meta').textContent = `${top.kategori} · titik rusak ≤ 50 m`;
+    $('#hero-top-score').textContent = top.jml_rusak_50m;
     $('#hero-top').hidden = false;
 
     // Kartu sebaran: proporsi titik Berat / Sedang / Ringan
@@ -176,9 +158,9 @@
   function matchTitik(p) {
     if (state.arah && p.arah !== state.arah) return false;
     if (state.tingkat && p.tingkat_kerusakan !== state.tingkat) return false;
-    if (state.wilayah && p.kecamatan !== state.wilayah) return false;
+    if (state.wilayah && p.wilayah !== state.wilayah) return false;
     if (state.q) {
-      const hay = `${p.id_kerusakan} ${p.jenis_kerusakan} ${p.segmen_km} ${p.alamat}`.toLowerCase();
+      const hay = `${p.id_kerusakan} ${p.jenis_kerusakan} ${p.segmen_km} ${p.wilayah} ${p.alamat}`.toLowerCase();
       if (!hay.includes(state.q)) return false;
     }
     return true;
@@ -189,10 +171,24 @@
     filtered = titik;
     BRMap.setFiltered(titik);
     BRMap3D.setTitik(titik);
+    BRMap.markWilayah(state.wilayah);
     $('#kpi-titik').textContent = titik.length;
     $('#kpi-berat').textContent = titik.filter((f) => f.properties.tingkat_kerusakan === 'Berat').length;
     renderList(titik.map((f) => f.properties));
     if (nearbyShown()) showNearby({ quiet: true });   // daftar sekitar ikut filter
+    markFilters();
+  }
+
+  // Tandai filter yang sedang aktif (selain "Semua") supaya jelas data sedang disaring
+  function markFilters() {
+    $$('.filter-group[data-filter]').forEach((g) => g.classList.toggle('is-set', !!state[g.dataset.filter]));
+    $$('.filter-select').forEach((s) => s.classList.toggle('is-set', !!s.value));
+    $('#f-wilayah').classList.toggle('is-set', !!state.wilayah);
+    $('#f-wilayah').closest('.filter-group').classList.toggle('is-set', !!state.wilayah);
+    $('#f-search').classList.toggle('is-set', !!state.q);
+    const any = Object.values(state).some(Boolean);
+    $('.filter-bar').classList.toggle('is-filtered', any);
+    $('#filter-reset').hidden = !any;
   }
 
   // ---------- list ----------
@@ -208,7 +204,7 @@
         <span class="seg-card__body">
           <span class="seg-card__id">${esc(p.id_kerusakan)} · ${p.arah === 'Pergi' ? 'BJM → BJB' : 'BJB → BJM'}</span>
           <span class="seg-card__ruas">${esc(p.jenis_kerusakan)} · ${esc(p.segmen_km)}</span>
-          <span class="seg-card__meta">${esc(p.kecamatan)}${n ? ` · ${n} fasilitas ≤ 100 m` : ''}</span>
+          <span class="seg-card__meta">${esc(p.wilayah)}${n ? ` · ${n} fasilitas ≤ 50 m` : ''}</span>
         </span>
         <span class="seg-card__score seg-card__score--word">${esc(p.tingkat_kerusakan)}</span>
       </button>`;
@@ -227,7 +223,7 @@
     shownFasilitas = kind === 'fasilitas' ? p.id_fasilitas : null;
     const back = geo.pos ? '<button type="button" class="btn-link near-back" data-near>← Kerusakan di sekitar kamu</button>' : '';
     $('#tab-detail').dataset.view = kind;
-    $('#tab-detail').innerHTML = back + { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML }[kind](p);
+    $('#tab-detail').innerHTML = back + { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML, alternatif: alternatifHTML, nonPublik: nonPublikHTML }[kind](p);
     switchTab('detail');
     markSelected();
     window.BRAnim?.detail();
@@ -278,9 +274,9 @@
   const goto = (kind, id, label) => `<button class="btn-link" data-goto="${kind}" data-id="${esc(id)}">${label}</button>`;
   const coordRow = (id) => { const [lon, lat] = coordOf[id]; return `<span class="mono">${lat.toFixed(6)}, ${lon.toFixed(6)}</span>`; };
 
-  // Daftar titik kerusakan yang terhubung (≤ 100 m) ke sebuah elemen/fasilitas
+  // Daftar titik kerusakan yang terhubung (≤ 50 m) ke sebuah elemen/fasilitas
   function titikList(links) {
-    if (!links?.length) return '<p class="empty">Tidak ada titik kerusakan dalam 100 m.</p>';
+    if (!links?.length) return '<p class="empty">Tidak ada titik kerusakan dalam 50 m.</p>';
     return `<ul class="mini-list">${links.map((h) => {
       const t = byId.titik[h.id_kerusakan];
       return `<li><i class="sw sw--${TINGKAT_CLS[t.tingkat_kerusakan]}"></i>
@@ -301,7 +297,7 @@
       ${rows([
         ['ID Kerusakan', `<span class="mono">${esc(p.id_kerusakan)}</span>`],
         ['Arah Lintasan', arahLabel(p.arah)],
-        ['Wilayah', esc(p.kecamatan)],
+        ['Wilayah', esc(p.wilayah)],
         ['Alamat', esc(p.alamat)],
         ['Jenis Kerusakan', `${esc(p.jenis_kerusakan)} <span class="mono">(label manual)</span>`],
         ['Prediksi Model', ml],
@@ -310,8 +306,8 @@
         ['Elemen Terdekat', p.id_elemen_terdekat
           ? `${goto('elemen', p.id_elemen_terdekat, esc(p.jenis_elemen_terdekat))} <span class="mono">${m(p.jarak_elemen_m)}</span>`
           : 'Tidak ada'],
-        ['Elemen ≤ 100 m', esc(p.elemen_100m || 'Tidak ada')],
-        ['Fasilitas ≤ 100 m', fas.length
+        ['Elemen ≤ 50 m', esc(p.elemen_50m || 'Tidak ada')],
+        ['Fasilitas ≤ 50 m', fas.length
           ? fas.map((h) => `${goto('fasilitas', h.id_fasilitas, esc(byId.fasilitas[h.id_fasilitas]?.nama || h.id_fasilitas))} <span class="mono">${m(h.jarak_m)}</span>`).join('<br>')
           : 'Tidak ada'],
         ['Koordinat (lat, lon)', coordRow(p.id_kerusakan)],
@@ -328,28 +324,29 @@
         ['ID Elemen', `<span class="mono">${esc(p.id_elemen)}</span>`],
         ['Jenis', esc(p.jenis_label)],
         p.kelas && ['Kelas Jalan', esc(p.kelas)],
-        ['Kerusakan ≤ 100 m', `<span class="mono">${esc(p.n_kerusakan_100m)}</span> titik (pergi ${esc(p.n_pergi)}, pulang ${esc(p.n_pulang)})`],
+        ['Wilayah', esc(p.wilayah)],
+        ['Kerusakan ≤ 50 m', `<span class="mono">${esc(p.n_kerusakan_50m)}</span> titik (pergi ${esc(p.n_pergi)}, pulang ${esc(p.n_pulang)})`],
         ['Sumber', `<span class="mono">${esc(p.sumber)}</span>`],
         ['Koordinat (lat, lon)', `<span class="mono">${esc(p.lat)}, ${esc(p.lon)}</span>`],
       ])}
-      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 100 m (${(titikByElemen[p.id_elemen] || []).length})</p>
+      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 50 m (${(titikByElemen[p.id_elemen] || []).length})</p>
       ${titikList(titikByElemen[p.id_elemen])}`;
   }
 
   function fasilitasHTML(p) {
-    const dekat = p.jml_rusak_100m > 0;
+    const dekat = p.jml_rusak_50m > 0;
     const maps = /^https:\/\//.test(p.link_maps || '') ? `<a href="${esc(p.link_maps)}" target="_blank" rel="noopener">Buka di Google Maps</a>` : null;
     return `
-      <div class="detail-head"><span class="badge badge--${p.jml_berat_100m ? 'berat' : dekat ? 'sedang' : 'ringan'}">${esc(p.status_100m)}</span></div>
+      <div class="detail-head"><span class="badge badge--${p.jml_berat_50m ? 'berat' : dekat ? 'sedang' : 'ringan'}">${esc(p.status_50m)}</span></div>
       <h3 class="detail-title">${esc(p.nama)}</h3>
       ${rows([
         ['ID Fasilitas', `<span class="mono">${esc(p.id_fasilitas)}</span>`],
         ['Kategori', esc(p.kategori)],
-        ['Kelompok Bangunan', esc(kelompokOf[p.id_fasilitas])],
+        ['Kelompok Bangunan', esc(p.kelompok_bangunan)],
         ['Sisi Jalan', arahLabel(p.arah)],
-        ['Wilayah', esc(p.kecamatan)],
+        ['Wilayah', esc(p.wilayah)],
         ['Alamat', esc(p.alamat)],
-        ['Kerusakan ≤ 100 m', `<span class="mono">${esc(p.jml_rusak_100m)}</span> titik (berat ${esc(p.jml_berat_100m)}, sedang ${esc(p.jml_sedang)}, ringan ${esc(p.jml_ringan)})`],
+        ['Kerusakan ≤ 50 m', `<span class="mono">${esc(p.jml_rusak_50m)}</span> titik (berat ${esc(p.jml_berat_50m)}, sedang ${esc(p.jml_sedang)}, ringan ${esc(p.jml_ringan)})`],
         ['Di Sisi yang Sama', `<span class="mono">${esc(p.jml_rusak_sama_arah)}</span> titik`],
         ['Kerusakan Terdekat', p.id_rusak_terdekat
           ? `${goto('titik', p.id_rusak_terdekat, `<span class="mono">${esc(p.id_rusak_terdekat)}</span>`)} <span class="mono">${m(p.jarak_terdekat_m)}</span>`
@@ -358,8 +355,39 @@
         maps && ['Lokasi', maps],
         p.catatan && ['Catatan', esc(p.catatan)],
       ])}
-      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 100 m (${(titikByFas[p.id_fasilitas] || []).length})</p>
+      <p class="panel__title" style="margin-top:14px">Titik Kerusakan ≤ 50 m (${(titikByFas[p.id_fasilitas] || []).length})</p>
       ${titikList(titikByFas[p.id_fasilitas])}`;
+  }
+
+  // Rute pengganti bila satu ruas Jl. A. Yani ditutup (id_tutup = ruas yang ditutup)
+  function alternatifHTML(p) {
+    const km = (x) => fmtDist(Number(x));
+    const jalan = String(p.nama_jalan || '').split(';').map((s) => s.trim()).filter((s) => s && !/^\(tanpa nama/.test(s));
+    return `
+      <div class="detail-head"><span class="badge badge--alt">Jalan Alternatif</span></div>
+      <h3 class="detail-title">Rute pengganti ${esc(p.id_tutup)}</h3>
+      ${rows([
+        ['Ruas Ditutup', `<span class="mono">${esc(p.id_tutup)}</span>`],
+        ['Arah', arahLabel(p.arah)],
+        ['Panjang Ruas Asli', `<span class="mono">${km(p.panjang_asli_m)}</span>`],
+        ['Panjang Rute Alternatif', `<span class="mono">${km(p.panjang_alt_m)}</span>`],
+        ['Tambahan Jarak', `<span class="mono">+${km(p.tambahan_m)}</span> (${Math.round(p.tambahan_persen).toLocaleString('id-ID')}% lebih jauh)`],
+        ['Jarak Pendekatan', `<span class="mono">${km(p.pendekatan_m)}</span> sebelum dan sesudah ruas`],
+        ['Melewati', jalan.length ? [...new Set(jalan)].map(esc).join(', ') : 'Jalan tanpa nama'],
+      ])}`;
+  }
+
+  function nonPublikHTML(p) {
+    return `
+      <div class="detail-head"><span class="badge badge--alt">Bangunan Non Publik</span></div>
+      <h3 class="detail-title">${esc(p.nama)}</h3>
+      ${rows([
+        ['ID', `<span class="mono">${esc(p.id_fasilitas)}</span>`],
+        ['Kelompok Bangunan', esc(p.kelompok_bangunan)],
+        ['Sisi Jalan', arahLabel(p.arah)],
+        ['Wilayah', esc(p.wilayah)],
+        ['Alamat', esc(p.alamat)],
+      ])}`;
   }
 
   // Selecting from the list or a link: focus on the map, then open the detail.
@@ -427,6 +455,7 @@
   // watchPosition terus memperbarui posisi (berguna saat berjalan/berkendara); tombol yang sama mematikannya
   function toggleLocate() {
     if (geo.watch !== null) { stopLocate(); return; }
+    hideLocateHint();
     if (!window.isSecureContext || !navigator.geolocation) {
       geoMessage('Fitur lokasi butuh koneksi HTTPS dan browser yang mendukung geolokasi.');
       return;
@@ -439,7 +468,9 @@
       geo.pos = pos;
       geo.acc = Math.round(p.coords.accuracy);
       BRMap.setLocateState('on');
-      BRMap.showMe(pos, geo.acc, geo.radius, { fit: first, pad: padding3d() });
+      // Pengguna yang jauh dari koridor (misalnya di kota lain) tidak dibawa keluar dari peta A. Yani
+      const dekat = first && D.titik.features.some((f) => distance(pos, f.geometry.coordinates) < 20000);
+      BRMap.showMe(pos, geo.acc, geo.radius, { fit: dekat, pad: padding3d() });
       if (first) { first = false; showNearby(); }
       else if (moved && nearbyShown()) showNearby({ quiet: true });
     }, (err) => {
@@ -450,6 +481,36 @@
         3: 'Mencari lokasi terlalu lama. Coba lagi, sebaiknya di tempat terbuka.',
       }[err.code] || 'Lokasi tidak bisa ditentukan.');
     }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+  }
+
+  const startLocate = () => { if (geo.watch === null) toggleLocate(); else if (geo.pos) showNearby(); };
+
+  // Ajakan memakai lokasi: muncul sekali saat peta pertama terlihat. Browser baru menampilkan permintaan
+  // izinnya setelah pengguna menekan "Izinkan lokasi", jadi pengguna tahu dulu untuk apa lokasinya dipakai.
+  function setupLocateHint() {
+    const hint = $('#locate-hint');
+    let skip = false;
+    try { skip = sessionStorage.getItem('br-locate-hint') === 'off'; } catch {}
+    if (skip || !navigator.geolocation || !window.isSecureContext) return;
+    const show = async () => {
+      if (geo.watch !== null) return;
+      try { if ((await navigator.permissions?.query({ name: 'geolocation' }))?.state === 'denied') return; } catch {}
+      hint.hidden = false;
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(show, 800); }
+    }, { threshold: 0.35 });
+    io.observe($('.workspace'));
+    hint.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hint]');
+      if (!b) return;
+      hideLocateHint();
+      if (b.dataset.hint === 'allow') startLocate();
+    });
+  }
+  function hideLocateHint() {
+    $('#locate-hint').hidden = true;
+    try { sessionStorage.setItem('br-locate-hint', 'off'); } catch {}
   }
 
   function stopLocate() {
@@ -577,6 +638,12 @@
       sel?.addEventListener('change', () => set(sel.value));
     });
     $('#f-wilayah').addEventListener('change', (e) => { state.wilayah = e.target.value; apply(); });
+    $('#filter-reset').addEventListener('click', resetFilters);
+    $('#hero-locate').addEventListener('click', () => {
+      $('#peta').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      startLocate();
+    });
+    setupLocateHint();
     let t;
     $('#f-search').addEventListener('input', (e) => {
       clearTimeout(t);

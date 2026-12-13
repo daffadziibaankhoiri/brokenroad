@@ -1,11 +1,37 @@
 [
   {
+    "file": "Bangunan_Non_Publik.geojson",
+    "layer": "Bangunan_Non_Publik",
+    "geometri": "Point",
+    "jumlah_fitur": 1,
+    "kolom": [
+      "id_fasilitas",
+      "nama",
+      "kelompok_bangunan",
+      "arah",
+      "kecamatan",
+      "alamat",
+      "wilayah"
+    ]
+  },
+  {
+    "file": "Batas_Wilayah.geojson",
+    "layer": "Batas_Wilayah",
+    "geometri": "MultiPolygon",
+    "jumlah_fitur": 7,
+    "kolom": [
+      "wilayah",
+      "n_kerusakan",
+      "n_fasilitas",
+      "n_elemen"
+    ]
+  },
+  {
     "file": "Elemen_Jaringan.geojson",
     "layer": "Elemen_Jaringan",
     "geometri": "Point",
-    "jumlah_fitur": 110,
+    "jumlah_fitur": 172,
     "kolom": [
-      "fid",
       "id_elemen",
       "jenis",
       "jenis_label",
@@ -14,18 +40,18 @@
       "sumber",
       "lat",
       "lon",
-      "n_kerusakan_100m",
+      "n_kerusakan_50m",
       "n_pergi",
-      "n_pulang"
+      "n_pulang",
+      "wilayah"
     ]
   },
   {
     "file": "Fasilitas_Publik.geojson",
     "layer": "Fasilitas_Publik",
     "geometri": "Point",
-    "jumlah_fitur": 106,
+    "jumlah_fitur": 44,
     "kolom": [
-      "fid",
       "id_fasilitas",
       "nama",
       "kategori",
@@ -36,59 +62,77 @@
       "catatan",
       "lat",
       "lon",
-      "status_100m",
-      "jml_rusak_100m",
+      "status_50m",
+      "jml_rusak_50m",
       "jml_ringan",
       "jml_sedang",
-      "jml_berat_100m",
+      "jml_berat_50m",
       "jarak_terdekat_m",
       "id_rusak_terdekat",
       "jarak_berat_terdekat_m",
       "jml_rusak_sama_arah",
-      "status_100m_sama_arah"
+      "status_50m_sama_arah",
+      "wilayah",
+      "kelompok_bangunan"
     ]
   },
   {
     "file": "Hubungan_Kerusakan_Elemen.geojson",
     "layer": "Hubungan_Kerusakan_Elemen",
-    "geometri": "Line",
-    "jumlah_fitur": 275,
+    "geometri": "LineString",
+    "jumlah_fitur": 266,
     "kolom": [
-      "fid",
       "id_kerusakan",
       "id_elemen",
       "jenis_label",
-      "jarak_m"
+      "jarak_m",
+      "wilayah"
     ]
   },
   {
     "file": "Hubungan_Kerusakan_Fasilitas.geojson",
     "layer": "Hubungan_Kerusakan_Fasilitas",
-    "geometri": "Line",
-    "jumlah_fitur": 423,
+    "geometri": "LineString",
+    "jumlah_fitur": 25,
     "kolom": [
-      "fid",
       "id_fasilitas",
       "id_kerusakan",
       "jarak_m",
       "tingkat",
       "arah_fasilitas",
       "arah_kerusakan",
-      "lintas_jalur"
+      "lintas_jalur",
+      "wilayah"
     ]
   },
   {
     "file": "Jalan_AYani_OSM.geojson",
     "layer": "Jalan_AYani_OSM",
-    "geometri": "Line",
-    "jumlah_fitur": 58,
+    "geometri": "MultiLineString",
+    "jumlah_fitur": 60,
     "kolom": [
-      "fid",
       "osm_id",
       "nama",
       "highway",
       "oneway",
-      "panjang_m"
+      "panjang_m",
+      "wilayah"
+    ]
+  },
+  {
+    "file": "Jalan_Alternatif.geojson",
+    "layer": "Jalan_Alternatif",
+    "geometri": "LineString",
+    "jumlah_fitur": 19,
+    "kolom": [
+      "id_tutup",
+      "arah",
+      "panjang_alt_m",
+      "panjang_asli_m",
+      "tambahan_m",
+      "tambahan_persen",
+      "nama_jalan",
+      "pendekatan_m"
     ]
   },
   {
@@ -97,7 +141,6 @@
     "geometri": "Point",
     "jumlah_fitur": 502,
     "kolom": [
-      "fid",
       "id_kerusakan",
       "no_survei",
       "arah",
@@ -118,9 +161,9 @@
       "id_elemen_terdekat",
       "jenis_elemen_terdekat",
       "jarak_elemen_m",
-      "dekat_elemen_100m",
-      "n_elemen_100m",
-      "elemen_100m",
+      "dekat_elemen_50m",
+      "n_elemen_50m",
+      "elemen_50m",
       "tingkat_kerusakan",
       "jenis_manual",
       "tingkat_manual",
@@ -133,41 +176,42 @@
       "segmen_km",
       "skor_tingkat",
       "ml_sesuai_jenis",
-      "ml_sesuai_tingkat"
+      "ml_sesuai_tingkat",
+      "wilayah"
     ]
   },
   {
-    "file": "Zona_Elemen_100m.geojson",
-    "layer": "Zona_Elemen_100m",
+    "file": "Zona_Elemen_50m.geojson",
+    "layer": "Zona_Elemen_50m",
     "geometri": "Polygon",
-    "jumlah_fitur": 110,
+    "jumlah_fitur": 172,
     "kolom": [
-      "fid",
       "id_elemen",
       "jenis_label",
-      "n_kerusakan_100m"
+      "n_kerusakan_50m",
+      "wilayah"
     ]
   },
   {
-    "file": "Zona_Fasilitas_100m.geojson",
-    "layer": "Zona_Fasilitas_100m",
+    "file": "Zona_Fasilitas_50m.geojson",
+    "layer": "Zona_Fasilitas_50m",
     "geometri": "Polygon",
-    "jumlah_fitur": 106,
+    "jumlah_fitur": 44,
     "kolom": [
-      "fid",
       "id_fasilitas",
       "nama",
       "kategori",
-      "jml_rusak_100m",
+      "jml_rusak_50m",
       "jml_ringan",
       "jml_sedang",
-      "jml_berat"
+      "jml_berat",
+      "wilayah"
     ]
   },
   {
     "file": "rute_survei.geojson",
     "layer": "rute_survei",
-    "geometri": "Line",
+    "geometri": "LineString",
     "jumlah_fitur": 1,
     "kolom": [
       "fid",

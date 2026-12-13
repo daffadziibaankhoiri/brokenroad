@@ -7,6 +7,7 @@
     Berat: '#DC2626', Sedang: '#EA580C', Ringan: '#CA8A04',      // tingkat kerusakan
     jalan: '#94A3B8', elemen: '#E2E8F0', fasilitas: '#7C3AED',
     hubElemen: '#FBBF24', hubFasilitas: '#A78BFA',
+    alternatif: '#22D3EE', batas: '#CBD5E1', nonPublik: '#64748B',
   };
   const RADIUS = { Ringan: 6, Sedang: 9, Berat: 12 };
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
@@ -29,6 +30,8 @@
   };
 
   let map, base, corridorBounds, onSelect, onZoom, ring;
+  let wilayahDipilih = '', altDipilih = null;
+  const perWilayah = {};        // wilayah → { titik, berat, fasilitas, elemen }, dihitung dari kolom wilayah
   let me = null;                // penanda lokasi pengguna: { dot, acc, area }
   const layers = {};
   const index = { titik: {}, elemen: {}, fasilitas: {} };
@@ -46,6 +49,7 @@
     map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([-3.39, 114.67], 12);
     setBasemap('dark');
 
+    map.createPane('batasPane').style.zIndex = 402;
     map.createPane('zonePane').style.zIndex = 405;
     map.createPane('roadPane').style.zIndex = 410;
     map.createPane('linkPane').style.zIndex = 420;
@@ -59,6 +63,11 @@
     layers.zonaFasilitas = L.geoJSON(null, { pane: 'zonePane', interactive: false,
       style: { color: COLOR.fasilitas, weight: 1, fillOpacity: 0.08 } });
     layers.hubungan = L.layerGroup();
+    // Batas wilayah: garis putus-putus tipis; wilayah yang sedang difilter ditebalkan (markWilayah)
+    layers.batas = L.geoJSON(null, { pane: 'batasPane', style: batasStyle,
+      onEachFeature: (f, l) => l.bindTooltip(() => batasTip(f.properties.wilayah), { className: 'tip', sticky: true }) });
+    layers.alternatif = L.geoJSON(null, { pane: 'roadPane', style: altStyle, onEachFeature: bindAlt });
+    layers.nonPublik = L.layerGroup();
     layers.titik = L.geoJSON(null, {
       pane: 'titikPane', style: titikStyle,
       pointToLayer: (f, ll) => L.circleMarker(ll, { pane: 'titikPane' }),
@@ -79,6 +88,38 @@
     if (base) map.removeLayer(base);
     const [url, attribution, maxNativeZoom] = BASEMAPS[key];
     base = L.tileLayer(url, { attribution, maxZoom: 19, maxNativeZoom }).addTo(map);
+  }
+
+  // ---------- batas wilayah & jalan alternatif ----------
+  function batasStyle(f) {
+    const on = f.properties.wilayah === wilayahDipilih;
+    return { color: on ? '#F59E0B' : COLOR.batas, weight: on ? 2.5 : 1.2, opacity: on ? 0.95 : 0.6, dashArray: on ? null : '6, 5',
+      fillColor: on ? '#F59E0B' : COLOR.batas, fillOpacity: on ? 0.08 : 0.02 };
+  }
+  function batasTip(w) {
+    const n = perWilayah[w] || { titik: 0, berat: 0, fasilitas: 0, elemen: 0 };
+    return `<b>${esc(w)}</b><br>${n.titik} titik rusak (berat ${n.berat}) · ${n.fasilitas} fasilitas · ${n.elemen} elemen`;
+  }
+  function markWilayah(w) {
+    wilayahDipilih = w || '';
+    layers.batas.setStyle(batasStyle);
+  }
+
+  const altStyle = (f) => ({ color: COLOR.alternatif, weight: f === altDipilih?.feature ? 7 : 4, opacity: f === altDipilih?.feature ? 1 : 0.8,
+    lineCap: 'round', lineJoin: 'round' });
+  function bindAlt(f, layer) {
+    const p = f.properties;
+    const km = (x) => (x < 1000 ? `${Math.round(x)} m` : `${(x / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} km`);
+    layer.bindTooltip(`<b>Jalan alternatif ${esc(p.id_tutup)}</b> · ${esc(p.arah)}<br>${km(p.panjang_alt_m)} (ruas asli ${km(p.panjang_asli_m)}, +${km(p.tambahan_m)})`,
+      { className: 'tip', sticky: true });
+    layer.on('click', () => {
+      const prev = altDipilih;
+      altDipilih = layer;
+      if (prev) layers.alternatif.resetStyle(prev);
+      layers.alternatif.resetStyle(layer);
+      layer.bringToFront();
+      onSelect('alternatif', p);
+    });
   }
 
   // ---------- binding per feature ----------
@@ -203,7 +244,7 @@
     d.elemen.features.forEach((f) => {
       const p = f.properties;
       const m = iconMarker(f, 'ej-icon', EJ_CODE[p.jenis_label] || '•')
-        .bindTooltip(`<b>${esc(p.nama || p.jenis_label)}</b><br>${esc(p.jenis_label)} · ${esc(p.n_kerusakan_100m)} titik rusak ≤ 100 m`, { className: 'tip', direction: 'top' })
+        .bindTooltip(`<b>${esc(p.nama || p.jenis_label)}</b><br>${esc(p.jenis_label)} · ${esc(p.n_kerusakan_50m)} titik rusak ≤ 50 m`, { className: 'tip', direction: 'top' })
         .on('click', () => { mark(m); onSelect('elemen', p); })
         .addTo(layers.elemen);
       index.elemen[p.id_elemen] = m;
@@ -211,18 +252,33 @@
     d.fasilitas.features.forEach((f) => {
       const p = f.properties;
       const m = iconMarker(f, 'fp-icon', FP_CODE[p.kategori] || '•')
-        .bindTooltip(`<b>${esc(p.nama)}</b><br>${esc(p.kategori)} · ${esc(p.jml_rusak_100m)} titik rusak ≤ 100 m`, { className: 'tip', direction: 'top' })
+        .bindTooltip(`<b>${esc(p.nama)}</b><br>${esc(p.kategori)} · ${esc(p.jml_rusak_50m)} titik rusak ≤ 50 m`, { className: 'tip', direction: 'top' })
         .on('click', () => { mark(m); onSelect('fasilitas', p); })
         .addTo(layers.fasilitas);
       index.fasilitas[p.id_fasilitas] = m;
     });
+    d.nonPublik.features.forEach((f) => {
+      const p = f.properties;
+      const m = iconMarker(f, 'np-icon', 'NP')
+        .bindTooltip(`<b>${esc(p.nama)}</b><br>Bangunan non publik · ${esc(p.kelompok_bangunan)}`, { className: 'tip', direction: 'top' })
+        .on('click', () => { mark(m); onSelect('nonPublik', p); })
+        .addTo(layers.nonPublik);
+    });
+
+    const add = (w, key, n = 1) => { (perWilayah[w] ||= { titik: 0, berat: 0, fasilitas: 0, elemen: 0 })[key] += n; };
+    d.titik.features.forEach(({ properties: p }) => { add(p.wilayah, 'titik'); if (p.tingkat_kerusakan === 'Berat') add(p.wilayah, 'berat'); });
+    d.fasilitas.features.forEach(({ properties: p }) => add(p.wilayah, 'fasilitas'));
+    d.elemen.features.forEach(({ properties: p }) => add(p.wilayah, 'elemen'));
 
     corridorBounds = layers.jalan.getBounds().pad(0.03);
     reset();
   }
 
-  // Data layer yang dimuat belakangan (zona 100 m), lihat loadLazy di app.js
-  function addLayerData(name, fc) { layers[name].addData(fc); }
+  // Data layer yang dimuat belakangan (zona 50 m, batas wilayah, jalan alternatif), lihat loadLazy di app.js
+  function addLayerData(name, fc) {
+    layers[name].addData(fc);
+    if (name === 'batas') markWilayah(wilayahDipilih);
+  }
 
   // Redraws titik from the filtered features
   function setFiltered(titikFeatures) {
@@ -262,6 +318,7 @@
   function toggle(name, on) {
     const l = layers[name];
     if (on) l.addTo(map); else map.removeLayer(l);
+    if (!on && name === 'alternatif' && altDipilih) { const a = altDipilih; altDipilih = null; layers.alternatif.resetStyle(a); }
   }
 
   function reset() { if (corridorBounds) map.flyToBounds(corridorBounds, { duration: 0.8 }); }
@@ -286,7 +343,9 @@
         <h4>Garis</h4>
         <div class="row">${line(COLOR.jalan)} Jl. A. Yani (OSM)</div>
         <div class="row">${dash(COLOR.hubElemen)} Hubungan ke elemen</div>
-        <div class="row">${dash(COLOR.hubFasilitas)} Hubungan ke fasilitas</div>`;
+        <div class="row">${dash(COLOR.hubFasilitas)} Hubungan ke fasilitas</div>
+        <div class="row">${line(COLOR.alternatif)} Jalan alternatif</div>
+        <div class="row">${dash(COLOR.batas)} Batas wilayah</div>`;
       L.DomEvent.disableClickPropagation(el);
       return el;
     };
@@ -353,6 +412,6 @@
   }
 
   window.BRMap = { init, setData, setFiltered, focus, toggle, setBasemap, reset, view, setView, fotoUrl, COLOR,
-    popupHTML: titikPopup, neighbor, addLayerData, PLACEHOLDER,
+    popupHTML: titikPopup, neighbor, addLayerData, markWilayah, PLACEHOLDER,
     setLocateHandler, setLocateState, showMe, clearMe };
 })();

@@ -52,7 +52,13 @@
             <div><dt>Titik kerusakan</dt><dd class="mono" id="kpi-titik">–</dd></div>
             <div class="metrics__alert"><dt>Kerusakan berat</dt><dd class="mono" id="kpi-berat">–</dd></div>
           </dl>
-          <a href="#peta" class="btn-primary">Buka peta interaktif</a>
+          <div class="hero__actions">
+            <a href="#peta" class="btn-primary">Buka peta interaktif</a>
+            <button type="button" class="btn-ghost btn-locate" id="hero-locate">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              Cek kerusakan di sekitarmu
+            </button>
+          </div>
         </div>
 
         <div class="hero__stage">
@@ -123,9 +129,11 @@
             <option>Kertak Hanyar</option>
             <option>Gambut</option>
             <option>Liang Anggang</option>
+            <option>Landasan Ulin</option>
           </select>
           <input id="f-search" class="input input--search" type="search" placeholder="Cari ID (PG-012), jenis, atau alamat" aria-label="Cari ID kerusakan, jenis, atau alamat">
         </div>
+        <button type="button" class="filter-reset" id="filter-reset" hidden>Hapus filter</button>
       </div>
 
       <div class="workspace">
@@ -135,14 +143,17 @@
           <label class="layer-row"><input type="checkbox" data-layer="titik" checked><i class="lg-dot"></i>Titik Kerusakan</label>
           <label class="layer-row"><input type="checkbox" data-layer="jalan" checked><i class="lg-line"></i>Jl. A. Yani (OSM)</label>
           <label class="layer-row"><input type="checkbox" data-layer="elemen"><i class="lg-sq"></i>Elemen Jaringan</label>
-          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaElemen" data-parent="elemen">Zona 100 m</label>
+          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaElemen" data-parent="elemen">Zona 50 m</label>
           <label class="layer-row"><input type="checkbox" data-layer="fasilitas"><i class="lg-ring"></i>Fasilitas Publik</label>
-          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaFasilitas" data-parent="fasilitas">Zona 100 m</label>
+          <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="zonaFasilitas" data-parent="fasilitas">Zona 50 m</label>
           <button type="button" class="btn-3d" id="btn-3d" aria-pressed="false" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v9m0 0l8-4.5M12 12l-8-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             <span class="btn-3d__on">Lihat bangunan 3D</span><span class="btn-3d__off">Kembali ke peta 2D</span>
           </button>
-          <label class="layer-row"><input type="checkbox" data-layer="hubungan"><i class="lg-dash"></i>Hubungan ≤ 100 m</label>
+          <label class="layer-row"><input type="checkbox" data-layer="hubungan"><i class="lg-dash"></i>Hubungan ≤ 50 m</label>
+          <label class="layer-row"><input type="checkbox" data-layer="nonPublik"><i class="lg-np"></i>Bangunan Non Publik</label>
+          <label class="layer-row"><input type="checkbox" data-layer="alternatif"><i class="lg-alt"></i>Jalan Alternatif</label>
+          <label class="layer-row"><input type="checkbox" data-layer="batas"><i class="lg-batas"></i>Batas Wilayah</label>
 
           <h3 class="panel__title" id="h-basemap">Peta Dasar</h3>
           <label class="layer-row"><input type="radio" name="basemap" value="light">Light Gray (Esri Canvas)</label>
@@ -156,6 +167,14 @@
           <div id="map3d" role="application" aria-label="Peta 3D bangunan fasilitas publik" hidden></div>
           <div id="map-loading" class="map-loading" role="status">Memuat data peta...</div>
           <div id="map-error" class="map-error" hidden></div>
+          <div class="locate-hint" id="locate-hint" role="dialog" aria-labelledby="lh-title" hidden>
+            <p class="locate-hint__title" id="lh-title">Lihat kerusakan di sekitarmu</p>
+            <p class="locate-hint__text">Izinkan akses lokasi untuk menampilkan titik rusak terdekat dari posisimu. Lokasimu hanya dipakai di browser ini, tidak dikirim ke server.</p>
+            <div class="locate-hint__actions">
+              <button type="button" class="btn-sm btn-sm--primary" data-hint="allow">Izinkan lokasi</button>
+              <button type="button" class="btn-sm" data-hint="later">Nanti saja</button>
+            </div>
+          </div>
         </div>
 
         <!-- Kolom kanan: daftar & detail -->
@@ -193,7 +212,7 @@
         <ul>
           <li>Survei lapangan koridor Jl. A. Yani (pergi–pulang)</li>
           <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (QuickOSM)</li>
-          <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
+          <li>Analisis jarak 50 m, rute alternatif, dan ekspor GeoJSON dari QGIS 3.x</li>
         </ul>
       </div>
     </div>

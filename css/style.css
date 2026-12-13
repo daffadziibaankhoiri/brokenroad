@@ -209,6 +209,26 @@ select.input option { background: #0F172A; color: var(--ink); }
 }
 .input--search { min-width: 260px; }
 .filter-bar .filter-select { display: none; } /* hanya dipakai di ponsel, menggantikan pill. Dua kelas agar menang atas select.input base-select */
+.filter-label { color: #CBD5E1; }
+/* Isian solid: tombol tidak lagi tembus pandang ke gradasi kaca di belakangnya */
+.filter-bar .pill:not(.active), .filter-bar .input { background: #1B2437; border-color: #334155; }
+.filter-bar .pill:not(.active):hover, .filter-bar .input:hover { background: #253149; border-color: #475569; }
+.filter-bar .pill:not(.active):active { background: #2D3A55; }
+/* Filter yang menyaring (bukan "Semua") memakai warna: amber untuk arah, warna tingkat untuk tingkat,
+   sehingga sekilas terlihat data sedang disaring dan oleh apa */
+.filter-group[data-filter="arah"] .pill.active:not([data-value=""]) { background: var(--amber); border-color: var(--amber); color: var(--night); }
+.filter-group[data-filter="tingkat"] .pill.active[data-value="Berat"]  { background: var(--berat);  border-color: var(--berat);  color: var(--night); }
+.filter-group[data-filter="tingkat"] .pill.active[data-value="Sedang"] { background: var(--sedang); border-color: var(--sedang); color: var(--night); }
+.filter-group[data-filter="tingkat"] .pill.active[data-value="Ringan"] { background: var(--ringan); border-color: var(--ringan); color: var(--night); }
+.filter-group .pill.active:not([data-value=""]):hover { filter: brightness(1.08); }
+.filter-group .pill.active .sw { background: var(--night); }
+.filter-group.is-set .filter-label { color: var(--amber-ink); }
+.filter-bar .input.is-set { border-color: var(--amber); background: #3A3531; }
+.filter-bar.is-filtered { box-shadow: var(--glass-edge), 0 0 0 1px rgba(245, 158, 11, .55); }
+.filter-reset { align-self: center; margin-left: auto; font: 600 13px var(--f-body); color: var(--amber-ink); background: none; border: 0;
+  padding: 6px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.filter-reset:hover { color: #fff; }
+.filter-reset[hidden] { display: none; }
 
 /* ---------- Workspace: peta penuh + dua panel di atasnya ---------- */
 .workspace { position: relative; height: max(680px, calc(100vh - 110px)); border-radius: 32px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: var(--glass-edge); }
@@ -306,6 +326,9 @@ select.input option { background: #0F172A; color: var(--ink); }
 .lg-sq { width: 10px; height: 10px; background: var(--night); border: 1px solid var(--amber); transform: rotate(45deg); }
 .lg-ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #A78BFA; background: rgba(167, 139, 250, .2); }
 .lg-dash { width: 16px; border-top: 3px dashed #A78BFA; }
+.lg-np { width: 12px; height: 12px; border-radius: 50%; background: #64748B; border: 2px solid #fff; }
+.lg-alt { width: 16px; height: 4px; border-radius: 2px; background: #22D3EE; }
+.lg-batas { width: 14px; height: 10px; border: 1.5px dashed #CBD5E1; border-radius: 2px; }
 
 .tabs { display: flex; border-bottom: 1px solid var(--line); }
 .tab { flex: 1; font: 600 13px var(--f-body); color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 8px; }
@@ -384,6 +407,28 @@ select.input option { background: #0F172A; color: var(--ink); }
 .locate__btn:active { background: #1E2A42; }
 .locate__btn[data-state="on"] { color: #60A5FA; }
 .locate__btn[data-state="loading"] svg { opacity: .55; }
+/* Ajakan memakai lokasi di atas peta */
+.locate-hint { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; z-index: 1001; width: min(380px, calc(100% - 32px));
+  padding: 16px 18px; border-radius: 18px; background: rgba(15, 16, 22, .88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid var(--line-strong); box-shadow: var(--lift); }
+.locate-hint[hidden] { display: none; }
+.locate-hint__title { margin: 0 0 4px; font: 600 16px var(--f-head); color: var(--ink); }
+.locate-hint__title::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%;
+  background: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, .3); vertical-align: 1px; }
+.locate-hint__text { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.locate-hint__actions { display: flex; gap: 8px; }
+.btn-sm { font: 600 13px var(--f-body); color: var(--ink); background: var(--fill); border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: background .15s; }
+.btn-sm:hover { background: var(--surface-hi); }
+.btn-sm--primary { color: var(--night); background: var(--amber); border-color: var(--amber); }
+.btn-sm--primary:hover { background: var(--amber-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .locate-hint:not([hidden]) { animation: hint-in .35s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes hint-in { from { opacity: 0; translate: -50% 12px; } }
+}
+/* dua kelas: .btn-ghost (inline-block) ditulis lebih bawah dan akan menimpa bila selektornya setara */
+.btn-ghost.btn-locate { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; line-height: 1.2; }
+.btn-locate svg { color: #60A5FA; flex: none; display: block; }
 @media (pointer: coarse) { .locate__btn { width: 44px; height: 44px; } }
 .me-dot { position: relative; display: block; width: 18px; height: 18px; border-radius: 50%; background: #3B82F6;
   border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
@@ -450,11 +495,13 @@ select.input option { background: #0F172A; color: var(--ink); }
 .pop__step:disabled { opacity: .3; cursor: default; background: transparent; }
 .ej-icon { background: var(--night); color: var(--amber); border: 2px solid #fff; border-radius: 4px; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .fp-icon { background: #7C3AED; color: #fff; border: 2px solid #fff; border-radius: 50%; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.np-icon { background: #64748B; color: #fff; border: 2px solid #fff; border-radius: 50%; font: 700 8px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 
 /* ---------- Halaman Tentang Kami ---------- */
 .hero--page { padding: 64px 0 88px; }
 .hero--page h1 { max-width: 16ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 28px; }
+.hero__actions > * { display: inline-flex; align-items: center; justify-content: center; }
 .btn-ghost { display: inline-block; text-decoration: none; font: 600 15px var(--f-body); color: var(--ink); padding: 11px 20px; border-radius: 999px;
   background: var(--fill); border: 1px solid var(--line-strong); transition: background .15s; }
 .btn-ghost:hover { background: var(--surface-hi); }
@@ -571,6 +618,8 @@ select.input option { background: #0F172A; color: var(--ink); }
   .filter-bar .pill, .filter-bar .filter-label { display: none; }
   .filter-bar .filter-select { display: inline-flex; }
   .filter-bar select.input, .filter-bar .input--search { width: 100%; min-width: 0; }
+  .filter-reset { grid-column: 1 / -1; margin: 0 auto; }
+  .locate-hint { bottom: 56px; }   /* atribusi peta jadi dua baris di ponsel */
 
   /* peta mengisi sebagian besar layar; sisanya menyisakan area untuk menggulir halaman */
   .map-wrap { height: 70svh; min-height: 420px; max-height: 680px; }
@@ -612,5 +661,5 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* Squircle (continuous curvature) di semua sudut membulat. Bentuk bulat sempurna dikecualikan,
    karena squircle akan mengubah lingkaran menjadi kotak membulat. Browser tanpa dukungan tetap memakai border-radius biasa. */
 @supports (corner-shape: squircle) {
-  *:not(.avatar, .sw, .lg-dot, .lg-ring, .fp-icon, .legend .c, .leaflet-interactive, .me-dot) { corner-shape: squircle; }
+  *:not(.avatar, .sw, .lg-dot, .lg-ring, .lg-np, .fp-icon, .np-icon, .legend .c, .leaflet-interactive, .me-dot) { corner-shape: squircle; }
 }

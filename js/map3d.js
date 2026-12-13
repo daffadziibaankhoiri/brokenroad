@@ -1,6 +1,6 @@
 /* BrokenRoad: map3d.js
  * Tampilan 3D fasilitas publik. MapLibre GL menggambar peta yang bisa dimiringkan dan diputar,
- * three.js menggambar satu model bangunan per fasilitas sesuai kelompok_bangunan (data/kelompok_fasilitas.csv).
+ * three.js menggambar satu model bangunan per fasilitas sesuai kelompok_bangunan (kolom kelompok_bangunan di Fasilitas_Publik.geojson).
  * Model dibuat dari bentuk dasar (balok, silinder, kubah), jadi tidak ada file model terpisah.
  * Kedua library baru diunduh saat tampilan 3D pertama kali dibuka.
  * Exposes window.BRMap3D untuk app.js.
@@ -433,7 +433,7 @@
           map.triggerRepaint();
         }
         if (it) {
-          tip.innerHTML = `<b>${esc(it.p.nama)}</b><br>${esc(it.kelompok)} · ${esc(it.p.jml_rusak_100m)} titik rusak ≤ 100 m`;
+          tip.innerHTML = `<b>${esc(it.p.nama)}</b><br>${esc(it.kelompok)} · ${esc(it.p.jml_rusak_50m)} titik rusak ≤ 50 m`;
           tip.style.transform = `translate(${e.point.x + 14}px, ${e.point.y + 14}px)`;
         }
         tip.hidden = !it;

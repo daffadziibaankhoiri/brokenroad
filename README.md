@@ -50,10 +50,12 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 - 502 titik kerusakan dari survei lapangan bergeotag, lengkap dengan foto yang bisa diperbesar.
 - Jenis kerusakan (Lubang, Retak, Tambalan) dan tingkat kerusakan (Ringan, Sedang, Berat).
 - Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
-- 110 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 106 fasilitas publik, masing-masing dengan zona 100 m.
-- Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 100 m.
+- 172 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 44 fasilitas publik, masing-masing dengan zona 50 m.
+- Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 50 m.
+- 19 rute jalan alternatif bila satu ruas Jl. A. Yani ditutup, lengkap dengan panjang rute dan tambahan jaraknya.
+- Batas 7 wilayah kecamatan; wilayah yang dipilih di filter ikut disorot di peta.
 - Tombol **lokasi saya**: menampilkan posisi pengguna di peta dan daftar kerusakan dalam radius 200 m, 500 m, atau 1 km, diurutkan dari yang terdekat. Lokasi hanya diproses di browser dan tidak dikirim ke server.
-- Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, SPBU berkanopi, hotel bertingkat, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D (foto bisa diperbesar, panah sebelumnya/berikutnya per arah).
+- Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, halte, rumah sakit, kantor pemerintah, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D (foto bisa diperbesar, panah sebelumnya/berikutnya per arah).
 - Perbandingan label manual dengan prediksi model *machine learning* di setiap titik.
 
 ## Menjalankan WebGIS
@@ -88,15 +90,17 @@ Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom 
 | File | Isi | Fitur |
 |---|---|---|
 | `Titik_Kerusakan.geojson` | Titik survei: jenis, tingkat, foto, alamat, prediksi ML, elemen terdekat | 502 |
-| `Jalan_AYani_OSM.geojson` | Ruas Jl. A. Yani Km 0–24 dari OSM | 58 |
-| `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM) | 110 |
-| `Fasilitas_Publik.geojson` | Fasilitas umum di sepanjang koridor | 106 |
-| `Zona_Elemen_100m.geojson`, `Zona_Fasilitas_100m.geojson` | Buffer 100 m | 110, 106 |
-| `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 100 m | 275, 423 |
-| `kelompok_fasilitas.csv` | Kelompok bangunan tiap fasilitas (16 kelompok) untuk model 3D. Bukan dari QGIS; dicocokkan lewat `id_fasilitas` | 106 |
+| `Jalan_AYani_OSM.geojson` | Ruas Jl. A. Yani Km 0–24 dari OSM | 60 |
+| `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM) | 172 |
+| `Fasilitas_Publik.geojson` | Fasilitas publik di sepanjang koridor; kolom `kelompok_bangunan` menentukan model 3D | 44 |
+| `Bangunan_Non_Publik.geojson` | Bangunan di koridor yang bukan fasilitas publik | 1 |
+| `Zona_Elemen_50m.geojson`, `Zona_Fasilitas_50m.geojson` | Buffer 50 m | 172, 44 |
+| `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 50 m | 266, 25 |
+| `Jalan_Alternatif.geojson` | Rute pengganti untuk tiap ruas yang ditutup (`id_tutup`) | 19 |
+| `Batas_Wilayah.geojson` | Batas kecamatan yang dilalui koridor | 7 |
 | `rute_survei.geojson` | Rute survei, dipakai untuk mengurutkan tombol sebelumnya/berikutnya di popup (tidak digambar) | 1 |
 
-Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama. Fasilitas baru perlu ditambahkan juga ke `kelompok_fasilitas.csv`; tanpa baris di sana, model 3D-nya memakai bentuk kantor.
+Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama. Fasilitas tanpa `kelompok_bangunan` memakai model kantor di tampilan 3D.
 
 ## Machine learning
 
@@ -123,7 +127,7 @@ Kesalahan paling banyak terjadi antara tingkat **Ringan dan Sedang**, dan antara
 
 - **Credential:** tidak memakai API key atau password, jadi `.env` tidak diperlukan. Peta dasar 3D dari OpenFreeMap juga tanpa key.
 - **Database:** tidak dipakai. Semua data berupa file GeoJSON.
-- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`, dan `LAZY` untuk zona 100 m yang baru dimuat saat layernya dinyalakan). Hyperparameter ML berupa argumen `ml/train.py`.
+- **Konfigurasi:** daftar file data ada di `js/app.js` (objek `FILES`, dan `LAZY` untuk zona 50 m, batas wilayah, dan jalan alternatif yang baru dimuat saat layernya dinyalakan). Hyperparameter ML berupa argumen `ml/train.py`.
 - **Dependensi:** tidak ada instalasi. Leaflet 1.9.4 dan GSAP 3.12 dimuat dari CDN, begitu juga MapLibre GL 4.7 dan three.js r169 yang baru diunduh saat tampilan 3D dibuka, jadi cukup browser modern dan Python (atau server statis lain) untuk menjalankan server lokal. Dependensi script ML ada di `ml/requirements.txt`, ditambah PyTorch.
 
 ## Referensi
