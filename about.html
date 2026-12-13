@@ -67,7 +67,7 @@
           <ul class="check-list">
             <li>Melihat titik kerusakan beserta fotonya</li>
             <li>Menyaring per arah (pergi/pulang), tingkat kerusakan, atau wilayah</li>
-            <li>Melihat simpang, lampu lalu lintas, U-turn, dan fasilitas umum dalam 100 m dari kerusakan</li>
+            <li>Melihat simpang, lampu lalu lintas, U-turn, dan fasilitas umum dalam 50 m dari kerusakan</li>
             <li>Membandingkan label manual dengan prediksi model machine learning</li>
           </ul>
         </aside>
@@ -90,7 +90,7 @@
         <li class="card step reveal">
           <span class="step__num mono">02</span>
           <h3>Olah di QGIS</h3>
-          <p>Titik survei digabung dengan Jl. A. Yani dan elemen jaringan dari OpenStreetMap serta data fasilitas umum. QGIS dipakai untuk mencari elemen dan fasilitas dalam radius 100 m dari setiap titik.</p>
+          <p>Titik survei digabung dengan Jl. A. Yani dan elemen jaringan dari OpenStreetMap serta data fasilitas umum. QGIS dipakai untuk mencari elemen dan fasilitas dalam radius 50 m dari setiap titik.</p>
         </li>
         <li class="card step reveal">
           <span class="step__num mono">03</span>
@@ -105,16 +105,59 @@
           <li><b>Tingkat kerusakan</b><span>Ringan, sedang, atau berat</span></li>
           <li><b>Jenis kerusakan</b><span>Lubang, retak, atau tambalan</span></li>
           <li><b>Elemen jaringan terdekat</b><span>Simpang, lampu, U-turn, bundaran</span></li>
-          <li><b>Fasilitas umum ≤ 100 m</b><span>Kantor, toko, sekolah, ibadah</span></li>
+          <li><b>Fasilitas umum ≤ 50 m</b><span>Kantor, toko, sekolah, ibadah</span></li>
           <li><b>Prediksi model ML</b><span>Jenis, tingkat, dan keyakinannya</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- 03 Tim -->
+    <!-- 03 Peta cetak: layout A3 hasil QGIS, gambar WebP (640/1200/2600 px) -->
+    <section id="peta-cetak" class="container section">
+      <div class="section-head reveal">
+        <p class="section-head__index mono">03 · Peta cetak</p>
+        <h2>Peta hasil olahan QGIS.</h2>
+        <p class="section-head__sub">Lima layout A3: satu peta lengkap dan empat peta tematik. Klik peta untuk memperbesar.</p>
+      </div>
+      <div class="maps-print">
+        <figure class="card map-print map-print--main reveal">
+          <button type="button" class="map-print__btn" data-full="assets/layout/peta-utama-2600.webp" data-caption="Peta kerusakan Jalan A. Yani" aria-label="Perbesar peta: Peta kerusakan Jalan A. Yani">
+            <img src="assets/layout/peta-utama-1200.webp" srcset="assets/layout/peta-utama-640.webp 640w, assets/layout/peta-utama-1200.webp 1200w, assets/layout/peta-utama-2600.webp 2600w" sizes="(min-width: 961px) 64vw, calc(100vw - 48px)" width="1200" height="849" loading="lazy" decoding="async" alt="Layout peta A3: peta kerusakan jalan a. yani, Jalan A. Yani Km 0–24">
+          </button>
+          <figcaption><b>Peta kerusakan Jalan A. Yani</b>Semua layer dalam satu lembar: titik kerusakan, elemen jaringan, fasilitas publik, jalan alternatif, dan 7 wilayah, lengkap dengan tabel sumber data.</figcaption>
+        </figure>
+        <div class="maps-print__grid">
+        <figure class="card map-print reveal">
+          <button type="button" class="map-print__btn" data-full="assets/layout/peta-a-kerusakan-2600.webp" data-caption="Kerusakan jalan" aria-label="Perbesar peta: Kerusakan jalan">
+            <img src="assets/layout/peta-a-kerusakan-1200.webp" srcset="assets/layout/peta-a-kerusakan-640.webp 640w, assets/layout/peta-a-kerusakan-1200.webp 1200w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 48vw, calc(100vw - 48px)" width="1200" height="849" loading="lazy" decoding="async" alt="Layout peta A3: kerusakan jalan, Jalan A. Yani Km 0–24">
+          </button>
+          <figcaption><b>Kerusakan jalan</b>502 titik kerusakan menurut jenis dan tingkatnya.</figcaption>
+        </figure>
+        <figure class="card map-print reveal">
+          <button type="button" class="map-print__btn" data-full="assets/layout/peta-b-elemen-2600.webp" data-caption="Kerusakan dan elemen jaringan" aria-label="Perbesar peta: Kerusakan dan elemen jaringan">
+            <img src="assets/layout/peta-b-elemen-1200.webp" srcset="assets/layout/peta-b-elemen-640.webp 640w, assets/layout/peta-b-elemen-1200.webp 1200w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 48vw, calc(100vw - 48px)" width="1200" height="849" loading="lazy" decoding="async" alt="Layout peta A3: kerusakan dan elemen jaringan, Jalan A. Yani Km 0–24">
+          </button>
+          <figcaption><b>Kerusakan dan elemen jaringan</b>Persimpangan, lampu lalu lintas, putaran balik, dan bundaran dalam radius 50 m.</figcaption>
+        </figure>
+        <figure class="card map-print reveal">
+          <button type="button" class="map-print__btn" data-full="assets/layout/peta-c-fasilitas-2600.webp" data-caption="Kerusakan dan fasilitas publik" aria-label="Perbesar peta: Kerusakan dan fasilitas publik">
+            <img src="assets/layout/peta-c-fasilitas-1200.webp" srcset="assets/layout/peta-c-fasilitas-640.webp 640w, assets/layout/peta-c-fasilitas-1200.webp 1200w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 48vw, calc(100vw - 48px)" width="1200" height="849" loading="lazy" decoding="async" alt="Layout peta A3: kerusakan dan fasilitas publik, Jalan A. Yani Km 0–24">
+          </button>
+          <figcaption><b>Kerusakan dan fasilitas publik</b>Fasilitas publik yang punya titik kerusakan dalam radius 50 m.</figcaption>
+        </figure>
+        <figure class="card map-print reveal">
+          <button type="button" class="map-print__btn" data-full="assets/layout/peta-d-alternatif-2600.webp" data-caption="Kerusakan dan jalan alternatif" aria-label="Perbesar peta: Kerusakan dan jalan alternatif">
+            <img src="assets/layout/peta-d-alternatif-1200.webp" srcset="assets/layout/peta-d-alternatif-640.webp 640w, assets/layout/peta-d-alternatif-1200.webp 1200w" sizes="(min-width: 1181px) 24vw, (min-width: 761px) 48vw, calc(100vw - 48px)" width="1200" height="849" loading="lazy" decoding="async" alt="Layout peta A3: kerusakan dan jalan alternatif, Jalan A. Yani Km 0–24">
+          </button>
+          <figcaption><b>Kerusakan dan jalan alternatif</b>Rute pengganti bila ruas yang rusak ditutup untuk perbaikan.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Tim -->
     <section id="tim" class="container section">
       <div class="section-head reveal">
-        <p class="section-head__index mono">03 · Tim penyusun</p>
+        <p class="section-head__index mono">04 · Tim penyusun</p>
         <h2>Orang di balik peta.</h2>
       </div>
       <div class="people">
@@ -143,7 +186,7 @@
     <!-- 04 Catatan data -->
     <section class="container section">
       <div class="section-head reveal">
-        <p class="section-head__index mono">04 · Catatan data</p>
+        <p class="section-head__index mono">05 · Catatan data</p>
         <h2>Sumber dan batasannya.</h2>
       </div>
       <div class="notes">
@@ -153,7 +196,7 @@
             <li>Survei lapangan koridor Jl. A. Yani, pergi–pulang</li>
             <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (plugin QuickOSM)</li>
             <li>Fasilitas umum di sepanjang koridor, lokasinya dicek lewat Google Maps</li>
-            <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
+            <li>Analisis jarak 50 m dan ekspor GeoJSON dari QGIS 3.x</li>
           </ul>
         </div>
         <div class="card note note--warn reveal">
@@ -197,7 +240,7 @@
         <ul>
           <li>Survei lapangan koridor Jl. A. Yani (pergi–pulang)</li>
           <li>Jl. A. Yani &amp; elemen jaringan dari OpenStreetMap (QuickOSM)</li>
-          <li>Analisis jarak 100 m dan ekspor GeoJSON dari QGIS 3.x</li>
+          <li>Analisis jarak 50 m dan ekspor GeoJSON dari QGIS 3.x</li>
         </ul>
       </div>
     </div>
@@ -205,6 +248,14 @@
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <dialog class="lightbox lightbox--map" id="lightbox" aria-label="Peta diperbesar">
+    <figure class="lightbox__fig">
+      <img id="lightbox-img" alt="">
+      <figcaption><span id="lightbox-cap"></span> · <a id="lightbox-full" class="lightbox__full" href="#" target="_blank" rel="noopener">Buka ukuran penuh</a></figcaption>
+    </figure>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Tutup peta" autofocus>&times;</button>
+  </dialog>
   <script src="js/anim.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>

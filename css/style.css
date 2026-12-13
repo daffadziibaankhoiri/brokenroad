@@ -557,6 +557,29 @@ select.input option { background: #0F172A; color: var(--ink); }
 .note ul { margin: 0; padding-left: 18px; color: #CBD5E1; font-size: 14px; display: grid; gap: 6px; }
 .note--warn { box-shadow: inset 4px 0 0 var(--amber); }
 
+/* peta cetak (layout A3 dari QGIS): peta utama + keterangan, lalu empat peta tematik; klik untuk lightbox */
+.maps-print { display: grid; gap: 16px; }
+.maps-print__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.map-print { margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+.map-print__btn { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+.map-print__btn img { display: block; width: 100%; height: auto; aspect-ratio: 2600 / 1839; transition: opacity .2s; }
+.map-print__btn:hover img { opacity: .9; }
+.map-print__btn:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+.map-print figcaption { padding: 14px 18px 16px; font-size: 14px; color: #A8B3C4; }
+.map-print figcaption b { display: block; margin-bottom: 2px; color: #fff; font: 600 1rem var(--f-head); }
+.map-print--main { display: grid; grid-template-columns: 2fr 1fr; }
+.map-print--main .map-print__btn { border-bottom: 0; border-right: 1px solid var(--line); }
+.map-print--main figcaption { align-self: center; padding: 24px; font-size: 15px; }
+.map-print--main figcaption b { font-size: 1.3rem; margin-bottom: 8px; }
+@media (max-width: 1180px) { .maps-print__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 960px) {
+  .map-print--main { grid-template-columns: 1fr; }
+  .map-print--main .map-print__btn { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+/* lightbox peta: ukuran mengikuti rasio A3, latar putih seperti kertas */
+.lightbox--map .lightbox__fig img { width: auto; max-width: calc(100vw - 48px); max-height: 82vh; background: #fff; }
+.lightbox__full { color: var(--amber-ink); }
+
 .cta-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 32px; border-radius: 20px; color: #F8FAFC; }
 .cta-strip h2 { margin: 0 0 4px; }
 .cta-strip p { margin: 0; color: #94A3B8; font-style: italic; }
@@ -601,6 +624,7 @@ select.input option { background: #0F172A; color: var(--ink); }
   .factor-list { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
+  .maps-print__grid { grid-template-columns: 1fr; }
   .navbar { padding: 10px 16px; }
   .brand { font-size: 1.05rem; }
   .nav-links a { padding: 4px 8px; font-size: 12px; }
