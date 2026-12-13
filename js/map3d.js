@@ -1,6 +1,7 @@
 /* BrokenRoad: map3d.js
  * Tampilan 3D fasilitas publik. MapLibre GL menggambar peta yang bisa dimiringkan dan diputar,
- * three.js menggambar satu model bangunan per fasilitas sesuai kelompok_bangunan (kolom kelompok_bangunan di Fasilitas_Publik.geojson).
+ * three.js menggambar satu model bangunan per fasilitas sesuai kelompok_bangunan (kolom kelompok_bangunan di Fasilitas_Publik.geojson),
+ * ditambah model lampu lalu lintas dari Elemen_Jaringan dan zona 50 m fasilitas serta lampu lalu lintas.
  * Model dibuat dari bentuk dasar (balok, silinder, kubah), jadi tidak ada file model terpisah.
  * Kedua library baru diunduh saat tampilan 3D pertama kali dibuka.
  * Exposes window.BRMap3D untuk app.js.
@@ -26,6 +27,10 @@
   let titik = [];
   const titikById = {};
   let popup = null;               // popup titik kerusakan (isi sama dengan popup di peta 2D)
+  const lamps = [];               // lampu lalu lintas dari Elemen_Jaringan: { p, lngLat, group }
+  let lampGroup = null;
+  const ZONA_LAYERS = ['br-zona-fas-fill', 'br-zona-fas-line', 'br-zona-lampu-fill', 'br-zona-lampu-line'];
+  const EMPTY = { type: 'FeatureCollection', features: [] };
 
   // ---------- library ----------
   const loadScript = (src) => new Promise((ok, fail) => {
@@ -129,6 +134,21 @@
     return g;
   }
   const add = (g, ...parts) => { parts.forEach((p) => g.add(p)); return g; };
+  // Lampu lalu lintas: tiang di tepi jalan, lengan menjulur ke arah jalan (+z), kotak lampu merah-kuning-hijau.
+  // Diperbesar 1,6× saat dipasang supaya tetap terlihat di antara gedung saat peta diperkecil.
+  function trafficLight() {
+    const g = new THREE.Group(), lamp = (color, y) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.2, 16), new THREE.MeshBasicMaterial({ color }));
+      m.rotation.x = Math.PI / 2;
+      m.position.set(0, y, 6.05);
+      return m;
+    };
+    add(g, cyl(0.28, 0.34, 9, '#64748B', { seg: 10 }),
+      box(0.3, 0.3, 6, '#64748B', { y: 8.4, z: 3 }),
+      box(1.3, 3.2, 0.9, '#0F172A', { y: 4.9, z: 5.6 }),
+      lamp('#EF4444', 7.4), lamp('#F59E0B', 6.5), lamp('#22C55E', 5.6));
+    return g;
+  }
 
   // ---------- model per kelompok_bangunan. build(p) → [group, lebar (sejajar jalan), dalam] ----------
   const BRAND = [[/mandiri/i, '#FBBF24'], [/bni/i, '#F97316'], [/syariah/i, '#0D9488'], [/indonesia$/i, '#1E3A8A'], [/bca/i, '#1D4ED8'], [/bri/i, '#2563EB']];
@@ -292,30 +312,41 @@
   };
 
   // ---------- penempatan: menghadap jalan, tidak berdiri di badan jalan, tidak saling menumpuk ----------
-  function placeItems() {
-    const lat0 = data.fasilitas.features[0].geometry.coordinates[1];
-    const kx = 111320 * Math.cos((lat0 * Math.PI) / 180), ky = 110540;
-    const segs = [];
-    data.jalan.features.forEach((f) => {
-      const lines = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
-      lines.forEach((l) => { for (let i = 1; i < l.length; i++) segs.push([l[i - 1], l[i]]); });
+  // Segmen Jl. A. Yani dalam derajat; jarak dihitung dalam meter (e = timur, n = utara) relatif terhadap titik yang dicari
+  let road = null;
+  function nearestRoad(lon, lat) {
+    if (!road) {
+      const lat0 = data.fasilitas.features[0].geometry.coordinates[1];
+      road = { kx: 111320 * Math.cos((lat0 * Math.PI) / 180), ky: 110540, segs: [] };
+      data.jalan.features.forEach((f) => {
+        const lines = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
+        lines.forEach((l) => { for (let i = 1; i < l.length; i++) road.segs.push([l[i - 1], l[i]]); });
+      });
+    }
+    const { kx, ky } = road;
+    let best = { dist: Infinity };
+    road.segs.forEach(([a, b]) => {
+      const ax = (a[0] - lon) * kx, ay = (a[1] - lat) * ky, bx = (b[0] - lon) * kx, by = (b[1] - lat) * ky;
+      const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2));
+      const qe = ax + t * dx, qn = ay + t * dy, dist = Math.hypot(qe, qn);
+      if (dist < best.dist) best = { dist, qe, qn, se: dx, sn: dy };
     });
+    // arah hadap (fe, fn): dari titik ke jalan; kalau titiknya tepat di jalan, tegak lurus terhadap ruas
+    if (best.dist > 0.5) { best.fe = best.qe / best.dist; best.fn = best.qn / best.dist; }
+    else { const L = Math.hypot(best.se, best.sn); best.fe = -best.sn / L; best.fn = best.se / L; }
+    return best;
+  }
+
+  function placeItems() {
+    nearestRoad(0, 0);
+    const { kx, ky } = road;
     data.fasilitas.features.forEach((f) => {
       const p = f.properties, [lon, lat] = f.geometry.coordinates;
       const kelompok = data.kelompok[p.id_fasilitas] || 'Kantor Pemerintah';
       const [group, w, d] = MODELS[kelompok](p);
-      // titik jalan terdekat, dalam meter relatif terhadap fasilitas (e = timur, n = utara)
-      let best = { dist: Infinity };
-      segs.forEach(([a, b]) => {
-        const ax = (a[0] - lon) * kx, ay = (a[1] - lat) * ky, bx = (b[0] - lon) * kx, by = (b[1] - lat) * ky;
-        const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1;
-        const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2));
-        const qe = ax + t * dx, qn = ay + t * dy, dist = Math.hypot(qe, qn);
-        if (dist < best.dist) best = { dist, qe, qn, se: dx, sn: dy };
-      });
-      let fe, fn;                                    // arah hadap: dari bangunan ke jalan
-      if (best.dist > 0.5) { fe = best.qe / best.dist; fn = best.qn / best.dist; }
-      else { const L = Math.hypot(best.se, best.sn); fe = -best.sn / L; fn = best.se / L; }
+      const best = nearestRoad(lon, lat);
+      const { fe, fn } = best;                       // arah hadap: dari bangunan ke jalan
       // mundurkan bangunan dari sumbu jalan bila titiknya terlalu dekat (lebar jalan ±2 × 7 m)
       const setback = d / 2 + 10, push = best.dist < setback ? setback - best.dist : 0;
       const e = -fe * push, n = -fn * push;
@@ -331,6 +362,15 @@
       const r = Math.hypot(it.w, it.d) / 2;
       it.scale = Math.max(0.4, Math.min(1, (nn * 0.55) / r));
       it.radius = r * it.scale;
+    });
+    // lampu lalu lintas: tiangnya digeser ke tepi jalan (±9 m dari sumbu) dan lengannya menghadap jalan
+    (data.elemen?.features || []).filter((f) => f.properties.jenis === 'lampu_lalu_lintas').forEach((f) => {
+      const [lon, lat] = f.geometry.coordinates, best = nearestRoad(lon, lat);
+      const off = best.dist - 9, e = best.fe * off, n = best.fn * off;
+      const group = trafficLight();
+      group.rotation.y = Math.atan2(best.fe, -best.fn);
+      group.scale.setScalar(1.6);
+      lamps.push({ p: f.properties, group, lngLat: [lon + e / kx, lat + n / ky] });
     });
   }
 
@@ -370,6 +410,15 @@
       byId[it.p.id_fasilitas] = it;
     });
 
+    lampGroup = new THREE.Group();
+    lamps.forEach((l) => {
+      const mc = maplibregl.MercatorCoordinate.fromLngLat(l.lngLat, 0);
+      l.group.position.set((mc.x - origin.x) / unit, 0, (mc.y - origin.y) / unit);
+      l.group.userData.lampu = l;
+      lampGroup.add(l.group);
+    });
+    scene.add(lampGroup);
+
     const ringGeo = new THREE.RingGeometry(0.9, 1, 64);
     ringGeo.rotateX(-Math.PI / 2);
     selRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.95, side: THREE.DoubleSide }));
@@ -406,12 +455,22 @@
   });
 
   // ---------- interaksi ----------
-  function pick(point) {
+  function aim(point) {
     const c = map.getCanvas();
     const x = (point.x / c.clientWidth) * 2 - 1, y = -(point.y / c.clientHeight) * 2 + 1;
     const inv = camera.projectionMatrix.clone().invert();
     const near = new THREE.Vector3(x, y, -1).applyMatrix4(inv), far = new THREE.Vector3(x, y, 1).applyMatrix4(inv);
     raycaster.set(near, far.sub(near).normalize());
+  }
+  function pickLamp(point) {
+    if (!lampGroup?.visible) return null;
+    aim(point);
+    let o = raycaster.intersectObjects(lampGroup.children, true)[0]?.object;
+    while (o && !o.userData.lampu) o = o.parent;
+    return o?.userData.lampu || null;
+  }
+  function pick(point) {
+    aim(point);
     const hit = raycaster.intersectObjects(items.map((it) => it.holder), true)[0];
     let o = hit?.object;
     while (o && !o.userData.id) o = o.parent;
@@ -425,8 +484,9 @@
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const it = pick(e.point);
-        const overTitik = !it && map.queryRenderedFeatures(e.point, { layers: ['br-titik'] }).length > 0;
-        canvas.style.cursor = it || overTitik ? 'pointer' : '';
+        const lamp = !it && pickLamp(e.point);
+        const overTitik = !it && !lamp && map.queryRenderedFeatures(e.point, { layers: ['br-titik'] }).length > 0;
+        canvas.style.cursor = it || lamp || overTitik ? 'pointer' : '';
         if ((it?.p.id_fasilitas ?? null) !== hoverId) {
           hoverId = it?.p.id_fasilitas ?? null;
           placeMarker(hoverRing, it && hoverId !== selectedId ? it : null);
@@ -435,8 +495,11 @@
         if (it) {
           tip.innerHTML = `<b>${esc(it.p.nama)}</b><br>${esc(it.kelompok)} · ${esc(it.p.jml_rusak_50m)} titik rusak ≤ 50 m`;
           tip.style.transform = `translate(${e.point.x + 14}px, ${e.point.y + 14}px)`;
+        } else if (lamp) {
+          tip.innerHTML = `<b>Lampu lalu lintas</b><br>${esc(lamp.p.id_elemen)} · ${esc(lamp.p.n_kerusakan_50m)} titik rusak ≤ 50 m`;
+          tip.style.transform = `translate(${e.point.x + 14}px, ${e.point.y + 14}px)`;
         }
-        tip.hidden = !it;
+        tip.hidden = !it && !lamp;
       });
     });
     map.on('mouseout', () => { tip.hidden = true; placeMarker(hoverRing, null); hoverId = null; map.triggerRepaint(); });
@@ -444,6 +507,8 @@
       if (e.originalEvent.target.closest?.('.maplibregl-popup')) return;   // klik di dalam popup bukan klik peta
       const it = pick(e.point);
       if (it) { closePopup(); select(it.p.id_fasilitas); opts.onSelect('fasilitas', it.p); return; }
+      const lamp = pickLamp(e.point);
+      if (lamp) { closePopup(); opts.onSelect('elemen', lamp.p); return; }
       const f = map.queryRenderedFeatures(e.point, { layers: ['br-titik'] })[0];
       if (f) showTitik(f.properties.id_kerusakan, { fly: false });
       else closePopup();
@@ -523,7 +588,18 @@
     legend.className = 'legend m3d-legend';
     legend.innerHTML = `<h4>Kelompok bangunan</h4><p class="m3d-legend__note">Klik untuk melompat ke bangunan berikutnya</p>
       <div class="m3d-legend__list">${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, n]) =>
-        `<button type="button" data-kelompok="${esc(k)}">${esc(k)} <span class="mono">${n}</span></button>`).join('')}</div>`;
+        `<button type="button" data-kelompok="${esc(k)}">${esc(k)} <span class="mono">${n}</span></button>`).join('')}</div>
+      <div class="m3d-legend__layers">
+        <label><input type="checkbox" data-m3d="zona" checked><i class="m3d-sw m3d-sw--zona"></i>Zona 50 m</label>
+        <label><input type="checkbox" data-m3d="lampu" checked><i class="m3d-sw m3d-sw--lampu"></i>Lampu lalu lintas <span class="mono">${lamps.length}</span></label>
+      </div>`;
+    legend.addEventListener('change', (e) => {
+      const name = e.target.dataset.m3d, on = e.target.checked;
+      if (name === 'zona') ZONA_LAYERS.forEach((id) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+      if (name === 'lampu') { lampGroup.visible = on; map.setLayoutProperty('br-zona-lampu-fill', 'visibility', on && zonaOn() ? 'visible' : 'none'); map.setLayoutProperty('br-zona-lampu-line', 'visibility', on && zonaOn() ? 'visible' : 'none'); }
+      if (name === 'zona' && !lampGroup.visible) ['br-zona-lampu-fill', 'br-zona-lampu-line'].forEach((id) => map.setLayoutProperty(id, 'visibility', 'none'));
+      map.triggerRepaint();
+    });
     legend.addEventListener('click', (e) => {
       const b = e.target.closest('[data-kelompok]');
       if (!b) return;
@@ -555,6 +631,14 @@
         map.addLayer({ id: 'br-jalan', type: 'line', source: 'br-jalan', paint: {
           'line-color': '#94A3B8', 'line-opacity': 0.5,
           'line-width': ['interpolate', ['exponential', 2], ['zoom'], 12, 2, 16, 8, 19, 60] } }, firstLabel);
+        // zona 50 m: fasilitas publik (ungu) dan lampu lalu lintas (amber), di bawah titik kerusakan; datanya dimuat menyusul
+        [['fas', '#A78BFA'], ['lampu', '#F59E0B']].forEach(([k, color]) => {
+          map.addSource(`br-zona-${k}`, { type: 'geojson', data: EMPTY });
+          map.addLayer({ id: `br-zona-${k}-fill`, type: 'fill', source: `br-zona-${k}`, paint: { 'fill-color': color, 'fill-opacity': 0.12 } }, firstLabel);
+          map.addLayer({ id: `br-zona-${k}-line`, type: 'line', source: `br-zona-${k}`, paint: {
+            'line-color': color, 'line-opacity': 0.8, 'line-width': 1.5, 'line-dasharray': [2, 2] } }, firstLabel);
+        });
+        loadZones();
         map.addSource('br-titik', { type: 'geojson', data: { type: 'FeatureCollection', features: titik } });
         map.addLayer({ id: 'br-titik', type: 'circle', source: 'br-titik', paint: {
           'circle-color': ['match', ['get', 'tingkat_kerusakan'], 'Berat', TINGKAT.Berat, 'Sedang', TINGKAT.Sedang, TINGKAT.Ringan],
@@ -571,6 +655,14 @@
         resolve();
       });
     });
+  }
+
+  const zonaOn = () => map.getLayoutProperty('br-zona-fas-fill', 'visibility') !== 'none';
+  // berkas zona yang sama dengan layer zona di peta 2D (diunduh sekali, dipakai berdua)
+  function loadZones() {
+    opts.getLayer('zonaFasilitas').then((fc) => map.getSource('br-zona-fas').setData(fc)).catch((err) => console.error('Zona fasilitas gagal dimuat', err));
+    opts.getLayer('zonaElemen').then((fc) => map.getSource('br-zona-lampu').setData({ type: 'FeatureCollection',
+      features: fc.features.filter((f) => f.properties.jenis_label === 'Lampu lalu lintas') })).catch((err) => console.error('Zona lampu gagal dimuat', err));
   }
 
   function nearest([lon, lat]) {

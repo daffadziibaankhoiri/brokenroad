@@ -266,6 +266,13 @@ select.input option { background: #0F172A; color: var(--ink); }
 .m3d-legend__list button:hover { background: var(--surface-hi); }
 .m3d-legend__list button:active { background: #1E2A42; }
 .m3d-legend__list .mono { color: var(--muted); margin-left: 2px; }
+.m3d-legend__layers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; }
+.m3d-legend__layers label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.m3d-legend__layers input { accent-color: var(--amber); margin: 0; }
+.m3d-legend__layers .mono { color: var(--muted); }
+.m3d-sw { display: inline-block; flex: none; }
+.m3d-sw--zona { width: 14px; height: 14px; border-radius: 50%; border: 1.5px dashed #A78BFA; background: rgba(167, 139, 250, .15); }
+.m3d-sw--lampu { width: 6px; height: 15px; border-radius: 2px; background: linear-gradient(#EF4444 0 33%, #F59E0B 33% 66%, #22C55E 66%); }
 .m3d-tip { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; max-width: 260px; font: 500 12px/1.45 var(--f-body);
   color: var(--ink); background: rgba(15, 23, 42, .96); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; }
 .m3d-tip[hidden] { display: none; }
@@ -449,8 +456,9 @@ select.input option { background: #0F172A; color: var(--ink); }
   background: rgba(15, 23, 42, .92);
   border: 1px solid var(--line-strong) !important; box-shadow: none !important; }
 .legend { border-radius: var(--radius); padding: 10px 14px; font-size: 12px; line-height: 1.5; color: var(--ink); }
+.legend__title { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; font-family: var(--f-body); font-weight: 600; }
 .legend h4 { font-size: 12px; margin: 0 0 4px; }
-.legend h4:not(:first-child) { margin-top: 8px; }
+.legend h4:not(:first-of-type) { margin-top: 8px; }
 .legend .row { display: flex; align-items: center; gap: 8px; }
 .legend .c { border-radius: 50%; display: inline-block; border: 1.5px solid rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
 .legend .l { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
@@ -630,7 +638,8 @@ select.input option { background: #0F172A; color: var(--ink); }
   /* legenda di peta dipadatkan agar tidak menutupi seperempat peta */
   .legend { padding: 6px 10px; font-size: 11px; max-width: 70vw; }
   .legend h4 { display: block; margin: 0 0 2px; font-size: 11px; }
-  .legend h4:not(:first-child) { margin-top: 6px; }
+  .legend__title { margin: 0 0 4px; font-size: 10px; }
+  .legend h4:not(:first-of-type) { margin-top: 6px; }
   .legend .row { display: inline-flex; margin-right: 10px; gap: 5px; }
   .legend .l, .legend .d { width: 16px; }
   .route-card__hint { margin-left: 0; }

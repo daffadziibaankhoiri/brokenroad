@@ -20,6 +20,11 @@
     alternatif: 'data/Jalan_Alternatif.geojson',
   };
   const lazyLoad = {};
+  // Satu unduhan per berkas, dipakai bersama oleh peta 2D dan 3D; kalau gagal boleh dicoba lagi
+  const lazyJson = {};
+  const getLazy = (name) => (lazyJson[name] ||= fetch(LAZY[name])
+    .then((res) => { if (!res.ok) throw new Error(`${LAZY[name]} (${res.status})`); return res.json(); })
+    .catch((err) => { delete lazyJson[name]; throw err; }));
   const PLACEHOLDER = 'assets/placeholder-road.svg';
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
   const RANK = { Berat: 0, Sedang: 1, Ringan: 2 };
@@ -46,7 +51,7 @@
   // ---------- load ----------
   async function load() {
     BRMap.init(showDetail, openLightbox);
-    BRMap3D.init({ container: $('#map3d'), onSelect: (kind, p) => showDetail(kind, byId[kind][kind === 'titik' ? p.id_kerusakan : p.id_fasilitas] || p), onExit: exit3d, onZoom: openLightbox, padding: padding3d });
+    BRMap3D.init({ container: $('#map3d'), onSelect: (kind, p) => showDetail(kind, byId[kind][kind === 'titik' ? p.id_kerusakan : p.id_fasilitas] || p), onExit: exit3d, onZoom: openLightbox, padding: padding3d, getLayer: getLazy });
     try {
       const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {
         const res = await fetch(url);
@@ -80,7 +85,7 @@
     BRMap.setLocateHandler(toggleLocate);
     // kelompok_bangunan menentukan model 3D tiap fasilitas
     const kelompok = Object.fromEntries(D.fasilitas.features.map(({ properties: p }) => [p.id_fasilitas, p.kelompok_bangunan]));
-    BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, kelompok });
+    BRMap3D.setData({ fasilitas: D.fasilitas, jalan: D.jalan, elemen: D.elemen, kelompok });
     renderHeroMap();
     bindUI();
     apply();
@@ -427,8 +432,7 @@
 
   // Layer sudah ada di peta (kosong); datanya diisi begitu unduhan selesai. Kalau gagal, checkbox dikembalikan.
   function loadLazy(name, cb) {
-    lazyLoad[name] ||= fetch(LAZY[name])
-      .then((res) => { if (!res.ok) throw new Error(`${LAZY[name]} (${res.status})`); return res.json(); })
+    lazyLoad[name] ||= getLazy(name)
       .then((fc) => { BRMap.addLayerData(name, fc); cb?.removeAttribute('title'); })
       .catch((err) => {
         delete lazyLoad[name];                        // boleh dicoba lagi
