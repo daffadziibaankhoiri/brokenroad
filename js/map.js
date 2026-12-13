@@ -330,6 +330,7 @@
       const line = (col) => `<i class="l" style="background:${col}"></i>`;
       const dash = (col) => `<i class="d" style="border-color:${col}"></i>`;
       el.innerHTML = `
+        <h3 class="legend__title">Legenda</h3>
         <h4>Titik Kerusakan</h4>
         <div class="row">${dot(COLOR.Berat, 6)} Berat</div>
         <div class="row">${dot(COLOR.Sedang, 4.5)} Sedang</div>
