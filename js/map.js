@@ -66,7 +66,9 @@
     // Batas wilayah: garis putus-putus tipis; wilayah yang sedang difilter ditebalkan (markWilayah)
     layers.batas = L.geoJSON(null, { pane: 'batasPane', style: batasStyle,
       onEachFeature: (f, l) => l.bindTooltip(() => batasTip(f.properties.wilayah), { className: 'tip', sticky: true }) });
-    layers.alternatif = L.geoJSON(null, { pane: 'roadPane', style: altStyle, onEachFeature: bindAlt });
+    // Ekspor QGIS memuat satu garis tanpa atribut (id_tutup kosong); garis itu tidak digambar
+    layers.alternatif = L.geoJSON(null, { pane: 'roadPane', style: altStyle, onEachFeature: bindAlt,
+      filter: (f) => f.properties?.id_tutup != null });
     layers.nonPublik = L.layerGroup();
     layers.titik = L.geoJSON(null, {
       pane: 'titikPane', style: titikStyle,
