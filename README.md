@@ -50,7 +50,7 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 - 502 titik kerusakan dari survei lapangan bergeotag, lengkap dengan foto yang bisa diperbesar.
 - Jenis kerusakan (Lubang, Retak, Tambalan) dan tingkat kerusakan (Ringan, Sedang, Berat).
 - Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
-- 172 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 44 fasilitas publik, masing-masing dengan zona 50 m.
+- 172 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 45 fasilitas publik, masing-masing dengan zona 50 m.
 - Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 50 m.
 - 19 rute jalan alternatif bila satu ruas Jl. A. Yani ditutup, lengkap dengan panjang rute dan tambahan jaraknya.
 - Batas 7 wilayah kecamatan; wilayah yang dipilih di filter ikut disorot di peta.
@@ -92,9 +92,8 @@ Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom 
 | `Titik_Kerusakan.geojson` | Titik survei: jenis, tingkat, foto, alamat, prediksi ML, elemen terdekat | 502 |
 | `Jalan_AYani_OSM.geojson` | Ruas Jl. A. Yani Km 0–24 dari OSM | 60 |
 | `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM) | 172 |
-| `Fasilitas_Publik.geojson` | Fasilitas publik di sepanjang koridor; kolom `kelompok_bangunan` menentukan model 3D | 44 |
-| `Bangunan_Non_Publik.geojson` | Bangunan di koridor yang bukan fasilitas publik | 1 |
-| `Zona_Elemen_50m.geojson`, `Zona_Fasilitas_50m.geojson` | Buffer 50 m | 172, 44 |
+| `Fasilitas_Publik.geojson` | Fasilitas publik di sepanjang koridor; kolom `kelompok_bangunan` menentukan model 3D | 45 |
+| `Zona_Elemen_50m.geojson`, `Zona_Fasilitas_50m.geojson` | Buffer 50 m | 172, 45 |
 | `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 50 m | 266, 25 |
 | `Jalan_Alternatif.geojson` | Rute pengganti untuk tiap ruas yang ditutup (`id_tutup`) | 19 |
 | `Batas_Wilayah.geojson` | Batas kecamatan yang dilalui koridor | 7 |

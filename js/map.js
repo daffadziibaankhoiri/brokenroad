@@ -7,7 +7,7 @@
     Berat: '#DC2626', Sedang: '#EA580C', Ringan: '#CA8A04',      // tingkat kerusakan
     jalan: '#94A3B8', elemen: '#E2E8F0', fasilitas: '#7C3AED',
     hubElemen: '#FBBF24', hubFasilitas: '#A78BFA',
-    alternatif: '#22D3EE', batas: '#CBD5E1', nonPublik: '#64748B',
+    alternatif: '#22D3EE', batas: '#CBD5E1',
   };
   const RADIUS = { Ringan: 6, Sedang: 9, Berat: 12 };
   const TINGKAT_CLS = { Berat: 'berat', Sedang: 'sedang', Ringan: 'ringan' };
@@ -69,7 +69,6 @@
     // Ekspor QGIS memuat satu garis tanpa atribut (id_tutup kosong); garis itu tidak digambar
     layers.alternatif = L.geoJSON(null, { pane: 'roadPane', style: altStyle, onEachFeature: bindAlt,
       filter: (f) => f.properties?.id_tutup != null });
-    layers.nonPublik = L.layerGroup();
     layers.titik = L.geoJSON(null, {
       pane: 'titikPane', style: titikStyle,
       pointToLayer: (f, ll) => L.circleMarker(ll, { pane: 'titikPane' }),
@@ -258,13 +257,6 @@
         .on('click', () => { mark(m); onSelect('fasilitas', p); })
         .addTo(layers.fasilitas);
       index.fasilitas[p.id_fasilitas] = m;
-    });
-    d.nonPublik.features.forEach((f) => {
-      const p = f.properties;
-      const m = iconMarker(f, 'np-icon', 'NP')
-        .bindTooltip(`<b>${esc(p.nama)}</b><br>Bangunan non publik · ${esc(p.kelompok_bangunan)}`, { className: 'tip', direction: 'top' })
-        .on('click', () => { mark(m); onSelect('nonPublik', p); })
-        .addTo(layers.nonPublik);
     });
 
     const add = (w, key, n = 1) => { (perWilayah[w] ||= { titik: 0, berat: 0, fasilitas: 0, elemen: 0 })[key] += n; };

@@ -326,7 +326,6 @@ select.input option { background: #0F172A; color: var(--ink); }
 .lg-sq { width: 10px; height: 10px; background: var(--night); border: 1px solid var(--amber); transform: rotate(45deg); }
 .lg-ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #A78BFA; background: rgba(167, 139, 250, .2); }
 .lg-dash { width: 16px; border-top: 3px dashed #A78BFA; }
-.lg-np { width: 12px; height: 12px; border-radius: 50%; background: #64748B; border: 2px solid #fff; }
 .lg-alt { width: 16px; height: 4px; border-radius: 2px; background: #22D3EE; }
 .lg-batas { width: 14px; height: 10px; border: 1.5px dashed #CBD5E1; border-radius: 2px; }
 
@@ -495,7 +494,6 @@ select.input option { background: #0F172A; color: var(--ink); }
 .pop__step:disabled { opacity: .3; cursor: default; background: transparent; }
 .ej-icon { background: var(--night); color: var(--amber); border: 2px solid #fff; border-radius: 4px; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .fp-icon { background: #7C3AED; color: #fff; border: 2px solid #fff; border-radius: 50%; font: 700 9px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.np-icon { background: #64748B; color: #fff; border: 2px solid #fff; border-radius: 50%; font: 700 8px var(--f-mono); display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 
 /* ---------- Halaman Tentang Kami ---------- */
 .hero--page { padding: 64px 0 88px; }
@@ -661,5 +659,5 @@ select.input option { background: #0F172A; color: var(--ink); }
 /* Squircle (continuous curvature) di semua sudut membulat. Bentuk bulat sempurna dikecualikan,
    karena squircle akan mengubah lingkaran menjadi kotak membulat. Browser tanpa dukungan tetap memakai border-radius biasa. */
 @supports (corner-shape: squircle) {
-  *:not(.avatar, .sw, .lg-dot, .lg-ring, .lg-np, .fp-icon, .np-icon, .legend .c, .leaflet-interactive, .me-dot) { corner-shape: squircle; }
+  *:not(.avatar, .sw, .lg-dot, .lg-ring, .fp-icon, .legend .c, .leaflet-interactive, .me-dot) { corner-shape: squircle; }
 }

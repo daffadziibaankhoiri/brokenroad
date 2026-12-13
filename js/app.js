@@ -10,7 +10,6 @@
     fasilitas: 'data/Fasilitas_Publik.geojson',
     hubElemen: 'data/Hubungan_Kerusakan_Elemen.geojson',
     hubFasilitas: 'data/Hubungan_Kerusakan_Fasilitas.geojson',
-    nonPublik: 'data/Bangunan_Non_Publik.geojson',
     rute: 'data/rute_survei.geojson',          // hanya untuk mengurutkan titik di sepanjang jalan
   };
   // Layer yang mati secara default (zona 50 m saja ±680 KB), jadi baru diunduh saat checkbox-nya pertama kali dicentang
@@ -223,7 +222,7 @@
     shownFasilitas = kind === 'fasilitas' ? p.id_fasilitas : null;
     const back = geo.pos ? '<button type="button" class="btn-link near-back" data-near>← Kerusakan di sekitar kamu</button>' : '';
     $('#tab-detail').dataset.view = kind;
-    $('#tab-detail').innerHTML = back + { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML, alternatif: alternatifHTML, nonPublik: nonPublikHTML }[kind](p);
+    $('#tab-detail').innerHTML = back + { titik: titikHTML, elemen: elemenHTML, fasilitas: fasilitasHTML, alternatif: alternatifHTML }[kind](p);
     switchTab('detail');
     markSelected();
     window.BRAnim?.detail();
@@ -377,18 +376,6 @@
       ])}`;
   }
 
-  function nonPublikHTML(p) {
-    return `
-      <div class="detail-head"><span class="badge badge--alt">Bangunan Non Publik</span></div>
-      <h3 class="detail-title">${esc(p.nama)}</h3>
-      ${rows([
-        ['ID', `<span class="mono">${esc(p.id_fasilitas)}</span>`],
-        ['Kelompok Bangunan', esc(p.kelompok_bangunan)],
-        ['Sisi Jalan', arahLabel(p.arah)],
-        ['Wilayah', esc(p.wilayah)],
-        ['Alamat', esc(p.alamat)],
-      ])}`;
-  }
 
   // Selecting from the list or a link: focus on the map, then open the detail.
   // A titik hidden by a filter resets the filters first; elemen/fasilitas turn their layer on.

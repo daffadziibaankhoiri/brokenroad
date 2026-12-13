@@ -1,20 +1,5 @@
 [
   {
-    "file": "Bangunan_Non_Publik.geojson",
-    "layer": "Bangunan_Non_Publik",
-    "geometri": "Point",
-    "jumlah_fitur": 1,
-    "kolom": [
-      "id_fasilitas",
-      "nama",
-      "kelompok_bangunan",
-      "arah",
-      "kecamatan",
-      "alamat",
-      "wilayah"
-    ]
-  },
-  {
     "file": "Batas_Wilayah.geojson",
     "layer": "Batas_Wilayah",
     "geometri": "MultiPolygon",
@@ -50,7 +35,7 @@
     "file": "Fasilitas_Publik.geojson",
     "layer": "Fasilitas_Publik",
     "geometri": "Point",
-    "jumlah_fitur": 44,
+    "jumlah_fitur": 45,
     "kolom": [
       "id_fasilitas",
       "nama",
@@ -196,7 +181,7 @@
     "file": "Zona_Fasilitas_50m.geojson",
     "layer": "Zona_Fasilitas_50m",
     "geometri": "Polygon",
-    "jumlah_fitur": 44,
+    "jumlah_fitur": 45,
     "kolom": [
       "id_fasilitas",
       "nama",
