@@ -41,7 +41,13 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
     <th colspan="2">Tampilan 3D fasilitas publik</th>
   </tr>
   <tr>
-    <td colspan="2"><img src="screenshots/map3d.png" alt="Peta 3D bangunan fasilitas publik dengan model hotel bertingkat di Jl. A. Yani" width="860"></td>
+    <td colspan="2"><img src="screenshots/map3d.png" alt="Peta 3D Masjid Nurul Huda dengan zona 50 m dan lampu lalu lintas di simpang Jl. A. Yani" width="860"></td>
+  </tr>
+  <tr>
+    <th colspan="2">Peta cetak dari QGIS (layout A3)</th>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/layout/peta-utama-1200.webp" alt="Layout A3 peta kerusakan Jalan A. Yani Km 0-24 dengan legenda dan tabel sumber data" width="860"></td>
   </tr>
 </table>
 
@@ -49,13 +55,16 @@ Tugas akhir mata kuliah **Geoinformatika**, S1 Teknologi Informasi, Fakultas Tek
 
 - 502 titik kerusakan dari survei lapangan bergeotag, lengkap dengan foto yang bisa diperbesar.
 - Jenis kerusakan (Lubang, Retak, Tambalan) dan tingkat kerusakan (Ringan, Sedang, Berat).
+- Panel **Lapisan Peta** untuk menyalakan layer dan memilih peta dasar, serta kotak **Legenda** di kiri bawah peta.
 - Filter per arah, tingkat, wilayah, dan pencarian ID, jenis, atau alamat.
-- 172 elemen jaringan dari OSM (simpang, lampu lalu lintas, U-turn, bundaran) dan 45 fasilitas publik, masing-masing dengan zona 50 m.
+- 172 elemen jaringan dari OSM (102 simpang, 18 lampu lalu lintas, 49 U-turn, 3 bundaran) dan 45 fasilitas publik, masing-masing dengan zona 50 m.
 - Garis hubungan antara setiap titik kerusakan dan elemen atau fasilitas dalam radius 50 m.
-- 19 rute jalan alternatif bila satu ruas Jl. A. Yani ditutup, lengkap dengan panjang rute dan tambahan jaraknya.
+- 18 rute jalan alternatif bila satu ruas Jl. A. Yani ditutup, lengkap dengan panjang rute dan tambahan jaraknya.
 - Batas 7 wilayah kecamatan; wilayah yang dipilih di filter ikut disorot di peta.
 - Tombol **lokasi saya**: menampilkan posisi pengguna di peta dan daftar kerusakan dalam radius 200 m, 500 m, atau 1 km, diurutkan dari yang terdekat. Lokasi hanya diproses di browser dan tidak dikirim ke server.
-- Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, halte, rumah sakit, kantor pemerintah, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D (foto bisa diperbesar, panah sebelumnya/berikutnya per arah).
+- Tampilan 3D fasilitas publik: saat layer fasilitas menyala, tombol **Lihat bangunan 3D** membuka peta miring berisi model bangunan sesuai kelompoknya (masjid berkubah, halte, rumah sakit, kantor pemerintah, dan seterusnya). Bangunan menghadap jalan dan bisa diklik untuk melihat detail. Peta 3D juga menampilkan zona 50 m tiap fasilitas dan 18 lampu lalu lintas beserta zonanya; keduanya bisa dimatikan dari legenda 3D. Titik kerusakan di peta 3D memakai popup yang sama dengan peta 2D.
+- Popup titik kerusakan: foto bisa diperbesar, dan panah sebelumnya/berikutnya menyusuri titik per arah. Peta ikut bergeser agar titik berikutnya tetap terlihat, juga saat peta sedang di-zoom.
+- Halaman **Tentang Kami** memuat lima peta cetak hasil layout QGIS (A3): satu peta lengkap dan empat peta tematik (kerusakan jalan, elemen jaringan, fasilitas publik, jalan alternatif). Gambar memakai WebP 640/1200/2600 px yang dipilih sesuai lebar layar, dan bisa diklik untuk dilihat ukuran penuh.
 - Perbandingan label manual dengan prediksi model *machine learning* di setiap titik.
 
 ## Menjalankan WebGIS
@@ -74,8 +83,9 @@ Lalu buka `http://localhost:8000`. Fitur lokasi hanya berjalan di `localhost` at
 brokenroad/
 ├── index.html, about.html   Halaman WebGIS
 ├── css/style.css
-├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), map3d.js (peta 3D), anim.js
+├── js/                      app.js (data, filter, daftar, detail), map.js (layer Leaflet), map3d.js (peta 3D), about.js (lightbox peta cetak), anim.js
 ├── assets/foto/             502 foto survei (WebP) sebagai sample dataset
+├── assets/layout/           5 peta cetak QGIS (WebP 640, 1200, dan 2600 px) untuk halaman Tentang Kami
 ├── data/                    GeoJSON hasil ekspor QGIS, satu file per layer
 ├── ml/                      Script pengolahan data foto (machine learning) dan label_kerusakan.csv
 └── screenshots/             Tangkapan layar untuk README
@@ -91,15 +101,17 @@ Semua layer di `data/` diolah dan diekspor dari QGIS 3.x (WGS 84). Daftar kolom 
 |---|---|---|
 | `Titik_Kerusakan.geojson` | Titik survei: jenis, tingkat, foto, alamat, prediksi ML, elemen terdekat | 502 |
 | `Jalan_AYani_OSM.geojson` | Ruas Jl. A. Yani Km 0–24 dari OSM | 60 |
-| `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM) | 172 |
+| `Elemen_Jaringan.geojson` | Simpang, lampu lalu lintas, U-turn, bundaran (OSM); lampu lalu lintas juga digambar di peta 3D | 172 |
 | `Fasilitas_Publik.geojson` | Fasilitas publik di sepanjang koridor; kolom `kelompok_bangunan` menentukan model 3D | 45 |
 | `Zona_Elemen_50m.geojson`, `Zona_Fasilitas_50m.geojson` | Buffer 50 m | 172, 45 |
 | `Hubungan_Kerusakan_Elemen.geojson`, `Hubungan_Kerusakan_Fasilitas.geojson` | Garis titik ke elemen/fasilitas ≤ 50 m | 266, 25 |
-| `Jalan_Alternatif.geojson` | Rute pengganti untuk tiap ruas yang ditutup (`id_tutup`) | 19 |
+| `Jalan_Alternatif.geojson` | Rute pengganti untuk tiap ruas yang ditutup (`id_tutup`); satu garis tanpa atribut tidak digambar | 19 (18 digambar) |
 | `Batas_Wilayah.geojson` | Batas kecamatan yang dilalui koridor | 7 |
 | `rute_survei.geojson` | Rute survei, dipakai untuk mengurutkan tombol sebelumnya/berikutnya di popup (tidak digambar) | 1 |
 
 Untuk memperbarui peta, cukup ganti file di `data/` dengan ekspor QGIS yang baru, dengan nama file dan kolom yang sama. Fasilitas tanpa `kelompok_bangunan` memakai model kantor di tampilan 3D.
+
+Peta cetak di `assets/layout/` dibuat dari PDF layout QGIS. Kalau layout diekspor ulang, render ulang PDF-nya menjadi WebP dengan lebar 640, 1200, dan 2600 px dan nama file yang sama.
 
 ## Machine learning
 
