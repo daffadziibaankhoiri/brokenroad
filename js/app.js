@@ -50,7 +50,7 @@
 
   // ---------- load ----------
   async function load() {
-    BRMap.init(showDetail, openLightbox);
+    BRMap.init(showDetail, openLightbox, padding3d);
     BRMap3D.init({ container: $('#map3d'), onSelect: (kind, p) => showDetail(kind, byId[kind][kind === 'titik' ? p.id_kerusakan : p.id_fasilitas] || p), onExit: exit3d, onZoom: openLightbox, padding: padding3d, getLayer: getLazy });
     try {
       const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {

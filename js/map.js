@@ -29,7 +29,7 @@
     dark: [ESRI.replace('{v}', 'World_Dark_Gray_Base'), ESRI_ATTR, 16],
   };
 
-  let map, base, corridorBounds, onSelect, onZoom, ring;
+  let map, base, corridorBounds, onSelect, onZoom, ring, padOf;
   let wilayahDipilih = '', altDipilih = null;
   const perWilayah = {};        // wilayah → { titik, berat, fasilitas, elemen }, dihitung dari kolom wilayah
   let me = null;                // penanda lokasi pengguna: { dot, acc, area }
@@ -43,9 +43,10 @@
   const titikStyle = (f) => ({ radius: RADIUS[f.properties.tingkat_kerusakan], color: '#fff', weight: 1.5,
     fillColor: COLOR[f.properties.tingkat_kerusakan], fillOpacity: 0.9 });
 
-  function init(selectCb, zoomCb) {
+  function init(selectCb, zoomCb, padCb) {
     onSelect = selectCb;
     onZoom = zoomCb;
+    padOf = padCb || (() => ({ top: 40, right: 40, bottom: 40, left: 40 }));
     map = L.map('map', { zoomControl: true, preferCanvas: false }).setView([-3.39, 114.67], 12);
     setBasemap('dark');
 
@@ -198,11 +199,35 @@
     const layer = id && index.titik[id];
     if (!layer) return;
     highlight(layer);
+    // autoPan dimatikan sementara: animasinya bisa masih berjalan saat panToVisible melompat jauh,
+    // lalu menimpa posisi akhir peta
+    const pop = layer.getPopup();
+    pop.options.autoPan = false;
     layer.openPopup();
+    pop.options.autoPan = true;
     onSelect('titik', layer.feature.properties);
+    panToVisible(layer);
     // Fokus keyboard pindah ke tombol yang sama di popup baru (atau tombol lain bila sudah di ujung)
     const el = layer.getPopup().getElement();
-    (el.querySelector(`[data-step="${dir}"]:not([disabled])`) || el.querySelector('[data-step]:not([disabled])'))?.focus();
+    (el.querySelector(`[data-step="${dir}"]:not([disabled])`) || el.querySelector('[data-step]:not([disabled])'))?.focus({ preventScroll: true });
+  }
+
+  // Geser peta agar titik dan popup-nya berada di area yang tidak tertutup panel, dengan zoom tetap.
+  // autoPan bawaan popup hanya menjaga popup di dalam kotak peta; panel lapisan (kiri) dan panel detail
+  // (kanan) melayang di atas peta, sehingga saat zoom dekat titik berikutnya bisa berakhir di balik panel.
+  function panToVisible(layer) {
+    const size = map.getSize(), p = padOf();
+    const popH = layer.getPopup()?.getElement()?.offsetHeight || 0;
+    const left = p.left, right = size.x - p.right, top = p.top, bottom = size.y - p.bottom;
+    // Popup muncul di atas titik: titik diletakkan cukup rendah agar popup tidak terpotong di atas
+    const x = (left + right) / 2;
+    const y = Math.min(Math.max((top + bottom) / 2, top + popH + 24), bottom - 24);
+    const now = map.latLngToContainerPoint(layer.getLatLng());
+    const d = now.subtract([x, y]);
+    if (Math.abs(d.x) < 2 && Math.abs(d.y) < 2) return;
+    // Lompatan jauh tidak dianimasikan: menggeser ribuan piksel hanya menampilkan petak kosong
+    const far = Math.abs(d.x) > size.x * 1.5 || Math.abs(d.y) > size.y * 1.5;
+    map.panBy(d, { animate: !far, duration: 0.5 });
   }
 
   // Posisi tiap titik di sepanjang rute survei (chainage): titik diproyeksikan ke ruas rute terdekat,
