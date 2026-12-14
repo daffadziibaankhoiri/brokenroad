@@ -40,8 +40,10 @@
   const kmOf = {};              // id_kerusakan → jarak (m) dari Km 0 di sepanjang rute survei
   let seq = {}, seqPos = {};
 
-  const titikStyle = (f) => ({ radius: RADIUS[f.properties.tingkat_kerusakan], color: '#fff', weight: 1.5,
-    fillColor: COLOR[f.properties.tingkat_kerusakan], fillOpacity: 0.9 });
+  // Di layar ponsel seluruh koridor 24 km tampil dalam ±350 px, jadi titik diperkecil agar tidak menumpuk jadi satu garis tebal
+  const SMALL = matchMedia('(max-width: 760px)');
+  const titikStyle = (f) => ({ radius: RADIUS[f.properties.tingkat_kerusakan] * (SMALL.matches ? 0.7 : 1), color: '#fff',
+    weight: SMALL.matches ? 1 : 1.5, fillColor: COLOR[f.properties.tingkat_kerusakan], fillOpacity: 0.9 });
 
   function init(selectCb, zoomCb, padCb) {
     onSelect = selectCb;
@@ -84,6 +86,14 @@
     addResetButton();
     addLocateButton();
     bindPopupControls(map.getContainer());
+
+    // Layar diputar atau jendela diubah ukurannya melewati batas ponsel: ukuran titik dan legenda ikut menyesuaikan
+    SMALL.addEventListener('change', () => {
+      layers.titik.setStyle(titikStyle);
+      if (selected) { const s = selected; selected = null; highlight(s); }
+      const box = map.getContainer().querySelector('.legend__box');
+      if (box) box.open = !SMALL.matches;
+    });
   }
 
   function setBasemap(key) {
@@ -130,7 +140,9 @@
     index.titik[p.id_kerusakan] = layer;
     layer.bindTooltip(`<b>${esc(p.id_kerusakan)}</b> · ${esc(p.jenis_kerusakan)} (${esc(p.tingkat_kerusakan)})`, { className: 'tip', direction: 'top' });
     // Konten dibuat saat popup dibuka, bukan untuk 502 titik sekaligus
-    layer.bindPopup(() => titikPopup(p), { className: 'pop-wrap', minWidth: 240, maxWidth: 240, autoPanPadding: [40, 40] });
+    // Ponsel: peta hanya ±356 px, jadi jarak aman kiri/atas dibuat selebar tombol zoom agar popup tidak tertimpa kontrol
+    layer.bindPopup(() => titikPopup(p), { className: 'pop-wrap', minWidth: 240, maxWidth: 240,
+      ...(SMALL.matches ? { autoPanPaddingTopLeft: [64, 64], autoPanPaddingBottomRight: [12, 48] } : { autoPanPadding: [40, 40] }) });
     layer.on('popupopen', (e) => {
       layer.closeTooltip();   // tooltip dan popup sama-sama muncul di atas titik dan saling menutupi
       const img = e.popup.getElement().querySelector('.pop__img');
@@ -326,11 +338,14 @@
     ring.setLatLng(marker.getLatLng()).addTo(map);
   }
 
-  function focus(group, id) {
+  // popup: buka popup titik setelah peta selesai terbang (dipakai di tata letak ponsel, saat panel detail ada di bawah peta)
+  function focus(group, id, { popup = false } = {}) {
     const layer = index[group][id];
     if (!layer) return false;
     if (group === 'titik') highlight(layer); else mark(layer);
+    map.closePopup();
     map.flyTo(layer.getLatLng(), 17, { duration: 0.8 });
+    if (popup && group === 'titik') map.once('moveend', () => { if (selected === layer) layer.openPopup(); });
     return true;
   }
 
@@ -354,8 +369,9 @@
       const dot = (col, r) => `<i class="c" style="width:${r * 2}px;height:${r * 2}px;background:${col}"></i>`;
       const line = (col) => `<i class="l" style="background:${col}"></i>`;
       const dash = (col) => `<i class="d" style="border-color:${col}"></i>`;
-      el.innerHTML = `
-        <h3 class="legend__title">Legenda</h3>
+      // <details>: di ponsel legenda dilipat (hanya judulnya yang tampil) supaya tidak menutupi sepertiga peta
+      el.innerHTML = `<details class="legend__box"${SMALL.matches ? '' : ' open'}>
+        <summary class="legend__title">Legenda</summary>
         <h4>Titik Kerusakan</h4>
         <div class="row">${dot(COLOR.Berat, 6)} Berat</div>
         <div class="row">${dot(COLOR.Sedang, 4.5)} Sedang</div>
@@ -365,7 +381,8 @@
         <div class="row">${dash(COLOR.hubElemen)} Hubungan ke elemen</div>
         <div class="row">${dash(COLOR.hubFasilitas)} Hubungan ke fasilitas</div>
         <div class="row">${line(COLOR.alternatif)} Jalan alternatif</div>
-        <div class="row">${dash(COLOR.batas)} Batas wilayah</div>`;
+        <div class="row">${dash(COLOR.batas)} Batas wilayah</div>
+      </details>`;
       L.DomEvent.disableClickPropagation(el);
       return el;
     };
@@ -376,7 +393,10 @@
     c.onAdd = () => {
       const btn = L.DomUtil.create('button', 'reset-btn');
       btn.type = 'button';
-      btn.textContent = '⤢ Reset Tampilan Koridor';
+      // Di ponsel teksnya disembunyikan (CSS) dan tombol jadi ikon saja agar tidak menimpa popup
+      btn.innerHTML = '<span aria-hidden="true">⤢</span> <span class="reset-btn__txt">Reset Tampilan Koridor</span>';
+      btn.setAttribute('aria-label', 'Reset tampilan koridor');
+      btn.title = 'Reset tampilan koridor';
       L.DomEvent.disableClickPropagation(btn);
       btn.addEventListener('click', reset);
       return btn;

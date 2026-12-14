@@ -315,6 +315,8 @@ select.input option { background: #0F172A; color: var(--ink); }
   .panel--layers, .panel--side { background: rgba(15, 23, 42, .97); }
 }
 .panel--layers { top: 16px; left: 16px; width: var(--pl-w); max-height: calc(100% - 270px); overflow-y: auto; }
+/* tombol "Lapisan" dan lembar bawah hanya dipakai di ponsel (lihat @media max-width 760px) */
+.layers-fab, .sheet-close, .sheet-backdrop { display: none; }
 .panel--side { top: 16px; right: 16px; bottom: 16px; width: var(--ps-w); display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 /* geser kontrol Leaflet agar tidak tertutup panel */
 .workspace .leaflet-top.leaflet-left .leaflet-control { margin-left: calc(var(--pl-w) + 32px); margin-top: 16px; }
@@ -457,6 +459,15 @@ select.input option { background: #0F172A; color: var(--ink); }
   border: 1px solid var(--line-strong) !important; box-shadow: none !important; }
 .legend { border-radius: var(--radius); padding: 10px 14px; font-size: 12px; line-height: 1.5; color: var(--ink); }
 .legend__title { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; font-family: var(--f-body); font-weight: 600; }
+/* Judul legenda sekaligus tombol lipat (<summary>); panah menunjuk ke atas saat terlipat karena legenda membuka ke atas */
+.legend__box > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; cursor: pointer; }
+.legend__box > summary::-webkit-details-marker { display: none; }
+.legend__box > summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(2px) rotate(-135deg); }
+.legend__box[open] > summary::after { transform: translateY(-2px) rotate(45deg); }
+.legend__box:not([open]) > summary { margin: 0; }
+.legend__box > summary:hover { color: var(--ink); }
+.legend__box > summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 4px; }
 .legend h4 { font-size: 12px; margin: 0 0 4px; }
 .legend h4:not(:first-of-type) { margin-top: 8px; }
 .legend .row { display: flex; align-items: center; gap: 8px; }
@@ -653,14 +664,39 @@ select.input option { background: #0F172A; color: var(--ink); }
 
   /* peta mengisi sebagian besar layar; sisanya menyisakan area untuk menggulir halaman */
   .map-wrap { height: 70svh; min-height: 420px; max-height: 680px; }
+  /* urutan di ponsel: peta, lalu daftar/detail kerusakan (isi utama), baru pengaturan lapisan */
   .workspace .map-wrap { order: 0; }
-  .panel--layers { order: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-  .panel--layers .panel__title { grid-column: 1 / -1; }
-  .panel--layers .layer-row--sub, .panel--layers .layer-row:nth-last-child(-n+3) { grid-column: 1 / -1; }
-  .panel--side { order: 2; }
+  .panel--side { order: 1; }
+  .tab-body { max-height: 70svh; }
 
-  /* legenda di peta dipadatkan agar tidak menutupi seperempat peta */
-  .legend { padding: 6px 10px; font-size: 11px; max-width: 70vw; }
+  /* panel lapisan tidak lagi di bawah daftar (harus digulir jauh); dibuka dari tombol "Lapisan" di peta
+     sebagai lembar dari bawah layar, dengan peta tetap terlihat di atasnya */
+  .panel--layers { display: none; }
+  .workspace.layers-open .panel--layers { display: block; position: fixed; inset: auto 0 0 0; width: auto; z-index: 1200;
+    max-height: 62svh; overflow-y: auto; overscroll-behavior: contain; border-radius: 24px 24px 0 0;
+    padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); background: var(--surface);
+    border: 1px solid var(--line-strong); border-bottom: 0; box-shadow: 0 -16px 40px rgba(0, 0, 0, .5); }
+  .workspace.layers-open .sheet-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 1150; background: rgba(2, 6, 15, .45); }
+  .sheet-close { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: 8px; right: 8px;
+    width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+  .sheet-close:hover { color: var(--ink); background: var(--surface-hi); }
+  .sheet-close + .panel__title { margin-top: 4px; }
+  .layers-fab { display: inline-flex; align-items: center; gap: 6px; position: absolute; z-index: 1000; right: 12px; bottom: 48px;
+    min-height: 44px; padding: 0 14px; border-radius: 999px; font: 600 13px var(--f-body); color: var(--ink); cursor: pointer;
+    background: rgba(15, 23, 42, .92); border: 1px solid var(--line-strong); }
+  .layers-fab:active { background: #1E2A42; }
+  .layers-fab[aria-expanded="true"] { border-color: var(--amber); color: var(--amber-ink); }
+  .workspace.is-3d .layers-fab { display: none; }
+
+  /* tombol reset jadi ikon 44×44 supaya tidak menimpa popup titik */
+  .leaflet-control .reset-btn { width: 44px; justify-content: center; padding: 0; font-size: 18px; }
+  .reset-btn__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* legenda di peta dipadatkan dan dilipat (lihat addLegend); diangkat di atas atribusi yang jadi dua baris */
+  .workspace .leaflet-bottom.leaflet-left .leaflet-control { margin-left: 12px; margin-bottom: 48px; }
+  .legend__box > summary { min-height: 32px; }
+  .legend { padding: 6px 12px; font-size: 11px; max-width: 70vw; max-height: 45svh; overflow-y: auto; }
+  .leaflet-control-attribution { font-size: 10px; }
   .legend h4 { display: block; margin: 0 0 2px; font-size: 11px; }
   .legend__title { margin: 0 0 4px; font-size: 10px; }
   .legend h4:not(:first-of-type) { margin-top: 6px; }

@@ -384,11 +384,18 @@
 
   // Selecting from the list or a link: focus on the map, then open the detail.
   // A titik hidden by a filter resets the filters first; elemen/fasilitas turn their layer on.
-  function select(kind, id) {
+  // reveal: pilihan datang dari daftar, panel detail, atau hero. Di tata letak bertumpuk (tablet/ponsel) peta ada
+  // di atas daftar dan sering sudah di luar layar, jadi halaman digulir ke peta dan popup titik dibuka di sana.
+  function select(kind, id, { reveal = false } = {}) {
     const p = byId[kind][id];
     if (!p) return;
+    const stacked = reveal && getComputedStyle($('.panel--side')).position !== 'absolute';
+    if (stacked) {
+      $('.map-wrap').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    const opt = { popup: stacked && !is3d };
     if (kind === 'titik') {
-      if (!BRMap.focus('titik', id)) { resetFilters(); BRMap.focus('titik', id); }
+      if (!BRMap.focus('titik', id, opt)) { resetFilters(); BRMap.focus('titik', id, opt); }
     } else {
       setLayer(kind, true);
       BRMap.focus(kind, id);
@@ -642,24 +649,38 @@
     });
 
     $$('[data-layer]').forEach((cb) => cb.addEventListener('change', () => setLayer(cb.dataset.layer, cb.checked)));
+    // Ponsel: panel lapisan tampil sebagai lembar dari bawah layar (CSS), dibuka lewat tombol "Lapisan" di peta.
+    // Lembar tetap terbuka saat lapisan diganti supaya beberapa lapisan bisa diatur sekaligus.
+    const ws = $('.workspace'), fab = $('#layers-fab');
+    const setSheet = (open, { focus = true } = {}) => {
+      ws.classList.toggle('layers-open', open);
+      fab.setAttribute('aria-expanded', open);
+      $('#sheet-backdrop').hidden = !open;
+      if (focus) (open ? $('#layers-close') : fab).focus({ preventScroll: true });
+    };
+    fab.addEventListener('click', () => setSheet(!ws.classList.contains('layers-open')));
+    $('#layers-close').addEventListener('click', () => setSheet(false));
+    $('#sheet-backdrop').addEventListener('click', () => setSheet(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ws.classList.contains('layers-open')) setSheet(false); });
+    $('#btn-3d').addEventListener('click', () => { if (ws.classList.contains('layers-open')) setSheet(false, { focus: false }); });
     $('#btn-3d').addEventListener('click', () => (is3d ? exit3d() : enter3d()));
     $$('input[name="basemap"]').forEach((r) => r.addEventListener('change', () => BRMap.setBasemap(r.value)));
 
     $('#tab-list').addEventListener('click', (e) => {
       const c = e.target.closest('.seg-card');
-      if (c) select('titik', c.dataset.titik);
+      if (c) select('titik', c.dataset.titik, { reveal: true });
     });
     // Klik titik di peta mini atau kartu fasilitas di hero: gulir ke peta utama lalu buka detailnya
     $('.hero__stage').addEventListener('click', (e) => {
       const el = e.target.closest('[data-titik], [data-fasilitas]');
       if (!el) return;
       $('#peta').scrollIntoView();
-      if (el.dataset.titik) select('titik', el.dataset.titik);
-      else select('fasilitas', el.dataset.fasilitas);
+      if (el.dataset.titik) select('titik', el.dataset.titik, { reveal: true });
+      else select('fasilitas', el.dataset.fasilitas, { reveal: true });
     });
     $('#tab-detail').addEventListener('click', (e) => {
       const el = e.target.closest('[data-goto]');
-      if (el) { select(el.dataset.goto, el.dataset.id); return; }
+      if (el) { select(el.dataset.goto, el.dataset.id, { reveal: true }); return; }
       if (e.target.closest('[data-near]')) { showNearby(); return; }
       const r = e.target.closest('[data-radius]');
       if (r && geo.pos) {
