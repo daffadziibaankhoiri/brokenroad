@@ -91,7 +91,7 @@ brokenroad/
 └── screenshots/             Tangkapan layar untuk README
 ```
 
-Dataset lengkap (±750 MB, foto asli dan `Data_Geotag_*.xlsx`) dan file model `.pt` tidak disimpan di repository: [isi link Google Drive].
+Foto di `assets/foto/` sudah dikompresi ke WebP. Dataset tanpa kompresi (502 foto JPG, ±750 MB, dipisah ke folder `Pergi` dan `Pulang`) ada di Google Drive: [Dataset Kerusakan Jalan](https://drive.google.com/drive/folders/1DXhAAcJW2Bm8kaJGKSvWQQJgCyT0Y_8q?usp=sharing). File model `.pt` tidak disimpan di repository.
 
 ## Data
 
