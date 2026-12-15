@@ -60,7 +60,7 @@
     map.createPane('mePane').style.zIndex = 440;   // lokasi pengguna di atas titik kerusakan
 
     layers.jalan = L.geoJSON(null, { pane: 'roadPane', interactive: false,
-      style: { color: COLOR.jalan, weight: 3, opacity: 0.55, lineCap: 'round' } }).addTo(map);
+      style: { color: COLOR.jalan, weight: 6, opacity: 0.85, lineCap: 'round' } }).addTo(map);
     layers.zonaElemen = L.geoJSON(null, { pane: 'zonePane', interactive: false,
       style: { color: COLOR.elemen, weight: 1, dashArray: '3, 4', fillOpacity: 0.06 } });
     layers.zonaFasilitas = L.geoJSON(null, { pane: 'zonePane', interactive: false,
@@ -367,7 +367,7 @@
     c.onAdd = () => {
       const el = L.DomUtil.create('div', 'legend');
       const dot = (col, r) => `<i class="c" style="width:${r * 2}px;height:${r * 2}px;background:${col}"></i>`;
-      const line = (col) => `<i class="l" style="background:${col}"></i>`;
+      const line = (col, h = 4) => `<i class="l" style="background:${col};height:${h}px"></i>`;
       const dash = (col) => `<i class="d" style="border-color:${col}"></i>`;
       // <details>: di ponsel legenda dilipat (hanya judulnya yang tampil) supaya tidak menutupi sepertiga peta
       el.innerHTML = `<details class="legend__box"${SMALL.matches ? '' : ' open'}>
@@ -377,7 +377,7 @@
         <div class="row">${dot(COLOR.Sedang, 4.5)} Sedang</div>
         <div class="row">${dot(COLOR.Ringan, 3)} Ringan</div>
         <h4>Garis</h4>
-        <div class="row">${line(COLOR.jalan)} Jl. A. Yani (OSM)</div>
+        <div class="row">${line(COLOR.jalan, 6)} Jl. A. Yani (OSM)</div>
         <div class="row">${dash(COLOR.hubElemen)} Hubungan ke elemen</div>
         <div class="row">${dash(COLOR.hubFasilitas)} Hubungan ke fasilitas</div>
         <div class="row">${line(COLOR.alternatif)} Jalan alternatif</div>

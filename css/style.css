@@ -331,7 +331,7 @@ select.input option { background: #0F172A; color: var(--ink); }
 .layer-row--sub { padding-left: 24px; font-size: 13px; color: var(--muted); }
 .layer-row input { accent-color: var(--ink); margin: 0; }
 .lg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--berat); }
-.lg-line { width: 16px; height: 4px; border-radius: 2px; background: #94A3B8; }
+.lg-line { width: 16px; height: 6px; border-radius: 3px; background: #94A3B8; }
 .lg-sq { width: 10px; height: 10px; background: var(--night); border: 1px solid var(--amber); transform: rotate(45deg); }
 .lg-ring { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #A78BFA; background: rgba(167, 139, 250, .2); }
 .lg-dash { width: 16px; border-top: 3px dashed #A78BFA; }
